@@ -217,7 +217,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='4.3';
+const APPVER='4.4';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -241,7 +241,7 @@ let SAVE={coins:0,lastDay:'',dayIdx:0,ach:{},own:{},sel:{},st:{},dailyDone:'',se
 try{const s=JSON.parse(localStorage.getItem('mg_save')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){}
 function persist(){try{localStorage.setItem('mg_save',JSON.stringify(SAVE));}catch(e){}}
 /* ---- език: български (по подразбиране) или английски; смяната презарежда страницата ---- */
-const EN=SAVE.set.lang==='en';
+const EN=(SAVE.set.lang||((navigator.language||'bg').toLowerCase().indexOf('bg')===0?'bg':'en'))==='en';
 /* графика: 'auto' (сама преценява), 'lite' (за слаби телефони), 'full' (за силни); старото „По-малко ефекти“ става 'lite' */
 if('calm' in SAVE.set){if(SAVE.set.calm)SAVE.set.gfx='lite';delete SAVE.set.calm;persist();}
 const LITE=()=>SAVE.set.gfx==='lite';
@@ -1185,6 +1185,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['4.4','18.12.2026',['Играта се отваря на английски, ако устройството ти е на чужд език'],['The game opens in English if your device language is not Bulgarian']],
 ['4.3','18.12.2026',['Нов бутон „Проблем или идея“ в Настройки – пиши ни за грешки и предложения'],['New “Problem or idea” button in Settings – tell us about bugs and suggestions']],
 ['4.2','18.12.2026',['Ясно обяснение кога се губи прогресът и напомняне да запазиш копие'],['A clear note on when progress is lost, and a reminder to save a backup']],
 ['4.1','18.12.2026',['Нова мелодия на Топчо в главния панел – перчемът му отскача в такт','В игрите музиката мълчи; бутонът 🎵 горе в панела я спира'],['Topcho’s new theme tune on the main screen – his body bounces to the beat','Music stays quiet inside games; the 🎵 button at the top stops it']],
