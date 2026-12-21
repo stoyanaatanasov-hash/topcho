@@ -1,5 +1,5 @@
 // Топчо: работи без интернет. Сменяй CACHE при нова версия.
-const CACHE='topcho-4.5';
+const CACHE='topcho-4.6';
 const FILES=['./','index.html','path10.html','friends.html','words.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 // Cloudflare пренасочва .html адресите; пренасочен отговор не може да се ползва за страница/iframe, затова го преопаковаме.
 const clean=r=>r.redirected?r.blob().then(b=>new Response(b,{status:200,headers:r.headers})):r;
