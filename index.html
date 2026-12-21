@@ -219,7 +219,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='4.6';
+const APPVER='4.7';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -736,12 +736,12 @@ const GFX=[['auto','Автоматично','Играта сама прецен�
 function applySet(){document.body.classList.toggle('calm',LITE());if($('mus'))musIcon();}
 function settings(){
   const c=SAVE.set,T=(bg,en)=>EN?en:bg,row=(id,i,t,v)=>'<button class="row tog'+(v?' on':'')+'" id="'+id+'" role="switch" aria-checked="'+v+'"><span class="sym">'+i+'</span><span class="g">'+t+'</span><i></i></button>',g=c.gfx||'auto';
-  page(T('Настройки','Settings'),'','<div class="scroll">'+row('sSnd','🔊',T('Звук','Sound'),c.snd!==false)+row('sMus','🎵',T('Музика','Music'),c.music!==false)+row('sVib','📳',T('Вибрация','Vibration'),c.vib!==false)+'<div class="vol"><label for="vS">🔊 '+T('Сила на звуците','Sound volume')+'</label><input type="range" id="vS" min="0" max="100" step="10" value="'+Math.round(vSnd()*100)+'"></div><div class="vol"><label for="vM">🎵 '+T('Сила на музиката','Music volume')+'</label><input type="range" id="vM" min="0" max="100" step="10" value="'+Math.round(vMus()*100)+'"></div>'+
+  page(T('Настройки','Settings'),'','<div class="scroll">'+row('sSnd','🔊',T('Звук','Sound'),c.snd!==false)+row('sMus','🎵',T('Музика','Music'),c.music!==false)+row('sVib','📳',T('Вибрация','Vibration'),c.vib!==false)+row('sTip','💬',T('Съвети от Топчо','Topcho’s tips'),c.tips!==false)+'<div class="vol"><label for="vS">🔊 '+T('Сила на звуците','Sound volume')+'</label><input type="range" id="vS" min="0" max="100" step="10" value="'+Math.round(vSnd()*100)+'"></div><div class="vol"><label for="vM">🎵 '+T('Сила на музиката','Music volume')+'</label><input type="range" id="vM" min="0" max="100" step="10" value="'+Math.round(vMus()*100)+'"></div>'+
     '<h3>📱 '+T('Графика','Graphics')+'</h3><div class="tabs">'+GFX.map(([k,n])=>'<button class="chip'+(g===k?' on':'')+'" data-gfx="'+k+'">'+n+'</button>').join('')+'</div><p class="hint">'+GFX.find(x=>x[0]===g)[2]+'</p>'+
     '<button class="row play" id="bNew"><span class="sym">🆕</span><span class="g">'+T('Какво ново','What’s new')+' · v'+APPVER+'</span><span>▶</span></button>'+
     '<button class="row play" id="bPriv"><span class="sym">🔒</span><span class="g">'+T('Поверителност','Privacy')+'</span><span>▶</span></button><button class="row play" id="bFb"><span class="sym">💡</span><span class="g">'+T('Проблем или идея','Problem or idea')+'</span><span>▶</span></button><button class="row play" id="bCr"><span class="sym">ℹ️</span><span class="g">'+T('Създатели','Credits')+'</span><span>▶</span></button><button class="row play" id="bBk"><span class="sym">💾</span><span class="g">'+T('Копие на прогреса','Progress backup')+'</span><span>▶</span></button><details><summary>'+T('Разширени','Advanced')+'</summary><button class="btn off" id="sRep">📋 Доклад за плавност</button><button class="btn off" id="sRst">Нулирай прогреса</button></details></div>');
   const set=(k,v)=>{c[k]=v;sfx.tog();persist();applySet();fit();Q=1;log('настройка '+k+'='+v);settings();};
-  $('sSnd').onclick=()=>set('snd',c.snd===false);$('sMus').onclick=()=>set('music',c.music===false);$('sVib').onclick=()=>set('vib',c.vib===false);
+  $('sSnd').onclick=()=>set('snd',c.snd===false);$('sMus').onclick=()=>set('music',c.music===false);$('sVib').onclick=()=>set('vib',c.vib===false);$('sTip').onclick=()=>set('tips',c.tips===false);
   $('vS').oninput=e=>{c.vs=e.target.value/100;};$('vS').onchange=()=>{persist();tone(520,.1,'sine',.15);};
   $('vM').oninput=e=>{c.vm=e.target.value/100;};$('vM').onchange=()=>{persist();tone(HZ(12),.2,'triangle',.08,undefined,1);};
   $('bCr').onclick=creditsOpen;
@@ -922,6 +922,20 @@ function banDraw(dt){
   ctx.fillStyle='rgb('+BAN.col+')';ctx.beginPath();ctx.roundRect(40,126,320,70,18);ctx.fill();
   ctx.fillStyle='#fff';ctx.font=ff(20);ctx.fillText(BAN.t,200,156,300);ctx.font=WCSS?ff(14):'14px system-ui';ctx.fillText(BAN.sub,200,180,300);ctx.restore();
 }
+/* ---- Топчо казва по нещо кратко: рядко, само когато помага; може да се изключи в Настройки ---- */
+let TIP=null,TIPAT=-9;
+function say(bg,en){
+  if(SAVE.set.tips===false||state!=='play'||SCT-TIPAT<3.5)return;
+  TIPAT=SCT;TIP={t:EN?en:bg,a:3};
+}
+function sayDraw(dt){
+  if(!TIP)return;TIP.a-=dt;if(TIP.a<=0||state!=='play'){TIP=null;return;}
+  ctx.save();ctx.globalAlpha=Math.min(1,TIP.a*3);ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='bold 15px system-ui';
+  const w=Math.min(340,ctx.measureText(TIP.t).width+62),x=(400-w)/2,y=84;
+  ctx.fillStyle='#000000b0';ctx.beginPath();ctx.roundRect(x,y,w,38,19);ctx.fill();ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.stroke();
+  drawHero(x+22,y+19,13,{wear:GM.id,lx:.6,ly:0});
+  ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(TIP.t,x+42,y+20,w-50);ctx.restore();
+}
 /* ---- целта на нивото стои горе, с брояч ---- */
 function goalBar(){
   const el=$('goal'),on=state==='play'&&PLV>=0;el.style.display=on?'':'none';if(!on)return;
@@ -1008,7 +1022,7 @@ function frame(now){const gap=now-lastT;if(state==='play'&&!paused&&gap<250){per
       ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b0d1a';ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
       ctx.save();ctx.beginPath();ctx.rect(0,0,400,V.H);ctx.clip();
       if(FX.sh>0)ctx.translate(Math.sin(now*.075)*FX.sh,Math.cos(now*.059)*FX.sh*.7);
-      try{G.draw();if(BUDDY[GM.id]&&state==='play'){const [x,y,r]=BUDDY[GM.id]();drawHero(x,y+bob(0,2.5,2.6),r,{wear:GM.id,lx:x<150?.8:0,ly:-.7});}fxDraw();nearDraw(now);banDraw(paused?0:dt);}finally{ctx.restore();}
+      try{G.draw();if(BUDDY[GM.id]&&state==='play'){const [x,y,r]=BUDDY[GM.id]();drawHero(x,y+bob(0,2.5,2.6),r,{wear:GM.id,lx:x<150?.8:0,ly:-.7});}fxDraw();nearDraw(now);banDraw(paused?0:dt);sayDraw(paused?0:dt);}finally{ctx.restore();}
     }
   }catch(e){showErr(e.message+' '+((e.stack||'').split('\n')[1]||''));}
   goalBar();themeSync();
@@ -1201,6 +1215,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['4.7','21.12.2026',['Топчо казва по нещо кратко в „Тайната дума“, „Мозъчна атака“ и „Сливане“ (когато помага)','Настройки: „Съвети от Топчо“ - може да се изключат'],['Topcho says a short tip in Secret Word, Brain Storm and Fusion (only when it helps)','Settings: “Topcho’s tips” - can be turned off']],
 ['4.6','21.12.2026',['Сливане: вместо 3×3 има голяма дъска 5×5','Настройки: отделна сила на звуците и на музиката','Настройки: нов екран „Създатели“'],['Fusion: a big 5×5 board replaces the 3×3 one','Settings: separate volume for sounds and for music','Settings: new “Credits” screen']],
 ['4.5','21.12.2026',['Името на играта е горе, в средата','Звезден скок: краят на сектора е отбелязан с 🏁 ФИНАЛ','Тайната дума: познатите букви и повторенията им се попълват сами','Мозъчна атака: 3 живота; 3 верни поред връщат живот или дават жокер','Пулс: лек контур при добър удар, златен при точен','Сливане: махнато е забавянето при нова голяма плочка'],['The game name is shown at the top','Star Hop: the end of a sector is marked with 🏁 FINISH','Secret Word: known letters and their repeats fill in by themselves','Brain Storm: 3 lives; 3 correct in a row give a life back or a joker','Pulse: a faint outline for a good hit, a golden one for an exact hit','Fusion: removed the pause when a new big tile appears']],
 ['4.4','18.12.2026',['Играта се отваря на английски, ако устройството ти е на чужд език'],['The game opens in English if your device language is not Bulgarian']],
@@ -1248,7 +1263,7 @@ function newsOpen(){
 function swap(c){if(LITE())return;const e=document.createElement('div');e.className='swap';e.style.background='radial-gradient(circle at 50% 45%,'+(c||'#4a3fb0')+',#0b0d1a 75%)';document.body.appendChild(e);setTimeout(()=>e.remove(),480);}
 function pick(g){
   swap(g.col);PLV=-1;
-  G=g.api;GM=g;GAME={id:g.id,name:g.name,ver:APPVER};
+  G=g.api;GM=g;GAME={id:g.id,name:g.name,ver:APPVER};TIP=null;TIPAT=-9;
   best=store.get('best',0);sndOn=SAVE.set.snd!==false;sndIcon();musIcon();
   LEVEL=store.get('lv',0);if(G.unlocked&&!G.unlocked(LEVEL))LEVEL=0;
   $('hub').style.display='none';$('back').style.display='block';$('snd').style.display='';$('gname').textContent=tr(g.name);$('gname').style.display='block';
@@ -2243,7 +2258,7 @@ function reward(){
 }
 const canShuffle=()=>shufLeft>0&&(v.includes(0)||new Set(v).size<v.length);
 function noMoves(){
-  if((undoLeft>0&&prev)||canShuffle()){stuck=true;log('числа: няма ходове, има помощник');}
+  if((undoLeft>0&&prev)||canShuffle()){stuck=true;log('числа: няма ходове, има помощник');say('Няма ходове! Върни или Разбъркай','No moves! Undo or Shuffle');}
   else endT=1.4;
   shake(10);tone(200,.3,'sine',.12,110);
 }
@@ -2453,6 +2468,8 @@ function reveal(){
     for(let i=0;i<n;i++)burst(g.x+i*(g.c+g.gap)+g.c/2,y,SK().c[0],10,150);
     popText(200,V.H*.4,rows.length>=tries?'На косъм!':['Невероятно!','Блестящо!','Отлично!','Браво!','Добре!'][Math.min(rows.length,5)-1],'#ffd23f',36);chime();buzz(80);wait=0;endT=1.3;
   }else if(rows.length>=tries){shake(10);tone(200,.35,'sine',.12,100);endT=1;}
+  else if(mark(rows[rows.length-1],word).filter(m=>m===2).length>=n-1)say('На косъм си!','So close!');
+  else if(tries-rows.length===2)say('Остават 2 опита. Помага 💡','2 tries left. 💡 can help');
 }
 function finish(){
   const win=rows[rows.length-1]===word,t=rows.length,W=word.toUpperCase();let score=0,title;
@@ -3036,11 +3053,11 @@ function show(i){
     stat('qright');statMax('qstreak',streak);if(full-left<=5){fast++;statMax('qfast',fast);}
     addCoin(1);burst(b.x+b.w/2,b.y+b.h/2,SK().c[1],18,190);popText(200,b.y-4,'+'+pts+(m>1?'  ×'+m:''),'#ffd23f',26);tone(520+streak*30,.14,'triangle',.15,900);
     if(streak%3===0){ /* 3 поредни: живот, а при пълни животи - жокер (до 3 от вид) */
-      if(lives<3){lives++;popText(200,g.card.y+g.card.h-84,'+1 ❤','#ff8aa8',26);}
-      else if(jh<=jt&&jh<3){jh++;popText(200,g.card.y+g.card.h-84,'+1 ✂️','#8dffb0',24);}
-      else if(jt<3){jt++;popText(200,g.card.y+g.card.h-84,'+1 ⏱','#8dffb0',24);}
+      if(lives<3){lives++;popText(200,g.card.y+g.card.h-84,'+1 ❤','#ff8aa8',26);say('Живот назад! ❤','A life back! ❤');}
+      else if(jh<=jt&&jh<3){jh++;popText(200,g.card.y+g.card.h-84,'+1 ✂️','#8dffb0',24);say('Нов жокер! ✂️','A new joker! ✂️');}
+      else if(jt<3){jt++;popText(200,g.card.y+g.card.h-84,'+1 ⏱','#8dffb0',24);say('Нов жокер! ⏱','A new joker! ⏱');}
     }
-  }else{lives--;missed.push([q.q,q.opts[q.ok]]);streak=0;shake(8);tone(170,.3,'sine',.14,100);buzz(60);if(i<0)popText(200,g.card.y+g.card.h-48,'Времето свърши','#ff9a9a',22);}
+  }else{lives--;if(lives===1)say('Последен живот! Внимавай','Last life! Be careful');else if(lives>1)say('Спокойно! Още '+lives+' ❤','Easy! '+lives+' ❤ left');missed.push([q.q,q.opts[q.ok]]);streak=0;shake(8);tone(170,.3,'sine',.14,100);buzz(60);if(i<0)popText(200,g.card.y+g.card.h-48,'Времето свърши','#ff9a9a',22);}
 }
 function next(){
   if(lives>0&&idx+1<list.length){idx++;half=null;ask();return;}
