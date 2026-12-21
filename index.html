@@ -219,7 +219,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='4.7';
+const APPVER='4.8';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -1215,6 +1215,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['4.8','22.12.2026',['Стрелки: нов вид - дебели цветни стрелки с очички'],['Arrows: a new look - chunky colourful arrows with little eyes']],
 ['4.7','21.12.2026',['Топчо казва по нещо кратко в „Тайната дума“, „Мозъчна атака“ и „Сливане“ (когато помага)','Настройки: „Съвети от Топчо“ - може да се изключат'],['Topcho says a short tip in Secret Word, Brain Storm and Fusion (only when it helps)','Settings: “Topcho’s tips” - can be turned off']],
 ['4.6','21.12.2026',['Сливане: вместо 3×3 има голяма дъска 5×5','Настройки: отделна сила на звуците и на музиката','Настройки: нов екран „Създатели“'],['Fusion: a big 5×5 board replaces the 3×3 one','Settings: separate volume for sounds and for music','Settings: new “Credits” screen']],
 ['4.5','21.12.2026',['Името на играта е горе, в средата','Звезден скок: краят на сектора е отбелязан с 🏁 ФИНАЛ','Тайната дума: познатите букви и повторенията им се попълват сами','Мозъчна атака: 3 живота; 3 верни поред връщат живот или дават жокер','Пулс: лек контур при добър удар, златен при точен','Сливане: махнато е забавянето при нова голяма плочка'],['The game name is shown at the top','Star Hop: the end of a sector is marked with 🏁 FINISH','Secret Word: known letters and their repeats fill in by themselves','Brain Storm: 3 lives; 3 correct in a row give a life back or a joker','Pulse: a faint outline for a good hit, a golden one for an exact hit','Fusion: removed the pause when a new big tile appears']],
@@ -3367,21 +3368,26 @@ function update(dt){
   nearBest(score);
   hud(score,(PLV>=0?'ниво '+(PLV+1):'дъска '+board)+' · '+'♥'.repeat(lives)+' · 🪙 '+RUN.coins);
 }
-/* „Неон“: светеща тръбичка с кух връх; s = колко клетки вече се е плъзнала напред */
+/* „Бонбон“: дебела цветна стрелка с очички на върха; s = колко клетки вече се е плъзнала напред */
 function drawArrow(g,a,s,col,glow){
-  const d=DIR[a.d],n=a.cells.length,head=a.cells[n-1];
+  const d=DIR[a.d],n=a.cells.length,head=a.cells[n-1],c=g.c;
   const at=t=>{if(t>n-1){const k=t-(n-1);return mid(g,[head[0]+d[0]*k,head[1]+d[1]*k]);}const i=Math.floor(t),f=t-i,p=a.cells[i],q=a.cells[Math.min(n-1,i+1)];return mid(g,[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]);};
   const pts=[at(s)];for(let i=Math.floor(s)+1;i<s+n-1;i++)pts.push(at(i));pts.push(at(s+n-1));
   const [hx,hy]=pts[pts.length-1],px=-d[1],py=d[0];
-  const tip=(f,k)=>[hx+d[0]*g.c*f+px*g.c*k,hy+d[1]*g.c*f+py*g.c*k];
-  const line=new Path2D();pts.slice(0,-1).forEach((p,i)=>i?line.lineTo(p[0],p[1]):line.moveTo(p[0],p[1]));line.lineTo(...tip(-.08,0));
-  line.moveTo(...tip(.42,0));line.lineTo(...tip(-.08,.34));line.lineTo(...tip(-.08,-.34));line.closePath();
-  ctx.lineCap='round';ctx.lineJoin='round';
+  const tip=(f,k)=>[hx+d[0]*c*f+px*c*k,hy+d[1]*c*f+py*c*k];
+  const body=new Path2D();pts.slice(0,-1).forEach((p,i)=>i?body.lineTo(p[0],p[1]):body.moveTo(p[0],p[1]));body.lineTo(...tip(-.1,0));
+  const hd=new Path2D();hd.moveTo(...tip(.5,0));hd.lineTo(...tip(-.12,.44));hd.lineTo(...tip(-.12,-.44));hd.closePath();
   const e=EL('arrows_');if(e&&col!=='#ff4d5e')col=e===2?'hsl('+Math.round((SCT*90+a.cells[0][0]*40+a.cells[0][1]*25)%360)+',90%,65%)':DECO.arrows_[e];
-  const tube=(c,w,al)=>{ctx.globalAlpha=al;ctx.strokeStyle=c;ctx.lineWidth=g.c*w;ctx.stroke(line);};
-  if(glow)tube('#ffffff',.52,.35);
-  tube(col,.42,.2);tube(col,.27,.35);tube(col,.15,1);tube('#ffffff',.045,.95);
-  if(!LITE()){ctx.setLineDash([g.c*.16,g.c*1.5]);ctx.lineDashOffset=-SCT*g.c*1.6;tube('#ffffff',.12,.85);ctx.setLineDash([]);}ctx.globalAlpha=1;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const paint=(col2,wb)=>{ctx.strokeStyle=ctx.fillStyle=col2;ctx.lineWidth=c*wb;ctx.stroke(body);ctx.lineWidth=c*.14;ctx.stroke(hd);ctx.fill(hd);};
+  if(glow){ctx.globalAlpha=.5;paint('#ffffff',.7);ctx.globalAlpha=1;}
+  ctx.save();ctx.translate(0,c*.09);paint(col,.46);paint('#00000080',.46);ctx.restore(); /* дебелина отдолу */
+  paint(col,.46);
+  ctx.save();ctx.translate(-c*.04,-c*.07);ctx.globalAlpha=.3;ctx.strokeStyle='#fff';ctx.lineWidth=c*.12;ctx.stroke(body);ctx.restore();
+  for(const k of [-.17,.17]){ /* очички: гледат натам, накъдето отива стрелката */
+    const [ex,ey]=tip(.0,k);ctx.fillStyle='#fff';ctx.strokeStyle='#2a1a3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ex,ey,c*.12,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#2a1a3a';ctx.beginPath();ctx.arc(ex+d[0]*c*.045,ey+d[1]*c*.045,c*.06,0,7);ctx.fill();
+  }
 }
 function draw(){
   const g=geo(),wo=worldNow(myWorld()),mine=own(),cols=mine?SK().f:wo.f;
