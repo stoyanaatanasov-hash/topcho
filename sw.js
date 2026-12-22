@@ -1,5 +1,5 @@
 // Топчо: работи без интернет. Сменяй CACHE при нова версия.
-const CACHE='topcho-5.6';
+const CACHE='topcho-5.7';
 const FILES=['./','index.html','path10.html','friends.html','words.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','img/k.webp','img/f.webp','img/cards.webp','img/t-btn.webp','img/t-soft.webp','img/w/hub_0.webp'];
 // Снимките на световете се пазят, щом се видят веднъж; играта ги тегли и сама, кротко, след началото.
 const keep=(q,r)=>{if(r.ok&&/\/img\//.test(q.url)){const c=r.clone();caches.open(CACHE).then(k=>k.put(q,c));}return r;};
