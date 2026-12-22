@@ -238,7 +238,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='5.1';
+const APPVER='5.2';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -480,13 +480,21 @@ function btn3d(x,y,w,h,label,wo,hot,dim){
    Мерки: радиус 100, център 0,0. Всяка фигура е [контур, пълнеж, линия, дебелина]. Перчемът е запазената му марка. */
 const oval=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0z`;
 const HY='#ffd23f',TUFT='M-26 -88C-58 -164 16 -212 78 -178C40 -176 8 -144 34 -88Z',INK='#1c1440';
+/* перчемът е пламък, който расте с искрите: пламъче -> по-голям (60) -> Легенда (450) */
+const FLAME=[[['M-26 -90C-52 -146 -8 -168 4 -196C14 -172 34 -164 30 -140C46 -148 50 -160 50 -166C62 -136 46 -112 32 -90Z','#ff8a14','#c2410c',8],['M-6 -96C-20 -126 0 -140 6 -158C18 -138 30 -126 18 -96Z','#ffd23f']],
+  [['M-32 -90C-63 -158 -10 -185 5 -219C17 -190 41 -180 37 -151C56 -161 61 -175 61 -183C76 -146 56 -117 39 -90Z','#ff7a1a','#b4380a',8],['M-8 -98C-26 -137 0 -155 8 -178C23 -152 39 -137 23 -98Z','#ffd23f'],['M84 -190Q84 -172 102 -172Q84 -172 84 -154Q84 -172 66 -172Q84 -172 84 -190Z','#fff6a8','#d98200',3]],
+  [['M-42 -88C-92 -160 -30 -188 -30 -228C-6 -210 -4 -196 2 -188C4 -214 22 -224 26 -230C38 -200 56 -192 56 -170C70 -180 74 -196 72 -204C100 -170 82 -122 42 -88Z','#ff6a1a','#b4380a',8],['M-18 -96C-42 -136 -6 -160 4 -190C16 -160 48 -140 26 -96Z','#ffd23f'],['M-4 -100C-14 -122 2 -136 6 -150C14 -134 24 -122 12 -100Z','#fffbe0'],['M-92 -186Q-92 -170 -76 -170Q-92 -170 -92 -154Q-92 -170 -108 -170Q-92 -170 -92 -186Z','#fff6a8','#d98200',3],['M108 -170Q108 -150 128 -150Q108 -150 108 -130Q108 -150 88 -150Q108 -150 108 -170Z','#fff6a8','#d98200',3]]];
+const flameAt=st=>st>=450?2:st>=60?1:0;
+let QS=null;
+const flameNow=()=>{if(QS===null)try{QS=flameAt(allStars());}catch(e){return 0;}return QS;};
 function heroFace(m,lx=0,ly=0,blink=1){
   const o=[],dx=lx*7,dy=ly*7;
-  for(const k of [-1,1]){o.push([oval(k*33,-14,23,29*blink),'#fff']);o.push([oval(k*33+4+dx,-10+dy,13,14*blink),INK]);o.push([oval(k*33+9+dx,-17+dy,4,4*blink),'#fff']);}
+  for(const k of [-1,1]){o.push([oval(k*34,-13,25,31*blink),'#fff']);o.push([oval(k*34+3+dx,-8+dy,14,16*blink),INK]);o.push([oval(k*34+9+dx,-16+dy,5,5*blink),'#fff']);}
   if(m==='lose')o.push(['M-28 48q28 -28 56 0','',INK,9],['M-58 -50l34 -10M58 -50l-34 -10','',INK,8]);
   else if(m==='win'||m==='fire')o.push(['M-36 26q36 52 72 0z','#7a2338']);
   else if(m==='fast')o.push([oval(0,40,13,16),'#7a2338']);
-  else o.push(['M-30 30q30 36 60 0z','#7a2338']);
+  else o.push(['M-40 28q40 58 80 0z','#7a2338',INK,6],['M-18 52q18 -16 36 0q-18 11 -36 0z','#ff7a8a']);
+  if(m!=='lose')o.push(['M-58 -55q22 -18 46 -8M12 -65q26 -12 46 8','',INK,9]);
   o.push([oval(-66,24,13),'#ff7a5988'],[oval(66,24,13),'#ff7a5988']);
   return o;
 }
@@ -557,13 +565,13 @@ function drawHero(x,y,r,o={}){
   ctx.drawImage(sprite('hero'+col,200,200,()=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(100,100,100,0,7);ctx.fill();const g=ctx.createRadialGradient(72,60,0,100,100,112);g.addColorStop(0,'#ffffffbf');g.addColorStop(.35,'#ffffff14');g.addColorStop(.65,'#00000000');g.addColorStop(1,'#0000006e');ctx.fillStyle=g;ctx.fill();}),-100,-100,200,200);
   shapes(heroFace(m,o.lx||0,o.ly||0,blink));if(w.mid)shapes(w.mid);shapes(my('face'));
   ctx.save();ctx.translate(0,-92);ctx.rotate(po.a*Math.PI/180);ctx.scale(po.k,po.k);ctx.translate(0,92);
-  const own_=o.col||col!==HY;if(m==='fire')shapes([[tf?tf[0]:TUFT,'#ff5a1f','#ffd23f',12]]);else shapes([tf?[tf[0],tf[1],tf[2],9]:[TUFT,own_?col:'#ff9500',own_?'#fff':'#d36b00',9]]);
+  if(!tf)shapes(FLAME[m==='fire'?2:flameNow()]);else shapes([m==='fire'?[tf[0],'#ff5a1f','#ffd23f',12]:[tf[0],tf[1],tf[2],9]]);
   ctx.restore();if(w.over)shapes(w.over);shapes(my('hat'));ctx.restore();
 }
 /* същият герой като SVG за менютата */
 const svgP=list=>list.map(([d,f,l,w])=>`<path d="${d}" fill="${f||'none'}"${l?` stroke="${l}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`).join('');
-function heroSvg(x,y,r,wear,col=HY,mood='idle'){const w=WEAR[wear]||{},tf=my('tuft');if(col===HY)col=my('col');
-  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+(f=>'<g class="eyes">'+[0,3].map(i=>svgP([f[i]])+'<g class="pup">'+svgP(f.slice(i+1,i+3))+'</g>').join('')+'</g>'+svgP(f.slice(6)))(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+'<g class="tuft">'+svgP([tf?[tf[0],tf[1],tf[2],9]:[TUFT,col===HY?'#ff9500':col,col===HY?'#d36b00':'#fff',9]])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
+function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow()){const w=WEAR[wear]||{},tf=my('tuft');if(col===HY)col=my('col');
+  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+(f=>'<g class="eyes">'+[0,3].map(i=>svgP([f[i]])+'<g class="pup">'+svgP(f.slice(i+1,i+3))+'</g>').join('')+'</g>'+svgP(f.slice(6)))(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+'<g class="tuft">'+svgP(tf?[[tf[0],tf[1],tf[2],9]]:FLAME[fl])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
 /* къде стои Топчо в игрите, в които не управляваш топче */
 const low=()=>V.H<720,PEEK=()=>[400+V.ox-6,112,24,1]; /* на нисък екран долу няма място: Топчо наднича от ръба */
 const BUDDY={pairs_:()=>low()?PEEK():[200,V.H-84,27],lights_:()=>low()?PEEK():[200,V.H-58,28],numbers_:()=>low()?PEEK():[200,V.H-50,28],words_:()=>[40,215,19],
@@ -1034,7 +1042,7 @@ function openMenu(t,res,btn){
   renderLevels();renderPath();renderCal();dayButton();$('share').style.display=state==='over'?'':'none';$('menu').style.display='flex';$('hud').textContent='';
 }
 function gameOver(score,title,stars,win){
-  state='over';NR.k=0;HM.t=0;HM.row=0;RUN.score=score;hideFinger();
+  state='over';NR.k=0;QS=null;HM.t=0;HM.row=0;RUN.score=score;hideFinger();
   const rec=score>best;if(rec){best=score;store.set('best',best);}
   const earned=Math.floor(score*GM.rate)+(RUN.coins|0)+(RUN.bonus|0);
   frPlay(GM.id);SAVE.coins+=earned;SAVE.st.games=(SAVE.st.games||0)+1;SAVE.st.totalCoins=(SAVE.st.totalCoins||0)+earned;
@@ -1154,7 +1162,7 @@ const gStars=g=>g.ext?extStars(g.id):((SAVE.path||{})[g.id]||[]).reduce((a,b)=>a
 const allStars=()=>GAMES.reduce((a,g)=>a+gStars(g),0);
 const LVSTEP=15,LVPAY=50,TRIPAY=100;
 /* пътят на Топчо: искрите са спечелените звезди; [праг, име, какво се случва сега]; всяка стъпка му пораства по една част */
-const EVO=[[0,['Топче','Ball'],['Силен вятър отнесе приятелите на Топчо и угаси перчема му. Събери искри, за да расте.','A strong wind carried Topcho’s friends away and put out his quiff. Collect sparks to help him grow.']],
+const EVO=[[0,['Топче','Ball'],['Силен вятър отнесе приятелите на Топчо и перчемът му едва мъждука. Събери искри, за да го разпалиш.','A strong wind carried Topcho’s friends away and left his flame quiff barely flickering. Collect sparks to light it up.']],
   [15,['Крачета','Little legs'],['Топчо получи крачета и вече може да тича след приятелите си.','Topcho got little legs and can run after his friends.']],
   [60,['Ръчички','Little arms'],['Две ръчички! Топчо вече маха на приятелите си отдалеч.','Two little arms! Topcho now waves to his friends from afar.']],
   [180,['Пръстчета','Fingers'],['С пръстчета Топчо може да хваща и да сочи пътя.','With fingers Topcho can grab things and point the way.']],
@@ -1166,7 +1174,7 @@ function topcho(k){const col=my('col'),ln=(d,w)=>`<path d="${d}" fill="none" str
   if(k>0)for(const s of[-1,1])p+=ln(`M${s*36} ${88+dy}L${s*42} ${148+dy}`,26)+`<ellipse cx="${s*52}" cy="${160+dy}" rx="29" ry="14" fill="#3b2a7a" stroke="#1c144066" stroke-width="5"/>`;
   if(k>3)p+=`<ellipse cx="0" cy="128" rx="64" ry="58" fill="${col}" stroke="#1c144066" stroke-width="7"/><ellipse cx="0" cy="146" rx="38" ry="30" fill="#fff" opacity=".2"/>`;
   if(k>1)for(const s of[-1,1]){p+=ln(`M${s*86} ${46+dy}Q${s*125} ${60+dy} ${s*134} ${98+dy}`,22);if(k>2)for(const f of[[-16,20],[0,26],[16,18]])p+=dot(s*134+f[0],98+dy+f[1],8.5);p+=dot(s*134,98+dy,17);}
-  return '<svg class="ico topcho" viewBox="-165 -205 330 410" aria-hidden="true">'+p+heroSvg(0,0,100,'')+'</svg>';}
+  return '<svg class="ico topcho" viewBox="-165 -205 330 410" aria-hidden="true">'+p+heroSvg(0,0,100,'',HY,'idle',flameAt(EVO[k][0]))+'</svg>';}
 const STORY={orbit_:['Приятелите са се пръснали чак до звездите. Топчо скача да ги търси.','His friends drifted all the way to the stars. Topcho jumps out to find them.'],
   rhythm_:['Една песен пази искра. Удряй в такт, за да я събудиш.','A song is hiding a spark. Hit the beat to wake it.'],
   colors_:['В долината на цветовете Топчо минава само през своя цвят.','In the valley of colors Topcho can only pass through his own.'],
@@ -1196,6 +1204,7 @@ function mapOpen(){
 const triToday=()=>{let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;const p=DAYGAMES.slice(),o=[];while(o.length<3){o.push(p.splice(h%p.length,1)[0]);h=(h*48271+7)>>>0;}return o;};
 const triDone=id=>((SAVE.daily||{})[id]||{}).d===today();
 function hubTop(){
+  QS=null;
   if((SAVE.st.games||0)>=6&&!SAVE.bk&&!SAVE.bkAsked){SAVE.bkAsked=1;persist();setTimeout(()=>toast(EN?'💾 Progress is saved only on this device. Save a backup in Settings':'💾 Прогресът се пази само на това устройство. Запази копие от Настройки'),1500);}
   const st=allStars(),lv=1+Math.floor(st/LVSTEP),k=evoAt(st),nx=EVO[k+1],L=EN?1:0;
   if(lv>(SAVE.plv||1)){const c=(lv-(SAVE.plv||1))*LVPAY;SAVE.coins+=c;SAVE.plv=lv;persist();toast('✨ '+(lv-1)*LVSTEP+(EN?' sparks! +':' искри! +')+c+' 🪙');}
@@ -1273,6 +1282,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['5.2','22.12.2026',['Топчо с ново лице: вежди, по-големи очи и усмивка','Перчемът е пламък, който расте с твоите искри'],['Topcho has a new face: eyebrows, bigger eyes and smile','His quiff is a flame that grows with your sparks']],
 ['5.1','22.12.2026',['Нова корица: Топчо се търкулва при първото влизане','Приятелство с Топчо и комплекти със сцена','Витрина на колекцията, картичка за споделяне и две редки награди от дневните подаръци'],['New opening: Topcho rolls in on your first visit','Friendship with Topcho and outfit sets with a scene','Collection showcase, a card to share and two rare rewards from daily gifts']],
 ['5.0','22.12.2026',['Животите горе са малки Топчовци','Топчо брои серията ти, празнува на крайния екран и наднича от ръба на малки екрани'],['Lives are now tiny Topchos','Topcho counts your streak, celebrates on the end screen and peeks from the edge on small screens']],
 ['4.9','22.12.2026',['Топчо оживя: диша, мига, гледа към пръста ти и задрямва, ако го оставиш'],['Topcho came alive: he breathes, blinks, watches your finger and dozes off if left alone']],
