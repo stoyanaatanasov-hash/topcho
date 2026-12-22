@@ -1018,7 +1018,7 @@ function sayDraw(dt){
   ctx.save();ctx.globalAlpha=Math.min(1,TIP.a*3);ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='bold 15px system-ui';
   const w=Math.min(340,ctx.measureText(TIP.t).width+62),x=(400-w)/2,y=G.tipY?G.tipY():84;
   ctx.fillStyle='#000000b0';ctx.beginPath();ctx.roundRect(x,y,w,38,19);ctx.fill();ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.stroke();
-  drawHero(x+22,y+19,13,{wear:GM.id,lx:.6,ly:0});
+  (G.hero||drawHero)(x+22,y+19,13,{wear:GM.id,lx:.6,ly:0});
   ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(TIP.t,x+42,y+20,w-50);ctx.restore();
 }
 /* ---- целта на нивото стои горе, с брояч ---- */
@@ -3663,20 +3663,20 @@ function update(dt){
 const tier=(h,top)=>Math.max(0,Math.min(5,Math.ceil(h/top*6)-1)),cols=()=>worldNow(0).f;
 /* 3D картинки (снимани модели): p = Топчо и бонуси, tN = тухли на свят N, sN = сцена на свят N */
 const IMG={},pic=n=>{let i=IMG[n];if(!i){i=IMG[n]=new Image();i.onerror=()=>log('липсва картинка '+n);i.src='img/zalp/'+n+'.webp';}return i.complete&&i.naturalWidth?i:null;};
-const AT={heroidle:[0,0,264,240],herowin:[266,0,264,240],herolose:[532,0,264,240],flame0:[798,0,200,216],flame1:[0,242,200,216],flame2:[202,242,200,216],ball0:[404,242,120,144],plus:[526,242,128,128],rayh:[656,242,128,128],rayv:[786,242,128,128],rayx:[0,460,128,128],two:[130,460,128,128],fan:[260,460,128,128],star:[390,460,128,128],bomb:[520,460,128,128],sprout:[650,460,128,128],shard1:[780,460,128,128],shard2:[0,590,128,128],shard3:[130,590,128,128],friend:[260,590,104,104],plate:[366,590,216,68],pupil:[584,590,48,52]};
+const AT={heroidle:[0,0,264,240],herosmirk:[266,0,264,240],herowin:[532,0,264,240],herolose:[0,242,264,240],flame0:[266,242,200,216],flame1:[468,242,200,216],flame2:[670,242,200,216],ball0:[872,242,120,144],plus:[0,484,128,128],rayh:[130,484,128,128],rayv:[260,484,128,128],rayx:[390,484,128,128],two:[520,484,128,128],fan:[650,484,128,128],star:[780,484,128,128],bomb:[0,614,128,128],sprout:[130,614,128,128],shard1:[260,614,128,128],shard2:[390,614,128,128],shard3:[520,614,128,128],friend:[650,614,104,104],plate:[756,614,216,68],pupil:[974,614,48,52]};
 const wi=()=>theme().indexOf(worldNow(0));
 /* част от картинката с център (x, y) и ширина w */
 function put(n,x,y,w){const i=pic('p'),a=AT[n];if(i){const h=w*a[3]/a[2];ctx.drawImage(i,a[0],a[1],a[2],a[3],x-w/2,y-h/2,w,h);}}
 const dye=(col,f)=>{if(col!==HY){ctx.save();ctx.beginPath();f();ctx.clip();ctx.globalCompositeOperation='color';ctx.fillStyle=col;ctx.fillRect(-150,-150,300,300);ctx.restore();}};
 function ball(x,y,r,col){if(pic('p'))ctx.drawImage(sprite('v3'+r+col,r*3,r*3.6,()=>{ctx.translate(r*1.5,r*2.14);put('ball0',0,-r*.34,r*3);dye(col,()=>ctx.arc(0,0,r*.98,0,7));},2),x-r*1.5,y-r*2.14,r*3,r*3.6);}
 /* 3D Топчо: тялото е снимка, погледът и пламъкът се движат; дрехите от гардероба са отгоре */
-function hero(x,y,r,lx,ly,lean){
+function hero(x,y,r,lx,ly,lean,sly){
   const m=HM.t>0?HM.m:'idle',col=my('col'),tf=my('tuft'),lv=lvNow(),calm=LITE(),sway=calm?0:Math.sin(SCT*(m==='fire'?16:5))*7,po=tuftPose(m,sway,lean),jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,br=calm?0:Math.sin(SCT*2.4)*.025,bl=blinkAt(SCT),bd=heroBody(col,lv),sad=m==='lose';
   ctx.save();ctx.translate(x,y-jump*r);ctx.scale(r/100,r/100);ctx.translate(0,100);ctx.scale(1-br,1+br);ctx.translate(0,-100);
   if(lv>=4)shapes([bd.back.shift()]);
   ctx.save();ctx.translate(0,-88);ctx.rotate(po.a*Math.PI/180);ctx.scale(po.k,po.k);ctx.translate(0,88);if(tf)shapes([[tf[0],tf[1],tf[2],9]]);else put('flame'+(m==='fire'?2:flameNow()),0,-166,290);ctx.restore();
-  put(sad?'herolose':m==='idle'?'heroidle':'herowin',0,0,300);dye(col,()=>{ctx.arc(0,0,99,0,7);for(const k of [-1,1]){ctx.moveTo(k*110+26,36);ctx.arc(k*110,36,30,0,7);}});
-  for(const k of [-1,1])if(bl<.9)shapes([[oval(k*34,-15,27,34),col===HY?'#e09a12':col],[`M${k*34-22} -8q22 14 44 0`,'',INK,8]]);else put('pupil',k*35+lx*8,-12+ly*9,39);
+  put(sad?'herolose':m!=='idle'?'herowin':sly?'herosmirk':'heroidle',0,0,300);dye(col,()=>{ctx.arc(0,0,99,0,7);for(const k of [-1,1]){ctx.moveTo(k*110+26,36);ctx.arc(k*110,36,30,0,7);}});
+  for(const k of [-1,1])if(bl<.9)shapes([[oval(k*30,-16,28,34),col===HY?'#e09a12':col],[`M${k*30-20} -8q20 13 40 0`,'',INK,8]]);else put('pupil',k*28+lx*8,-13+ly*8,44);
   if(lv>=1)shapes(bd.back);if(lv>=2)shapes(bd.front);shapes(my('face'));shapes(my('hat'));ctx.restore();
 }
 function brick(b,dy){
@@ -3720,12 +3720,15 @@ function draw(){
   if(aim&&aim.a!==null&&aim.far&&state==='play')aimLine();
   debris();const hc=my('col');if(Z)for(const p of Z.b)ball(OX+p.x,T+p.y,9.5,hc);
   const n=Z?Z.left:S.balls,hx=OX+heroX,hy=T+FY+10,l=aim&&aim.a!==null?aim.a:Math.PI/2;
-  shadow3(hx,hy+25,21);hero(hx,hy,20,Math.cos(l),-Math.sin(l),aim?Math.cos(l)*25:0);
-  if(state==='play'){if(n){const s=hx>300?-1:1;ctx.font=ff(17);ctx.textAlign=s>0?'left':'right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('×'+n,hx+s*28,hy+8);ctx.textBaseline='alphabetic';}
+  shadow3(hx,hy+27,23);
+  /* поглед: при прицел - натам; във въздуха - след първото топче; иначе - към играча */
+  const eye=aim&&aim.a!==null?{x:Math.cos(l),y:-Math.sin(l)}:Z&&Z.b.length?{x:Z.b[0].x+OX-hx,y:Z.b[0].y+T-hy}:{x:Math.sin(SCT*.7)*.3,y:0},el=Math.max(1,Math.hypot(eye.x,eye.y));
+  hero(hx,hy,22,eye.x/el,eye.y/el,aim?Math.cos(l)*25:0,!!aim);
+  if(state==='play'){if(n){const s=hx>300?-1:1;ctx.font=ff(17);ctx.textAlign=s>0?'left':'right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('×'+n,hx+s*35,hy+8);ctx.textBaseline='alphabetic';}
     if(Z&&Z.t>70){const b=FBTN();btn3d(b.x,b.y,b.w,b.h,fast?(EN?'▶ Normal':'▶ Нормално'):(EN?'⏩ Speed up':'⏩ Ускори'),wo,fast);}}
 }
 /* peek: само за автоматичния тест */
-return {tipY:()=>TOP()+FY-88,init,begin,onDown,onMove,onUp,update,draw,peek:()=>({S,Z,top:TOP()})};
+return {hero:(x,y,r)=>hero(x,y,r,0,0,0,false),tipY:()=>TOP()+FY-88,init,begin,onDown,onMove,onUp,update,draw,peek:()=>({S,Z,top:TOP()})};
 })()}));
 GAMES.push({"ext": "path10.html", "id": "path10_", "name": "Пътека 10", "col": "#2d3163"},{"ext": "friends.html", "id": "friends_", "name": "Приятели", "col": "#1f5a52"});
 buildHub();
