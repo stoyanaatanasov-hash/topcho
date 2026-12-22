@@ -133,6 +133,8 @@ body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .eyes{transform-box:view-box;tra
 .life::before{content:'';position:absolute;left:5px;top:-5px;width:7px;height:7px;border-radius:100% 0 100% 0;background:#ff9500}
 .life.off{filter:grayscale(1) brightness(.55)}
 svg.me.fin{display:block;width:84px;height:84px;margin:0 auto -4px;overflow:visible}
+.scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}.scene i{position:absolute;font-style:normal;font-size:22px;opacity:.85;left:6px;top:10px}.scene i:nth-child(2){left:auto;right:8px;top:18px}.scene i:nth-child(3){top:auto;bottom:8px;left:22px}.scene i:nth-child(4){left:auto;right:24px;top:auto;bottom:14px}.mel{position:relative}.mel .scene{right:auto;width:118px}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}.shelf>span{display:flex;align-items:center;justify-content:center;background:#00000038;border-radius:12px;aspect-ratio:1}.shelf svg.me{width:100%;height:100%}.shelf .no>*{filter:brightness(0);opacity:.35}
 @keyframes ibreath{from{scale:1.012 .988}to{scale:.988 1.012}}
 @keyframes iblink{0%,38%,41%,43%,45%,97%,100%{scale:1 1}39.5%,44%,98.5%{scale:1 .12}}
 @keyframes ibob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
@@ -205,7 +207,15 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 #menu.over #mic{position:relative}#menu.over #mic::before{width:260px;height:260px;margin:-130px;z-index:-1}
 #toast span{animation:mpop .4s cubic-bezier(.2,.9,.3,1.4)}
 #splash{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#4a3fb0,#14162e 70%);animation:fade .2s reverse 1.1s forwards}
-#splash svg{width:170px;height:170px;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both}#splash b{font-size:26px;text-align:center;padding:0 20px;animation:mpop .5s .35s both}@keyframes drop{from{transform:translateY(-60vh)}70%{transform:translateY(0) scale(1.15,.82)}}
+#splash svg{width:170px;height:170px;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both}#splash b{font-size:26px;text-align:center;padding:0 20px;animation:mpop .5s .35s both}#splash.cover{pointer-events:auto;animation:none;background:radial-gradient(circle at 50% 42%,#2b2470,#05060f 75%)}
+#splash.cover svg{width:200px;height:200px;cursor:pointer;animation:roll 2.4s cubic-bezier(.2,.7,.3,1) both}
+#splash.cover svg .tuft{transform-origin:0 -88px;transform-box:view-box;animation:perk .7s 2.8s cubic-bezier(.3,1.8,.5,1) both}
+#splash.cover svg.giggle{animation:giggle .3s ease-in-out 3}
+#splash.cover b{animation:mpop .5s 3.2s both}#splash.cover small{font-size:15px;opacity:.8;animation:mpop .5s 4s both}
+#iskip{position:absolute;right:14px;bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffffff26;color:#fff;font:inherit;font-size:16px}
+@keyframes roll{0%{transform:translate(-75vw,-20vh) rotate(-900deg)}45%{transform:translate(-25vw,30px) rotate(-360deg)}60%{transform:translate(-12vw,-34px) rotate(-180deg)}100%{transform:none}}
+@keyframes perk{from{transform:rotate(80deg)}to{transform:none}}@keyframes giggle{50%{transform:scale(1.1,.9)}}
+@keyframes drop{from{transform:translateY(-60vh)}70%{transform:translateY(0) scale(1.15,.82)}}
 .calm #mbox,.calm #pause>*,.calm #menu>*,.calm #wcard div,.calm #wcard i,.calm #wcard div::before,.calm #menu #mic::before,.calm #mbox .how{animation:none}
 </style></head><body>
 <canvas id="c"></canvas>
@@ -228,7 +238,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='5.0';
+const APPVER='5.1';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -487,15 +497,16 @@ const MY={
  tuft:{t:['Перчем','Quiff'],v:[[0,null],[250,['M-34 -88L-24 -170L-4 -124L12 -186L26 -122L52 -164L38 -86Z','#ff3b30','#a81c14']],[500,['M-46 -84a24 24 0 1 1 26 -30a26 26 0 1 1 44 0a24 24 0 1 1 22 32Z','#8fe3ff','#2a8fb8']],null,['gold',[TUFT,'#fff3a0','#d99a00']]]},
  hat:{t:['Шапка','Hat'],v:[[0,[]],[200,[['M-92 -52L-100 -156L-30 -94Z','#ff5fa8','#fff',6],[oval(-100,-158,15),'#7ff0ff']]],null,
    [400,[['M-102 -40C-108 -122 -14 -134 0 -98Z','#2f7cff','#1b4a9c',7],['M-102 -46l-44 8q4 16 48 12z','#1b4a9c']]],[900,[['M-108 -168h70l6 76h-70z','#221a3a','#fff',5],['M-132 -88l120 -22 4 18-120 22z','#221a3a','#fff',5],['M-106 -112l72 -6 1 14-72 8z','#ff4d5e']]],
-   ['crown',[['M-104 -58L-118 -136L-84 -106L-64 -152L-44 -106L-10 -132L-26 -70Z','#ffd23f','#b8860b',8],[oval(-66,-96,10),'#ff4d5e']]]]},
+   ['crown',[['M-104 -58L-118 -136L-84 -106L-64 -152L-44 -106L-10 -132L-26 -70Z','#ffd23f','#b8860b',8],[oval(-66,-96,10),'#ff4d5e']]],
+   ['gift7',[['M-30 -98Q-110 -175 -150 -140Q-96 -138 -62 -82Z','#8fe3ff88'],[star5(6,-124,46),'#fff3a0','#d99a00',7]]]]},
  face:{t:['Очила','Glasses'],v:[[0,[]],[300,[[oval(-33,-14,31)+oval(33,-14,31),'','#5a3a22',9],['M-3 -20h6','','#5a3a22',9]]],[600,[['M-68 -36h60v24q-30 26 -60 0zM8 -36h60v24q-30 26 -60 0z','#14122a','#fff',4],['M-10 -30h20','','#14122a',9]]],['star',[[star5(-33,-14,38)+star5(33,-14,38),'#ffd23f88','#d99a00',6]]]]},
- fx:{t:['Ефект при победа','Victory effect'],v:[[0,''],[300,'★'],null,[600,'✿'],['rain','💎']]}
+ fx:{t:['Ефект при победа','Victory effect'],v:[[0,''],[300,'★'],null,[600,'✿'],['rain','💎'],['gift14','☄']]}
 };
 let TRY={};
 const myIdx=k=>TRY[k]!==undefined?TRY[k]:((SAVE.top||{})[k]||0),my=k=>(MY[k].v[myIdx(k)]||MY[k].v[0])[1];
 /* трофеи: не се купуват, печелят се */
 const CUPS={gold:['Стани „Легенда“ (искри)','Become a Legend (sparks)',()=>allStars(),450],crown:['Посети местата на картата','Visit every place on the map',()=>GAMES.filter(g=>gStars(g)>0).length,13],
- star:['Събери искри','Collect sparks',()=>allStars(),100],rain:['Изиграй игри','Play games',()=>SAVE.st.games||0,100]};
+ star:['Събери искри','Collect sparks',()=>allStars(),100],gift7:['Отвори 7 дневни подаръка','Open 7 daily gifts',()=>SAVE.st.days||0,7],gift14:['Отвори 14 дневни подаръка','Open 14 daily gifts',()=>SAVE.st.days||0,14],rain:['Изиграй игри','Play games',()=>SAVE.st.games||0,100]};
 /* две съкровища на игра: цветове (skins 1 и 2) + елемент; първо се отключват с искри, после се купуват */
 const DECO={orbit_:['','🌙','🛸'],rhythm_:['','♪','★'],colors_:['','★','♥'],gravity_:['','💎','🍓'],pairs_:['','♛','☾'],lights_:['','★','♥'],numbers_:['','★','♥'],words_:['','✦','♥'],
  quiz_:['','🦉','🐲'],blocks_:['','●','★'],arrows_:['','#ffd23f','🌈'],path10_:['','#ffd23f','#ff6fb5']};
@@ -664,6 +675,7 @@ function showDaily(){
   page(T('Дневна награда','Daily reward'),onStage('<span class="gift'+(can?'':' open')+'">'+(can?'🎁':'✨')+'</span>'+heroPic({},'big'),can?T('Отвори ме!','Open me!'):T('Утре пак!','See you tomorrow!')),
     '<div class="week">'+DAILY.map((v,i)=>'<div class="'+(can&&i===idx?'now':i<idx||(!can&&i===got)?'done':'')+'"><small>'+T('Ден ','Day ')+(i+1)+'</small><b>'+(i===6?'💰':'🪙')+'</b><small>'+v+'</small></div>').join('')+'</div>'+
     '<p class="hint">'+(can?T('Пропуснат ден не те връща в началото.','A missed day never resets you.'):T('Утре: ','Tomorrow: ')+DAILY[idx]+' 🪙')+'</p>'+
+    ((n,g)=>g?'<p class="hint">'+T('Рядка награда след още '+(g-n)+' подаръка (само оттук)','Rare reward in '+(g-n)+' gifts (only from here)')+' ☄</p>':'')(SAVE.st.days||0,[7,14].find(g=>g>(SAVE.st.days||0)))+
     (can?'<button class="btn act" id="claim">'+T('Отвори подаръка','Open the gift')+'</button>':''));
   if(can)$('claim').onclick=()=>{SAVE.coins+=DAILY[idx];SAVE.st.totalCoins=(SAVE.st.totalCoins||0)+DAILY[idx];SAVE.lastDay=t;SAVE.dayIdx=(idx+1)%7;SAVE.st.days=(SAVE.st.days||0)+1;persist();updCoins();chime();checkAch();$('bDay').classList.remove('dot');showDaily();party();toast('+'+DAILY[idx]+' 🪙');};
 }
@@ -694,6 +706,27 @@ function achOpen(){
 }
 const playGame=id=>{const g=GAMES.find(x=>x.id===id);closeModal();SAVE.last=g.id;persist();pushNav();g.ext?openExt(g):pick(g);};
 $('bAch').onclick=()=>{ATAB='cups';achOpen();};
+/* приятелство: всяка различна игра за деня дава точка; 8 точки = ниво (+40); 3 игри = Топчо е във форма */
+const FRSTEP=8;
+const frNow=()=>{const f=SAVE.fr||{p:0,d:'',g:[]};return f.d===today()?f:{p:f.p,d:today(),g:[]};};
+const frLvl=()=>1+Math.floor(frNow().p/FRSTEP),inForm=()=>frNow().g.length>=3;
+function frPlay(id){const f=frNow();if(f.g.includes(id))return;const l=frLvl();f.g=[...f.g,id];f.p++;SAVE.fr=f;
+  if(f.g.length===3)toast(EN?'Topcho is on top form! 😄':'Топчо е във форма! 😄');
+  if(frLvl()>l){SAVE.coins+=40;toast((EN?'Friendship level ':'Приятелство ниво ')+frLvl()+'! +40 🪙');}}
+/* комплекти: носиш ли целия, зад Топчо се появява сцена */
+const SETS=[{n:['Купон','Party'],w:{hat:1,col:3,fx:1},e:'🎈🎉'},{n:['Космос','Space'],w:{col:1,tuft:2,face:2},e:'🪐🚀'},{n:['Крал','Royal'],w:{hat:5,tuft:4,face:3},e:'🏰✨'}];
+const setNow=()=>SETS.find(x=>Object.entries(x.w).every(([k,i])=>myIdx(k)===i));
+const sceneHtml=()=>{const x=setNow();if(!x)return '';const [a,b]=[...x.e];return '<span class="scene" aria-hidden="true"><i>'+a+'</i><i>'+b+'</i><i>'+a+'</i><i>'+b+'</i></span>';};
+const ITEMS=()=>Object.entries(MY).flatMap(([k,m])=>m.v.map((x,i)=>x&&i?{k,i,own:has('t'+k+i,x[0])}:null).filter(Boolean));
+function showcase(L){const all=ITEMS(),T=(bg,en)=>L?en:bg;
+  return '<p class="hint">'+T('Колекция: ','Collection: ')+all.filter(x=>x.own).length+'/'+all.length+'</p><div class="shelf">'+all.map(x=>'<span class="'+(x.own?'':'no')+'">'+(x.k==='fx'?'<span class="sym">'+MY.fx.v[x.i][1]+'</span>':heroPic({[x.k]:x.i}))+'</span>').join('')+'</div>'+
+    SETS.map(x=>{const w=Object.entries(x.w),n=w.filter(([k,i])=>has('t'+k+i,MY[k].v[i][0])).length;return '<button class="row play" data-set="'+SETS.indexOf(x)+'"'+(n<w.length?' disabled':'')+'><span class="g"><b>'+x.e+' '+x.n[L]+'</b><small>'+(n<w.length?n+'/'+w.length+' · '+w.map(([k])=>MY[k].t[L]).join(', '):T('Докосни, за да го облечеш','Tap to wear it'))+'</small></span></button>';}).join('');}
+/* картичка със снимка на Топчо: споделяне, а където не може - сваляне */
+function photo(){const svg=heroPic({},'big').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640"').replace(/<circle r="100" fill="url\(#ics\)"\/>/,''),img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=720;c.height=900;const x=c.getContext('2d');x.fillStyle='#2b2470';x.fillRect(0,0,720,900);x.drawImage(img,40,60,640,640);x.fillStyle='#fff';x.textAlign='center';x.font='bold 46px system-ui';x.fillText(EN?'Topcho’s Quest':'Приключенията на Топчо',360,780,680);x.font='30px system-ui';x.fillText('topcho.pages.dev',360,840);
+    c.toBlob(async b=>{try{const f=new File([b],'topcho.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='topcho.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}catch(e){if(e.name!=='AbortError')log('снимка: '+e.message);}});};
+  img.onerror=()=>log('снимка: не се зареди');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
 /* ---- магазин за външен вид ---- */
 let STAB='me',CAT_='hat',GAME_='orbit_',PICK=null,SAY='';
 const heroPic=(over,cls='',mood,wear='')=>{const old=TRY;TRY=Object.assign({},old,over);const h='<svg class="me '+cls+'" viewBox="-160 -200 320 320" aria-hidden="true">'+heroSvg(0,0,100,wear,HY,mood)+'</svg>';TRY=old;return h;};
@@ -714,6 +747,7 @@ function shop(){
     else if(has(key,p))act=[T('Сложи','Wear it'),()=>{(SAVE.top=SAVE.top||{})[CAT_]=i;SAY=T('Отиваме!','Let’s go!');}];
     else if(CUPS[p])act=['🔒 '+CUPS[p][L]+' · '+CUPS[p][2]()+'/'+CUPS[p][3]];
     else act=[T('Купи за ','Buy for ')+p+' 🪙',()=>{if(!buy(key,p))return false;(SAVE.top=SAVE.top||{})[CAT_]=i;SAY=T('Ураа! Мой е!','Yay! It’s mine!');return 'party';}];
+  }else if(STAB==='show'){body=showcase(L);act=[T('📸 Картичка с Топчо','📸 Topcho card'),null,'bPhoto'];
   }else if(STAB==='games'){const g=GAMES.find(x=>x.id===GAME_),cur=trNow(g.id),t=PICK===null?cur:PICK,n=gStars(g);
     const look=k=>{const c=(g.skins||[])[k],d=(DECO[g.id]||[])[k]||'';return '<span class="look" style="background:linear-gradient(135deg,'+(c?c.c[0]+','+(c.c[1]||c.c[0]):d[0]==='#'?d+',#2d3163':'#3a3f7a,#1a1d3a')+')"><b>'+(d[0]==='#'?'●':d||'—')+'</b></span>';};
     body='<div class="chips">'+GAMES.map(x=>'<button class="chip gm'+(x.id===g.id?' on':'')+'" data-game="'+x.id+'" aria-label="'+x.name+'">'+ico(x.id)+'</button>').join('')+'</div>';
@@ -728,18 +762,20 @@ function shop(){
     }
   }
   const h='<div class="wtop"><h2>'+T('Гардеробът на Топчо','Topcho’s Wardrobe')+'</h2><b>'+SAVE.coins+' 🪙</b><button class="chip" id="mclose" aria-label="Затвори">✕</button></div>'+
-    '<div class="stage" style="--g:'+glow+'"><span class="say">'+(SAY||T('Пробвай ме!','Try me on!'))+'</span><div class="actor'+(SAY?' jump':'')+'">'+stage+'</div></div>'+
-    '<div class="tabs">'+[['me','Топчо','Topcho'],['games','Съкровища','Treasures']].map(([k,b,e])=>'<button class="chip'+(STAB===k?' on':'')+'" data-tab="'+k+'">'+T(b,e)+'</button>').join('')+'</div>'+body+
+    '<div class="stage" style="--g:'+glow+'">'+sceneHtml()+'<span class="say">'+(SAY||(setNow()?T('Комплект „','Set: ')+setNow().n[L]+T('“!','!'):T('Пробвай ме!','Try me on!')))+'</span><div class="actor'+(SAY?' jump':'')+'">'+stage+'</div></div>'+
+    '<div class="tabs">'+[['me','Топчо','Topcho'],['games','Съкровища','Treasures'],['show','Витрина','Showcase']].map(([k,b,e])=>'<button class="chip'+(STAB===k?' on':'')+'" data-tab="'+k+'">'+T(b,e)+'</button>').join('')+'</div>'+body+
     (act?'<button class="btn act'+(act[1]||act[2]?'':' off')+'" id="'+(act[2]||'act')+'">'+act[0]+'</button>':'');
   const box=$('mbox'),reel=box.querySelector('.chips'),x=reel?reel.scrollLeft:0;openModal(h);box.className='ward';if(box.querySelector('.chips'))box.querySelector('.chips').scrollLeft=x;
   const redo=()=>{shop();},all=(q,f)=>box.querySelectorAll(q).forEach(b=>b.onclick=()=>{f(b.dataset,+b.dataset.i);redo();});
   $('mclose').onclick=()=>{TRY={};PICK=null;closeModal();};
   all('[data-tab]',d=>{STAB=d.tab;TRY={};PICK=null;SAY='';});
+  all('[data-set]',d=>{SAVE.top=Object.assign(SAVE.top||{},SETS[+d.set].w);TRY={};PICK=null;SAY='';shopDone();});
   all('[data-cat]',d=>{CAT_=d.cat;TRY={};PICK=null;SAY='';});
   all('[data-game]',d=>{GAME_=d.game;PICK=null;SAY='';});
   all('[data-my]',(d,i)=>{PICK=i;TRY={[d.my]:i};SAY=['Ооо!','Как ми стои?','Харесва ми!','Хмм…'].map(tr)[i%4];});
   all('[data-tr]',(d,i)=>{PICK=i;SAY=T('Виж какво крия!','Look at this!');});
   if($('act')&&act[1])$('act').onclick=()=>{const r=act[1]();if(r===false)return;TRY={};PICK=null;shopDone();shop();if(r==='party')party();};
+  if($('bPhoto'))$('bPhoto').onclick=photo;
   if($('bFr'))$('bFr').onclick=()=>{TRY={};closeModal();openExt(GAMES.find(g=>g.id==='friends_'));EXT.src+='#shop';};
 }
 /* еднократно: монетите за махнатите неща се връщат, купените цветове стават съкровища */
@@ -1001,7 +1037,7 @@ function gameOver(score,title,stars,win){
   state='over';NR.k=0;HM.t=0;HM.row=0;RUN.score=score;hideFinger();
   const rec=score>best;if(rec){best=score;store.set('best',best);}
   const earned=Math.floor(score*GM.rate)+(RUN.coins|0)+(RUN.bonus|0);
-  SAVE.coins+=earned;SAVE.st.games=(SAVE.st.games||0)+1;SAVE.st.totalCoins=(SAVE.st.totalCoins||0)+earned;
+  frPlay(GM.id);SAVE.coins+=earned;SAVE.st.games=(SAVE.st.games||0)+1;SAVE.st.totalCoins=(SAVE.st.totalCoins||0)+earned;
   const mt=pathCheck(true)+dayFinish(score);
   SHARE=['Приключенията на Топчо · '+GM.name,title||'','Резултат: '+score,shareExtra].filter(Boolean).map(tr).join('\n');shareExtra='';
   if(rec&&score>0){burst(200,V.H*.4,'#ffd23f',30,240);chime();}
@@ -1167,7 +1203,7 @@ function hubTop(){
   if(n===3&&T.d!==today()){const y=new Date(Date.now()-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
     SAVE.tri={d:today(),n:T.d===yd?T.n+1:1};SAVE.coins+=TRIPAY;persist();toast((EN?'Daily three done! +':'Тройката е готова! +')+TRIPAY+' 🪙');chime();}
   const streak=(SAVE.tri||{}).n||0;
-  $('me').innerHTML='<button class="mel" id="mel">'+topcho(k)+'<b>'+EVO[k][1][L]+'</b><span>'+EVO[k][2][L]+'</span><u><s style="width:'+(nx?Math.round((st-EVO[k][0])*100/(nx[0]-EVO[k][0])):100)+'%"></s></u><small>✨ '+st+(nx?' · '+(EN?(nx[0]-st)+' more sparks to the next change':'още '+(nx[0]-st)+' искри до следващата промяна'):'')+'</small></button><button class="btn" id="bMap">🗺 '+(EN?'Adventure map':'Карта на приключението')+'</button>'+
+  $('me').innerHTML='<button class="mel" id="mel">'+sceneHtml()+topcho(k)+'<b>'+EVO[k][1][L]+'</b><span>'+EVO[k][2][L]+'</span><u><s style="width:'+(nx?Math.round((st-EVO[k][0])*100/(nx[0]-EVO[k][0])):100)+'%"></s></u><small>✨ '+st+(nx?' · '+(EN?(nx[0]-st)+' more sparks to the next change':'още '+(nx[0]-st)+' искри до следващата промяна'):'')+'</small><small>❤ '+(EN?'Friendship ':'Приятелство ')+frLvl()+' · '+(inForm()?(EN?'on top form 😄':'във форма 😄'):(EN?'games today ':'игри днес ')+frNow().g.length+'/3')+'</small></button><button class="btn" id="bMap">🗺 '+(EN?'Adventure map':'Карта на приключението')+'</button>'+
     '<div class="tri"><p><b>'+(EN?'Today’s three':'Днешната тройка')+'</b><small>'+(n===3?(EN?'Done · days in a row: ':'Готово · поредни дни: ')+streak:n+'/3 · +'+TRIPAY+' 🪙')+'</small></p><div>'+
     tri.map(id=>{const g=GAMES.find(x=>x.id===id);return '<button class="tg'+(triDone(id)?' ok':'')+'" data-g="'+id+'" style="background:'+g.col+'">'+ico(id,'art')+'<span>'+(triDone(id)?'✓ ':'')+g.name+'</span></button>';}).join('')+'</div></div>';
   $('mel').onclick=()=>{ATAB='me';achOpen();};
@@ -1237,6 +1273,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['5.1','22.12.2026',['Нова корица: Топчо се търкулва при първото влизане','Приятелство с Топчо и комплекти със сцена','Витрина на колекцията, картичка за споделяне и две редки награди от дневните подаръци'],['New opening: Topcho rolls in on your first visit','Friendship with Topcho and outfit sets with a scene','Collection showcase, a card to share and two rare rewards from daily gifts']],
 ['5.0','22.12.2026',['Животите горе са малки Топчовци','Топчо брои серията ти, празнува на крайния екран и наднича от ръба на малки екрани'],['Lives are now tiny Topchos','Topcho counts your streak, celebrates on the end screen and peeks from the edge on small screens']],
 ['4.9','22.12.2026',['Топчо оживя: диша, мига, гледа към пръста ти и задрямва, ако го оставиш'],['Topcho came alive: he breathes, blinks, watches your finger and dozes off if left alone']],
 ['4.8','22.12.2026',['Стрелки: нов вид - дебели цветни стрелки с очички'],['Arrows: a new look - chunky colourful arrows with little eyes']],
@@ -3437,7 +3474,13 @@ if((SAVE.st.games||0)>=1&&SAVE.lastDay!==today())setTimeout(()=>showDaily(true),
 requestAnimationFrame(frame);
 wardMigrate();
 /* начален екран: кратък, не спира докосванията и сам изчезва */
-if(!LITE()){const e=document.createElement('div');e.id='splash';e.setAttribute('aria-hidden','true');e.innerHTML=heroPic({},'big')+'<b>'+(EN?'Topcho’s Quest':'Приключенията на Топчо')+'</b>';document.body.appendChild(e);setTimeout(()=>e.remove(),1350);}
+/* начален екран: първия път Топчо се търкулва (корица с „Пропусни“), после само кратко поздравява */
+if(!LITE()){const first=!SAVE.intro&&!matchMedia('(prefers-reduced-motion:reduce)').matches,e=document.createElement('div');e.id='splash';
+  e.innerHTML=heroPic({},'big')+'<b>'+(EN?'Topcho’s Quest':'Приключенията на Топчо')+'</b>'+(first?'<small>'+(EN?'Tap me!':'Докосни ме!')+'</small><button class="chip" id="iskip">'+(EN?'Skip':'Пропусни')+' ›</button>':'');
+  document.body.appendChild(e);let t;const end=()=>{clearTimeout(t);e.remove();if(first){SAVE.intro=1;persist();}};
+  if(first){e.className='cover';const me=e.querySelector('svg');[250,800,1300].forEach((ms,i)=>setTimeout(()=>{if(e.isConnected)tone(110-i*12,.14,'sine',.2,60);},ms));
+    $('iskip').onclick=end;me.onclick=()=>{me.innerHTML=heroSvg(0,0,100,'',HY,'win');me.classList.add('giggle');sfx.buy();clearTimeout(t);t=setTimeout(end,900);};t=setTimeout(end,7000);}
+  else t=setTimeout(end,1350);}
 try{if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 </script>
 </body></html>
