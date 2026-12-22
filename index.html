@@ -126,6 +126,11 @@ body.calm *{animation:none!important;transition:none!important}
 .ico .tuft{transform-origin:40% 100%;animation:isway 1.1s ease-in-out infinite alternate}
 #mascot{position:fixed;top:4px;left:50%;margin-left:-28px;width:56px;height:52px;z-index:5;pointer-events:none}#mascot .ico{width:56px;height:52px}
 .ico .d2{animation-delay:.3s}.ico .d3{animation-delay:.6s}.ico .d4{animation-delay:.9s}
+body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .hero{animation:ibreath 1.6s ease-in-out infinite alternate}
+body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .eyes{transform-box:view-box;transform-origin:0 -14px;animation:iblink 7.3s infinite}
+.ico.topcho .pup{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .2s}
+@keyframes ibreath{from{scale:1.012 .988}to{scale:.988 1.012}}
+@keyframes iblink{0%,38%,41%,43%,45%,97%,100%{scale:1 1}39.5%,44%,98.5%{scale:1 .12}}
 @keyframes ibob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 @keyframes isway{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(4px) rotate(3deg)}}
 @keyframes ifall{0%{transform:translateY(-12px);opacity:0}20%{opacity:1}100%{transform:translateY(26px)}}
@@ -219,7 +224,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='4.8';
+const APPVER='4.9';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -512,14 +517,24 @@ const WEAR={
 const HM={m:'idle',t:0,row:0,px:null,py:null};
 function heroMood(m,sec){if(HM.m==='lose'&&HM.t>0&&m==='win')return;HM.m=m;HM.t=sec;if(m==='lose')HM.row=0;}
 function heroOk(){HM.row++;heroMood(HM.row>=5?'fire':'win',HM.row>=5?2.5:.8);}
+/* жив Топчо: диша, мига неравномерно, гледа към пръста, задрямва след 10 сек без докосване */
+const LIFE={x:200,y:0,at:0};
+const blinkAt=t=>{const p=t%7.3;return p<.12||(p>2.9&&p<3.02)||(p>3.16&&p<3.26)?.15:1;};
+const dozing=()=>performance.now()-LIFE.at>10000&&HM.t<=0;
+function look(p){if(dozing()&&state==='play')heroMood('fast',.6);LIFE.x=p.x;LIFE.y=p.y;LIFE.at=performance.now();
+  const h=document.querySelector('#hub .ico.topcho');if(h&&state==='hub'){const r=h.getBoundingClientRect(),dx=p.cx-r.x-r.width/2,dy=p.cy-r.y-r.height/2,l=Math.max(60,Math.hypot(dx,dy));h.style.setProperty('--lx',(dx/l*8).toFixed(1)+'px');h.style.setProperty('--ly',(dy/l*7).toFixed(1)+'px');}}
+addEventListener('pointerdown',e=>{if(state!=='play')look({cx:e.clientX,cy:e.clientY,x:0,y:0});},true);
+function drawBuddy(){const [x,y,r]=BUDDY[GM.id](),dx=LIFE.x-x,dy=LIFE.y-y,l=Math.max(60,Math.hypot(dx,dy)),z=dozing();
+  drawHero(x,y+bob(0,2.5,2.6),r,{wear:GM.id,lx:z?0:dx/l,ly:z?.6:dy/l,doze:z});
+  if(z&&!LITE()){const k=(SCT*.6)%1;ctx.save();ctx.globalAlpha=1-k;ctx.fillStyle='#fff';ctx.font=ff(Math.round(r*.55+k*6));ctx.textAlign='center';ctx.fillText('z',x+r*(.9+k*.5),y-r*(.7+k));ctx.restore();}}
 function tuftPose(m,sway,lean){return m==='win'?{a:sway*3,k:1.25}:m==='lose'?{a:78,k:.95}:m==='fire'?{a:sway*2,k:1.3}:{a:sway+lean,k:1};}
 const P2=new Map(),p2=d=>{let v=P2.get(d);if(!v){if(P2.size>400)P2.clear();P2.set(d,v=new Path2D(d));}return v;};
 function shapes(list){for(const [d,f,l,w] of list){const q=p2(d);if(f){ctx.fillStyle=f;ctx.fill(q);}if(l){ctx.strokeStyle=l;ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.stroke(q);}}}
 /* рисуване на платното: o = {col, wear, mood, lx, ly, lean, legs} */
 function drawHero(x,y,r,o={}){
   const calm=LITE(),m=o.mood||(HM.t>0?HM.m:'idle'),col=o.col||my('col'),tf=my('tuft'),w=WEAR[o.wear]||{},sway=calm?0:Math.sin(SCT*(m==='fire'?16:5))*(m==='idle'?7:9),
-    lean=calm?0:Math.max(-60,Math.min(60,o.lean||0)),po=tuftPose(m,sway,lean),jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,blink=(SCT%3.2)<.12?.15:1;
-  ctx.save();ctx.translate(x,y-jump*r);ctx.scale(r/100,r/100);
+    lean=calm?0:Math.max(-60,Math.min(60,o.lean||0)),po=tuftPose(m,sway,lean),jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,blink=o.doze?.28:blinkAt(SCT),br=calm?0:Math.sin(SCT*(o.doze?1.4:2.4))*.025;
+  ctx.save();ctx.translate(x,y-jump*r);ctx.scale(r/100,r/100);ctx.translate(0,100);ctx.scale(1-br,1+br);ctx.translate(0,-100);
   if(o.legs)shapes(o.legs);if(w.back)shapes(w.back);
   ctx.drawImage(sprite('hero'+col,200,200,()=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(100,100,100,0,7);ctx.fill();const g=ctx.createRadialGradient(72,60,0,100,100,112);g.addColorStop(0,'#ffffffbf');g.addColorStop(.35,'#ffffff14');g.addColorStop(.65,'#00000000');g.addColorStop(1,'#0000006e');ctx.fillStyle=g;ctx.fill();}),-100,-100,200,200);
   shapes(heroFace(m,o.lx||0,o.ly||0,blink));if(w.mid)shapes(w.mid);shapes(my('face'));
@@ -530,7 +545,7 @@ function drawHero(x,y,r,o={}){
 /* същият герой като SVG за менютата */
 const svgP=list=>list.map(([d,f,l,w])=>`<path d="${d}" fill="${f||'none'}"${l?` stroke="${l}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`).join('');
 function heroSvg(x,y,r,wear,col=HY,mood='idle'){const w=WEAR[wear]||{},tf=my('tuft');if(col===HY)col=my('col');
-  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+svgP(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+'<g class="tuft">'+svgP([tf?[tf[0],tf[1],tf[2],9]:[TUFT,col===HY?'#ff9500':col,col===HY?'#d36b00':'#fff',9]])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
+  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+(f=>'<g class="eyes">'+[0,3].map(i=>svgP([f[i]])+'<g class="pup">'+svgP(f.slice(i+1,i+3))+'</g>').join('')+'</g>'+svgP(f.slice(6)))(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+'<g class="tuft">'+svgP([tf?[tf[0],tf[1],tf[2],9]:[TUFT,col===HY?'#ff9500':col,col===HY?'#d36b00':'#fff',9]])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
 /* къде стои Топчо в игрите, в които не управляваш топче */
 const low=()=>V.H<720,TOPR=[366,104,18]; /* на нисък екран долу няма място */
 const BUDDY={pairs_:()=>low()?TOPR:[200,V.H-84,27],lights_:()=>low()?TOPR:[200,V.H-58,28],numbers_:()=>low()?TOPR:[200,V.H-50,28],words_:()=>[40,215,19],
@@ -1002,8 +1017,8 @@ $('go').onclick=(e,day,pl)=>{if(pl==null&&!day&&state==='over'&&PLV>=0){playLeve
   if(theme()&&PLV>=0){const n=wOf(PLV);SAVE.seenW=SAVE.seenW||{};if(n>(SAVE.seenW[GM.id]||0)){SAVE.seenW[GM.id]=n;persist();hideFinger();worldCard(n);}}};
 /* ---- вход ---- */
 function pt(e){return {x:e.clientX/V.s-V.ox,y:e.clientY/V.s};}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'||paused||!G)return;const p=pt(e);ring(p.x,p.y,'#ffffff',3,24);try{G.onDown(p.x,p.y,e)}catch(er){showErr('tap: '+er.message)}});
-cv.addEventListener('pointermove',e=>{if(state!=='play'||paused||!G||!G.onMove)return;const p=pt(e);try{G.onMove(p.x,p.y,e)}catch(er){showErr('move: '+er.message)}});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'||paused||!G)return;const p=pt(e);look(p);ring(p.x,p.y,'#ffffff',3,24);try{G.onDown(p.x,p.y,e)}catch(er){showErr('tap: '+er.message)}});
+cv.addEventListener('pointermove',e=>{if(state!=='play'||paused||!G)return;const p=pt(e);look(p);if(!G.onMove)return;try{G.onMove(p.x,p.y,e)}catch(er){showErr('move: '+er.message)}});
 const upH=e=>{if(state!=='play'||!G||!G.onUp)return;const p=pt(e);try{G.onUp(p.x,p.y,e)}catch(er){showErr('up: '+er.message)}};
 cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='play'){setPause(!paused);return;}if(state==='play'&&!paused&&G&&G.onKey){if(!e.ctrlKey&&!e.metaKey&&!e.altKey)try{if(G.onKey(e.key.toLowerCase()))e.preventDefault()}catch(er){showErr('key: '+er.message)}return;}if(state==='play'&&!paused&&G&&(e.key===' '||e.key==='ArrowUp'))try{G.onDown(200,V.H/2,e)}catch(er){showErr('key: '+er.message)}});
@@ -1022,7 +1037,7 @@ function frame(now){const gap=now-lastT;if(state==='play'&&!paused&&gap<250){per
       ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b0d1a';ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
       ctx.save();ctx.beginPath();ctx.rect(0,0,400,V.H);ctx.clip();
       if(FX.sh>0)ctx.translate(Math.sin(now*.075)*FX.sh,Math.cos(now*.059)*FX.sh*.7);
-      try{G.draw();if(BUDDY[GM.id]&&state==='play'){const [x,y,r]=BUDDY[GM.id]();drawHero(x,y+bob(0,2.5,2.6),r,{wear:GM.id,lx:x<150?.8:0,ly:-.7});}fxDraw();nearDraw(now);banDraw(paused?0:dt);sayDraw(paused?0:dt);}finally{ctx.restore();}
+      try{G.draw();if(BUDDY[GM.id]&&state==='play')drawBuddy();fxDraw();nearDraw(now);banDraw(paused?0:dt);sayDraw(paused?0:dt);}finally{ctx.restore();}
     }
   }catch(e){showErr(e.message+' '+((e.stack||'').split('\n')[1]||''));}
   goalBar();themeSync();
@@ -1215,6 +1230,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['4.9','22.12.2026',['Топчо оживя: диша, мига, гледа към пръста ти и задрямва, ако го оставиш'],['Topcho came alive: he breathes, blinks, watches your finger and dozes off if left alone']],
 ['4.8','22.12.2026',['Стрелки: нов вид - дебели цветни стрелки с очички'],['Arrows: a new look - chunky colourful arrows with little eyes']],
 ['4.7','21.12.2026',['Топчо казва по нещо кратко в „Тайната дума“, „Мозъчна атака“ и „Сливане“ (когато помага)','Настройки: „Съвети от Топчо“ - може да се изключат'],['Topcho says a short tip in Secret Word, Brain Storm and Fusion (only when it helps)','Settings: “Topcho’s tips” - can be turned off']],
 ['4.6','21.12.2026',['Сливане: вместо 3×3 има голяма дъска 5×5','Настройки: отделна сила на звуците и на музиката','Настройки: нов екран „Създатели“'],['Fusion: a big 5×5 board replaces the 3×3 one','Settings: separate volume for sounds and for music','Settings: new “Credits” screen']],
