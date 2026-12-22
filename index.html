@@ -238,7 +238,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='5.2';
+const APPVER='5.3';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -485,8 +485,19 @@ const FLAME=[[['M-26 -90C-52 -146 -8 -168 4 -196C14 -172 34 -164 30 -140C46 -148
   [['M-32 -90C-63 -158 -10 -185 5 -219C17 -190 41 -180 37 -151C56 -161 61 -175 61 -183C76 -146 56 -117 39 -90Z','#ff7a1a','#b4380a',8],['M-8 -98C-26 -137 0 -155 8 -178C23 -152 39 -137 23 -98Z','#ffd23f'],['M84 -190Q84 -172 102 -172Q84 -172 84 -154Q84 -172 66 -172Q84 -172 84 -190Z','#fff6a8','#d98200',3]],
   [['M-42 -88C-92 -160 -30 -188 -30 -228C-6 -210 -4 -196 2 -188C4 -214 22 -224 26 -230C38 -200 56 -192 56 -170C70 -180 74 -196 72 -204C100 -170 82 -122 42 -88Z','#ff6a1a','#b4380a',8],['M-18 -96C-42 -136 -6 -160 4 -190C16 -160 48 -140 26 -96Z','#ffd23f'],['M-4 -100C-14 -122 2 -136 6 -150C14 -134 24 -122 12 -100Z','#fffbe0'],['M-92 -186Q-92 -170 -76 -170Q-92 -170 -92 -154Q-92 -170 -108 -170Q-92 -170 -92 -186Z','#fff6a8','#d98200',3],['M108 -170Q108 -150 128 -150Q108 -150 108 -130Q108 -150 88 -150Q108 -150 108 -170Z','#fff6a8','#d98200',3]]];
 const flameAt=st=>st>=450?2:st>=60?1:0;
-let QS=null;
-const flameNow=()=>{if(QS===null)try{QS=flameAt(allStars());}catch(e){return 0;}return QS;};
+let QS=null; /* искрите, преброени веднъж до следващата игра */
+const stNow=()=>{if(QS===null)try{QS=allStars();}catch(e){return 0;}return QS;};
+const flameNow=()=>flameAt(stNow()),lvNow=()=>{try{return evoAt(stNow());}catch(e){return 0;}};
+/* тялото: ръчички и крачета от старта, с контур; lv (стъпка от пътя) добавя 1 маратонки, 2 ръкавички, 3 шалче, 4 плащ */
+const rimCol=col=>col===HY?'#b45309':'#00000066';
+function heroBody(col,lv){const r=rimCol(col),back=[],front=[],rim=[[oval(0,0,100),'',r,9],['M-78 -30Q-70 -72 -30 -88','','#ffffffcc',12]];
+  if(lv>=4)back.push(['M-62 -20Q-150 40 -146 136Q-96 108 -52 132Q0 104 52 132Q96 108 146 136Q150 40 62 -20Z','#e8334f','#8f1430',8]);
+  for(const k of [-1,1]){const x=k*44;back.push([oval(x,108,35,21),lv>=1?'#e8334f':'#ff7a1a',lv>=1?'#8f1430':r,8]);
+    if(lv>=1)back.push([`M${x-24} 116q24 10 48 0`,'','#fff',7]);
+    front.push([oval(k*108,38,24,28),lv>=2?'#fff':col,lv>=2?'#6b5fb0':r,8]);
+    if(lv>=2)front.push([`M${k*92} 58q${k*16} 10 ${k*32} -2`,'','#6b5fb0',6]);}
+  if(lv>=3)front.push(['M-74 66Q0 100 74 66L68 90Q0 122 -68 90Z','#2f7cff','#1b4a9c',7],['M34 96l14 40 24 -8 -16 -40z','#2f7cff','#1b4a9c',7]);
+  return {back,rim,front};}
 function heroFace(m,lx=0,ly=0,blink=1){
   const o=[],dx=lx*7,dy=ly*7;
   for(const k of [-1,1]){o.push([oval(k*34,-13,25,31*blink),'#fff']);o.push([oval(k*34+3+dx,-8+dy,14,16*blink),INK]);o.push([oval(k*34+9+dx,-16+dy,5,5*blink),'#fff']);}
@@ -525,7 +536,7 @@ function stamp(id,x,y,z,c='#fff'){const i=EL(id);if(!i)return;ctx.save();ctx.fil
 const WEAR={
  orbit_:{over:[[oval(0,-22,156),'#ffffff1c','#ffffffcc',9],['M-118 -96q34 -62 100 -72','','#ffffff',13]]},
  rhythm_:{mid:[['M-106 -6C-112 -152 112 -152 106 -6','','#2b1d5c',18],[oval(-106,6,26,40),'#ff5fa8','#2b1d5c',9],[oval(106,6,26,40),'#ff5fa8','#2b1d5c',9]]},
- gravity_:{back:[['M-38 80v42M38 80v42','','#c77800',20],['M-72 122q0 -22 30 -18l20 8v18h-50zM22 110l20 -6q30 -4 30 18v8h-50z','#ff5f8f','#fff',5]]},
+ gravity_:{},
  pairs_:{mid:[['M58 20h70v96h-70z','#f4f0ff','#6b4fd0',8],['M93 42l8 17 19 3-14 13 3 19-16-9-16 9 3-19-14-13 19-3z','#ffb300']]},
  lights_:{mid:[['M112 -18l11 30 32 11-32 11-11 30-11-30-32-11 32-11z','#7ff0ff','#fff',6]]},
  numbers_:{mid:[[oval(-96,70,42),'#ff7a2f','#fff',7],[oval(-110,62,7,9)+oval(-82,62,7,9),INK],['M-112 84q16 16 32 0','',INK,7]]},
@@ -556,22 +567,22 @@ function drawBuddy(){let [x,y,r,peek]=BUDDY[GM.id]();if(peek&&HM.t>0)x+=HM.m==='
 function tuftPose(m,sway,lean){return m==='win'?{a:sway*3,k:1.25}:m==='lose'?{a:78,k:.95}:m==='fire'?{a:sway*2,k:1.3}:{a:sway+lean,k:1};}
 const P2=new Map(),p2=d=>{let v=P2.get(d);if(!v){if(P2.size>400)P2.clear();P2.set(d,v=new Path2D(d));}return v;};
 function shapes(list){for(const [d,f,l,w] of list){const q=p2(d);if(f){ctx.fillStyle=f;ctx.fill(q);}if(l){ctx.strokeStyle=l;ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.stroke(q);}}}
-/* рисуване на платното: o = {col, wear, mood, lx, ly, lean, legs} */
+/* рисуване на платното: o = {col, wear, mood, lx, ly, lean} */
 function drawHero(x,y,r,o={}){
   const calm=LITE(),m=o.mood||(HM.t>0?HM.m:'idle'),col=o.col||my('col'),tf=my('tuft'),w=WEAR[o.wear]||{},sway=calm?0:Math.sin(SCT*(m==='fire'?16:5))*(m==='idle'?7:9),
     lean=calm?0:Math.max(-60,Math.min(60,o.lean||0)),po=tuftPose(m,sway,lean),jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,blink=o.doze?.28:blinkAt(SCT),br=calm?0:Math.sin(SCT*(o.doze?1.4:2.4))*.025;
   ctx.save();ctx.translate(x,y-jump*r);ctx.scale(r/100,r/100);ctx.translate(0,100);ctx.scale(1-br,1+br);ctx.translate(0,-100);
-  if(o.legs)shapes(o.legs);if(w.back)shapes(w.back);
+  const bd=heroBody(col,lvNow());shapes(bd.back);if(w.back)shapes(w.back);
   ctx.drawImage(sprite('hero'+col,200,200,()=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(100,100,100,0,7);ctx.fill();const g=ctx.createRadialGradient(72,60,0,100,100,112);g.addColorStop(0,'#ffffffbf');g.addColorStop(.35,'#ffffff14');g.addColorStop(.65,'#00000000');g.addColorStop(1,'#0000006e');ctx.fillStyle=g;ctx.fill();}),-100,-100,200,200);
-  shapes(heroFace(m,o.lx||0,o.ly||0,blink));if(w.mid)shapes(w.mid);shapes(my('face'));
+  shapes(bd.rim);shapes(heroFace(m,o.lx||0,o.ly||0,blink));if(w.mid)shapes(w.mid);shapes(my('face'));shapes(bd.front);
   ctx.save();ctx.translate(0,-92);ctx.rotate(po.a*Math.PI/180);ctx.scale(po.k,po.k);ctx.translate(0,92);
   if(!tf)shapes(FLAME[m==='fire'?2:flameNow()]);else shapes([m==='fire'?[tf[0],'#ff5a1f','#ffd23f',12]:[tf[0],tf[1],tf[2],9]]);
   ctx.restore();if(w.over)shapes(w.over);shapes(my('hat'));ctx.restore();
 }
 /* същият герой като SVG за менютата */
 const svgP=list=>list.map(([d,f,l,w])=>`<path d="${d}" fill="${f||'none'}"${l?` stroke="${l}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`).join('');
-function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow()){const w=WEAR[wear]||{},tf=my('tuft');if(col===HY)col=my('col');
-  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+(f=>'<g class="eyes">'+[0,3].map(i=>svgP([f[i]])+'<g class="pup">'+svgP(f.slice(i+1,i+3))+'</g>').join('')+'</g>'+svgP(f.slice(6)))(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+'<g class="tuft">'+svgP(tf?[[tf[0],tf[1],tf[2],9]]:FLAME[fl])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
+function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow(),lv=lvNow()){const w=WEAR[wear]||{},tf=my('tuft');if(col===HY)col=my('col');const bd=heroBody(col,lv);
+  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(bd.back)+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+svgP(bd.rim)+(f=>'<g class="eyes">'+[0,3].map(i=>svgP([f[i]])+'<g class="pup">'+svgP(f.slice(i+1,i+3))+'</g>').join('')+'</g>'+svgP(f.slice(6)))(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+svgP(bd.front)+'<g class="tuft">'+svgP(tf?[[tf[0],tf[1],tf[2],9]]:FLAME[fl])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
 /* къде стои Топчо в игрите, в които не управляваш топче */
 const low=()=>V.H<720,PEEK=()=>[400+V.ox-6,112,24,1]; /* на нисък екран долу няма място: Топчо наднича от ръба */
 const BUDDY={pairs_:()=>low()?PEEK():[200,V.H-84,27],lights_:()=>low()?PEEK():[200,V.H-58,28],numbers_:()=>low()?PEEK():[200,V.H-50,28],words_:()=>[40,215,19],
@@ -737,7 +748,7 @@ function photo(){const svg=heroPic({},'big').replace('<svg','<svg xmlns="http://
   img.onerror=()=>log('снимка: не се зареди');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
 /* ---- магазин за външен вид ---- */
 let STAB='me',CAT_='hat',GAME_='orbit_',PICK=null,SAY='';
-const heroPic=(over,cls='',mood,wear='')=>{const old=TRY;TRY=Object.assign({},old,over);const h='<svg class="me '+cls+'" viewBox="-160 -200 320 320" aria-hidden="true">'+heroSvg(0,0,100,wear,HY,mood)+'</svg>';TRY=old;return h;};
+const heroPic=(over,cls='',mood,wear='')=>{const old=TRY;TRY=Object.assign({},old,over);const h='<svg class="me '+cls+'" viewBox="-160 -205 320 365" aria-hidden="true">'+(cls?shade:'')+heroSvg(0,0,100,wear,HY,mood)+'</svg>';TRY=old;return h;};
 /* трофей: [bg, en, колко имаш, колко трябва] */
 const cupGot=k=>CUPS[k][2]()>=CUPS[k][3],has=(key,p)=>p===0||(CUPS[p]?cupGot(p):!!SAVE.own[key]);
 function buy(key,p){if(SAVE.coins<p){toast('Нямаш достатъчно монети');return false;}SAVE.coins-=p;SAVE.own[key]=1;SAVE.st.bought=(SAVE.st.bought||0)+1;return true;}
@@ -1163,18 +1174,13 @@ const allStars=()=>GAMES.reduce((a,g)=>a+gStars(g),0);
 const LVSTEP=15,LVPAY=50,TRIPAY=100;
 /* пътят на Топчо: искрите са спечелените звезди; [праг, име, какво се случва сега]; всяка стъпка му пораства по една част */
 const EVO=[[0,['Топче','Ball'],['Силен вятър отнесе приятелите на Топчо и перчемът му едва мъждука. Събери искри, за да го разпалиш.','A strong wind carried Topcho’s friends away and left his flame quiff barely flickering. Collect sparks to light it up.']],
-  [15,['Крачета','Little legs'],['Топчо получи крачета и вече може да тича след приятелите си.','Topcho got little legs and can run after his friends.']],
-  [60,['Ръчички','Little arms'],['Две ръчички! Топчо вече маха на приятелите си отдалеч.','Two little arms! Topcho now waves to his friends from afar.']],
-  [180,['Пръстчета','Fingers'],['С пръстчета Топчо може да хваща и да сочи пътя.','With fingers Topcho can grab things and point the way.']],
-  [450,['Легенда','Legend'],['Топчо порасна с цяло тяло. Вятърът вече не го плаши!','Topcho has grown a whole body. The wind no longer scares him!']]];
+  [15,['Маратонки','Sneakers'],['Топчо получи маратонки и вече тича след приятелите си.','Topcho got sneakers and runs after his friends.']],
+  [60,['Ръкавички','Gloves'],['С ръкавички Топчо маха на приятелите си отдалеч, а пламъкът му расте.','With gloves Topcho waves to his friends from afar, and his flame grows.']],
+  [180,['Шалче','Scarf'],['Топло шалче за дългия път. Вятърът вече не го спира.','A warm scarf for the long road. The wind no longer stops him.']],
+  [450,['Легенда','Legend'],['Плащ и голям пламък: Топчо е Легенда!','A cape and a mighty flame: Topcho is a Legend!']]];
 const evoAt=st=>EVO.reduce((k,e,i)=>st>=e[0]?i:k,0);
-/* стъпка 1 крака, 2 ръце, 3 пръсти, 4 тяло; частите са зад топчето и в неговия цвят */
-function topcho(k){const col=my('col'),ln=(d,w)=>`<path d="${d}" fill="none" stroke="#1c144066" stroke-width="${w+7}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`,dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r+3.5}" fill="#1c144066"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
-  let p='';const dy=k>3?26:0;
-  if(k>0)for(const s of[-1,1])p+=ln(`M${s*36} ${88+dy}L${s*42} ${148+dy}`,26)+`<ellipse cx="${s*52}" cy="${160+dy}" rx="29" ry="14" fill="#3b2a7a" stroke="#1c144066" stroke-width="5"/>`;
-  if(k>3)p+=`<ellipse cx="0" cy="128" rx="64" ry="58" fill="${col}" stroke="#1c144066" stroke-width="7"/><ellipse cx="0" cy="146" rx="38" ry="30" fill="#fff" opacity=".2"/>`;
-  if(k>1)for(const s of[-1,1]){p+=ln(`M${s*86} ${46+dy}Q${s*125} ${60+dy} ${s*134} ${98+dy}`,22);if(k>2)for(const f of[[-16,20],[0,26],[16,18]])p+=dot(s*134+f[0],98+dy+f[1],8.5);p+=dot(s*134,98+dy,17);}
-  return '<svg class="ico topcho" viewBox="-165 -205 330 410" aria-hidden="true">'+p+heroSvg(0,0,100,'',HY,'idle',flameAt(EVO[k][0]))+'</svg>';}
+const shade='<ellipse cx="0" cy="142" rx="92" ry="14" fill="#000" opacity=".3"/>';
+function topcho(k){return '<svg class="ico topcho" viewBox="-165 -215 330 385" aria-hidden="true">'+shade+heroSvg(0,0,100,'',HY,'idle',flameAt(EVO[k][0]),k)+'</svg>';}
 const STORY={orbit_:['Приятелите са се пръснали чак до звездите. Топчо скача да ги търси.','His friends drifted all the way to the stars. Topcho jumps out to find them.'],
   rhythm_:['Една песен пази искра. Удряй в такт, за да я събудиш.','A song is hiding a spark. Hit the beat to wake it.'],
   colors_:['В долината на цветовете Топчо минава само през своя цвят.','In the valley of colors Topcho can only pass through his own.'],
@@ -1282,6 +1288,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['5.3','22.12.2026',['Топчо е цял: контур, блясък, ръчички и крачета','Новите награди по пътя: маратонки, ръкавички, шалче и плащ'],['Topcho is complete: outline, shine, hands and feet','New journey rewards: sneakers, gloves, scarf and cape']],
 ['5.2','22.12.2026',['Топчо с ново лице: вежди, по-големи очи и усмивка','Перчемът е пламък, който расте с твоите искри'],['Topcho has a new face: eyebrows, bigger eyes and smile','His quiff is a flame that grows with your sparks']],
 ['5.1','22.12.2026',['Нова корица: Топчо се търкулва при първото влизане','Приятелство с Топчо и комплекти със сцена','Витрина на колекцията, картичка за споделяне и две редки награди от дневните подаръци'],['New opening: Topcho rolls in on your first visit','Friendship with Topcho and outfit sets with a scene','Collection showcase, a card to share and two rare rewards from daily gifts']],
 ['5.0','22.12.2026',['Животите горе са малки Топчовци','Топчо брои серията ти, празнува на крайния екран и наднича от ръба на малки екрани'],['Lives are now tiny Topchos','Topcho counts your streak, celebrates on the end screen and peeks from the edge on small screens']],
@@ -1351,7 +1358,7 @@ function openExt(g){
   const f=document.createElement('iframe');f.id='ext';f.src=g.ext;f.title=g.name;
   f.style.cssText='position:fixed;left:0;right:0;bottom:0;top:56px;width:100%;height:calc(100% - 56px);border:0;z-index:4;background:#0f1020';
   document.body.appendChild(f);EXT=f;state='ext';
-  document.body.insertAdjacentHTML('beforeend','<div id="mascot"><svg class="ico" viewBox="-165 -185 300 300" aria-hidden="true">'+heroSvg(0,0,100,g.id)+'</svg></div>');
+  document.body.insertAdjacentHTML('beforeend','<div id="mascot"><svg class="ico" viewBox="-165 -195 330 340" aria-hidden="true">'+heroSvg(0,0,100,g.id)+'</svg></div>');
   extId=g.id;G=null;$('hud').textContent='';ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0f1020';ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
   f.onload=()=>{try{f.contentWindow.addEventListener('pointerdown',hideFinger)}catch(e){log('пръст: '+e.message)}};
   $('hub').style.display='none';$('back').style.display='block';$('snd').style.display='none';log('игра: '+g.name);enterHow(g);showFinger(g.id);
@@ -2025,13 +2032,11 @@ function obstacle(o,W){
 }
 /* героят: кръгло същество с крачета; при обърната гравитация тича с главата надолу */
 function hero(x,y,a,col){
-  const R=RS/2,air=grounded?0:Math.min(.22,Math.abs(vy)/3600),q=sq>0?.22*(sq/.14):0,run=grounded?Math.sin(dist/11):0;
+  const R=RS/2,air=grounded?0:Math.min(.22,Math.abs(vy)/3600),q=sq>0?.22*(sq/.14):0;
   const k=Math.cos(a);ctx.save();ctx.translate(x+R,y+R);
   /* нагоре героят се обръща огледално по вертикала, за да гледа пак напред; върти се само при падане */
   if(dead)ctx.rotate(a);else ctx.scale(1,(k<0?-1:1)*Math.max(.3,Math.abs(k)));
   ctx.translate(0,q*R);ctx.scale(1+q-air,1-q+air);
-  ctx.strokeStyle='#14102a';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();
-  for(const s of [-1,1]){const k=run*s;ctx.moveTo(s*8,R-9);ctx.lineTo(s*8+k*9,R-1-Math.max(0,k)*5);}ctx.stroke();
   drawHero(0,-2,R-1,{col:SAVE.sel[GM.id]?col:0,lx:1,mood:dead?'lose':!grounded?'fast':'',lean:-40});
   ctx.restore();
 }
