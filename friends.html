@@ -16,7 +16,7 @@ button:active{transform:translateY(2px)}
 h1{font-size:34px;text-align:center}h2{font-size:20px;text-align:center}
 .sub{text-align:center;opacity:.8;font-size:14px}
 .screen{display:none;flex-direction:column;gap:12px;position:relative;z-index:1}.screen.on{display:flex}
-#hero{width:100%;max-width:340px;margin:4px auto 0;display:block}#hero .hop{animation:hop 3s ease-in-out infinite;transform-box:fill-box}
+#hero{width:100%;max-width:340px;margin:4px auto 0;display:block;overflow:visible}#hero .hop{animation:hop 3s ease-in-out infinite;transform-box:view-box;transform-origin:50% 90%}
 @keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-12px) rotate(-4deg)}90%{transform:translateY(0) rotate(2deg)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink-eye 4.2s infinite}
 @keyframes blink-eye{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -128,9 +128,10 @@ function Eng(P){const n=P.n,k=P.k,N=n*n,T=P.t||[],blocked=new Set([...(P.x||[]),
 const $=id=>document.getElementById(id);
 const LOG=[];const log=m=>{LOG.push(new Date().toISOString().slice(11,19)+' '+m);if(LOG.length>60)LOG.shift()};
 addEventListener('error',e=>log('ERROR '+e.message+' @'+e.lineno));addEventListener('unhandledrejection',e=>log('ERROR '+e.reason));
+let VIB=true;
 let SAVE={done:{},lv:0,auto:true,sound:true,lang:(navigator.language||'').startsWith('bg')?'bg':'en',streak:0,last:-9,seen:false,work:null,days:{},skin:0,own:null,spent:0,use:{},taught:{}};
 try{Object.assign(SAVE,JSON.parse(localStorage.getItem('mg_friends')||'{}'))}catch(e){log('load failed')}
-try{const set=JSON.parse(localStorage.getItem('mg_save')||'{}').set||{};SAVE.lang=set.lang==='en'?'en':'bg';if(typeof set.snd==='boolean')SAVE.sound=set.snd;document.documentElement.classList.toggle('lite',set.gfx==='lite')}catch(e){log('settings failed')}
+try{const set=JSON.parse(localStorage.getItem('mg_save')||'{}').set||{};SAVE.lang=set.lang==='en'?'en':'bg';SAVE.sound=set.snd!==false;VIB=set.vib!==false;document.documentElement.classList.toggle('lite',set.gfx==='lite')}catch(e){log('settings failed')}
 const persist=()=>{try{localStorage.setItem('mg_friends',JSON.stringify(SAVE))}catch(e){log('save failed')}};
 const T={
 en:{grove:'Friends found: {n} of {m}',groveNext:'next one in {k} levels',title:'Lost Friends',tag:'Help Topcho find his friends',play:'Play level',daily:'Daily search',dailyDone:'Daily search done ✓',levels:'Levels',how:'How to play',cal:'Calendar',shop:'Shop',toPrize:'{n} coins to your next prize',canBuy:'You can buy something new!',dare:'Can you beat me?',nextIn:'new in {h}h',newWorlds:'New worlds',p_stones:'Stones',p_sleep:'Sleepers',p_tracks:'Tracks',p_double:'Twin meadows',r_stones:'No friend can sit on a stone.',r_sleep:'One friend is already asleep. Start from it.',r_tracks:'A paw shows how many friends are in the squares around it.',r_double:'Two friends in every row, column and meadow.',units:['this row','this column','this meadow','this paw track'],why_place:'Look at {u}: only the free spots are left, so a friend goes here.',why_cross:'A friend here would leave no room in {u}. So it is ✕.',animals:'Hairstyles',colors:'Colours',points:'coins',earn:'from all games',buy:'Buy?',picked:'✓ Chosen',skip:'Skip lesson',lesson:'Lesson',worlds:['Forest','Autumn','Snow','Night'],names:['Sunny','Snowy','Silver','Midnight','Golden','Spiky','Curly','Sprout'],won:'days solved',news:'Topcho’s friends are now part of Topcho’s Quest.',l1:'One friend in every coloured meadow.',l2:'Also only one friend in each row and column.',l3:'Friends never touch, not even at the corners.',once:'Tap it once.',yours:'Now you try on your own!',use:'Put on',hats:'Accessories',marks:'Mark instead of ✕',effects:'Win effects',meadows:'Meadow colours',go:'Tap it twice.',again:'✕ means empty. Tap again for a friend.',ready:'You know how to play!',diag:'Report',undo:'Undo',hint:'Hint',clear:'Clear',auto:'Auto marks',on:'on',off:'off',sound:'Sound',solved:'All friends are home!',next:'Next level',share:'Share',menu:'Menu',ok:'Got it',copy:'Copy report',copied:'Copied ✓',level:'Level',time:'Time',streak:'day streak',tap:'Tap once for ✕, twice for a friend. Slide to mark many.',bad:'Two friends are too close or share a row, column or meadow.',wrong:'This friend is in the wrong place.',xwrong:'A friend belongs here - this mark is wrong.',here:'A friend belongs here.',},
@@ -221,7 +222,7 @@ function guide(){const cells=$('board').children;[...cells].forEach(c=>c.classLi
 const coaching=()=>G.tut||G.coach>0;
 function coachEnd(){if(!G.coach)return;G.coach=0;if(G.p){SAVE.taught[G.p]=true;persist()}$('skip').style.display='none';[...$('board').children].forEach(c=>c.classList.remove('target','why'));$('msg').textContent=t('yours')}
 // ---- усещане
-const buzz=p=>{if(SAVE.sound&&navigator.vibrate)navigator.vibrate(p)};
+const buzz=p=>{if(VIB&&navigator.vibrate)navigator.vibrate(p)};
 const SCALE=[523,587,659,784,880,1047,1175,1319,1568,1760];
 let heart=null;
 function tense(on){$('board').classList.toggle('tense',on);if(!on){clearInterval(heart);heart=null;return}
@@ -243,7 +244,7 @@ function celebrate(stars,gain){const cells=$('board').children,n=G.n,f=foxes();t
 // споделяне: само цветовете на поляните, без решението
 const SQ=['🟥','🟨','🟩','🟦','🟪','🟫','⬜','🟧','⬛','🔳'];
 const shareText=()=>{const rows=[...Array(G.n).keys()].map(r=>G.g.slice(r*G.n,(r+1)*G.n).map(k=>SQ[k]).join(''));
- return [t('title')+' '+'🟡 '+$('name').textContent,'⭐'.repeat(G.stars)+' · '+clock(G.sec),...rows,t('dare'),'https://claude.ai/artifact/7UWszaVSQx4sfFCDSDJ5ZN'].join('\n')};
+ return [t('title')+' '+'🟡 '+$('name').textContent,'⭐'.repeat(G.stars)+' · '+clock(G.sec),...rows,t('dare'),'https://topcho.pages.dev'].join('\n')};
 function build(){const b=$('board'),n=G.n;b.innerHTML='';b.style.gridTemplateColumns='repeat('+n+',1fr)';b.style.gridTemplateRows='repeat('+n+',1fr)';
  for(let i=0;i<n*n;i++){const c=document.createElement('div'),k=G.g[i],line='3px solid #3a2b22';c.className='cell';c.dataset.i=i;c.style.backgroundColor=(SAVE.use.pal?BERRY:COL)[k];c.className='cell intro';c.style.animationDelay=((i/n|0)+i%n)*25+'ms';setTimeout(()=>{c.classList.remove('intro');if(!c.classList.contains('wave'))c.style.animationDelay=''},800);
   if(i%n<n-1&&G.g[i+1]!==k)c.style.borderRight=line;if(i<n*n-n&&G.g[i+n]!==k)c.style.borderBottom=line;b.appendChild(c)}}
@@ -289,7 +290,7 @@ function win(){G.over=true;if(G.coach){G.coach=0;SAVE.taught[G.p]=true;$('skip')
  if(G.tut)return lessonDone();const sec=Math.round((Date.now()-G.t0)/1000);G.sec=sec;const stars=1+(G.used?0:1)+(sec<par(G.n)*G.k?1:0);
  const before=totalStars();if(G.daily){if(SAVE.last!==G.d){SAVE.streak=SAVE.last===G.d-1?SAVE.streak+1:1;SAVE.last=G.d}SAVE.days[G.d]=1}else{const id=keyOf(G.p,G.i);SAVE.done[id]=Math.max(stars,SAVE.done[id]||0)}keep();G.stars=stars;log('win '+G.key+' '+sec+'s hints='+G.used);
  $('winInfo').dataset.rest=t('time')+': '+clock(sec)+(G.daily?' · '+SAVE.streak+' '+t('streak'):'');
- $('next').textContent=t('next')+' '+(nextLv(G.p)+1);$('share').textContent=t('share');celebrate(stars,(totalStars()-before)*10)}
+ $('next').textContent=t('next')+' '+(nextLv(G.p)+1);$('share').textContent=t('share');celebrate(stars,(totalStars()-before)*2)}
 const clock=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
 function leaves(){for(let k=0;k<36;k++){const l=document.createElement('div');l.className='leaf';const fx=SAVE.use.fx;if(fx)l.textContent=fx==='stars'?'★':'❤';l.style.cssText='left:'+Math.random()*100+'vw;'+(fx?'font-size:20px;border-radius:0;color:'+(fx==='stars'?'#ffe066':'#ff6f8f'):'background:'+COL[k%COL.length])+';animation-duration:'+(1.4+Math.random()*1.6)+'s';document.body.appendChild(l);setTimeout(()=>l.remove(),3200)}}
 function report(){return ['Lost Friends '+VER,new Date().toISOString(),navigator.userAgent,innerWidth+'x'+innerHeight,'save '+JSON.stringify(SAVE),...LOG].join('\n')}
@@ -310,7 +311,7 @@ $('bLevels').onclick=()=>{pack=null;page=nextLv()/25|0;show('list')};
 $('prevP').onclick=()=>{page=Math.max(0,page-1);list()};$('nextP').onclick=()=>{page=Math.min(Math.ceil(levelsOf(pack).length/25)-1,page+1);list()};
 $('bHow').onclick=()=>start(0,false,true);$('bHelp').onclick=()=>{if(!G.p)return start(0,false,true);SAVE.taught[G.p]=false;SAVE.work=null;start(0,false,false,G.p)};$('skip').onclick=()=>G.coach?coachEnd():endTutorial();$('bSkins').onclick=()=>{ask=-1;skins()};$('bCal').onclick=calendar;
 if(location.hash==='#shop')setTimeout(()=>$('bSkins').click(),60);
-$('bLang').onclick=()=>{SAVE.lang=SAVE.lang==='en'?'bg':'en';persist();home()};$('bSound').onclick=()=>{SAVE.sound=!SAVE.sound;persist();home();beep(660)};
+$('bLang').onclick=()=>{SAVE.lang=SAVE.lang==='en'?'bg':'en';persist();home()};$('bSound').onclick=()=>{SAVE.sound=!SAVE.sound;persist();if(parent!==window)parent.postMessage({mgSet:{snd:SAVE.sound}},'*');home();beep(660)};if(parent!==window)$('bLang').style.display='none';
 $('bSet').onclick=()=>{$('ver').textContent='v'+VER;$('copy').textContent=t('copy');$('report').value=report();$('diag').classList.add('on')};
 $('copy').onclick=e=>copy($('report').value,e.target);document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{const s=b.closest('.screen').id;show(s==='list'&&pack?'packs':'home')});
