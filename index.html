@@ -213,7 +213,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 #splash{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#4a3fb0,#14162e 70%);animation:fade .2s reverse 1.1s forwards}
 #splash svg{width:170px;height:170px;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both}#splash b{font-size:26px;text-align:center;padding:0 20px;animation:mpop .5s .35s both}#splash.cover{pointer-events:auto;animation:none;background:radial-gradient(circle at 50% 42%,#2b2470,#05060f 75%)}
 #splash.cover svg{width:200px;height:200px;cursor:pointer;animation:roll 2.4s cubic-bezier(.2,.7,.3,1) both}
-#splash.cover svg .tuft{animation:perk .7s 2.8s cubic-bezier(.3,1.8,.5,1) both}
+#splash.cover svg .tuft{transform-origin:0 -78px;transform-box:view-box;animation:perk .7s 2.8s cubic-bezier(.3,1.8,.5,1) both}
 #splash.cover svg.giggle{animation:giggle .3s ease-in-out 3}
 #splash.cover b{animation:mpop .5s 3.2s both}#splash.cover small{font-size:15px;opacity:.8;animation:mpop .5s 4s both}
 #iskip{position:absolute;right:14px;bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffffff26;color:#fff;font:inherit;font-size:16px}
@@ -242,7 +242,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='5.6';
+const APPVER='5.7';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -1258,6 +1258,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['5.7','22.12.2026',['Поправено: игрите и Топчо се показват веднага при отваряне'],['Fixed: the games and Topcho now show up right away']],
 ['5.6','22.12.2026',['Пламъчето на Топчо вече стои отгоре на главата му','Нова икона'],['Topcho’s flame now sits on top of his head','New icon']],
 ['5.5','22.12.2026',['Всички игри са в 3D: светове, плочки, предмети','Нов Топчо с нови изражения и 3D дрехи','„Стрелки“ с очички и обем'],['Every game is now in 3D: worlds, tiles, items','A new Topcho with new faces and 3D outfits','Chunky 3D “Arrows” with eyes']],
 ['5.4','22.12.2026',['Нова игра „Залп на Топчо“: 200 нива в 5 свята','Бомби, растящи тухли, каски и удвояване на топчетата'],['New game “Topcho’s Volley”: 200 levels in 5 worlds','Bombs, growing bricks, helmets and ball doubling']],
@@ -3656,7 +3657,7 @@ if(!LITE()){const first=!SAVE.intro&&!matchMedia('(prefers-reduced-motion:reduce
 try{if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 }
 /* първо се зарежда картинката с Топчо и предметите; ако не успее до 6 сек, играта тръгва и без нея */
-{let on=false;const go=()=>{if(!on){on=true;boot();}};pic('k');IMG.k.addEventListener('load',()=>on?(mkIcons(),state==='hub'&&buildHub()):go());IMG.k.addEventListener('error',go);setTimeout(go,6000);}
+{let on=false;const go=()=>{if(!on){on=true;boot();}};if(pic('k'))go();else{IMG.k.addEventListener('load',()=>on?(mkIcons(),state==='hub'&&buildHub()):go());IMG.k.addEventListener('error',go);setTimeout(go,2500);}}
 /* после кротко се теглят и другите светове, за да работи играта без интернет; не при пестене на данни */
 setTimeout(()=>{if((navigator.connection||{}).saveData||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;const l=[];for(const g of GAMES)if(THEMES[g.id])THEMES[g.id].forEach((_,i)=>l.push('w/'+g.id+i));for(let i=0;i<5;i++)l.push('t'+i);(function nx(){const n=l.shift();if(n)fetch('img/'+n+'.webp').catch(()=>{}).then(()=>setTimeout(nx,300));})();},12000);
 </script>
