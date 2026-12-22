@@ -79,7 +79,7 @@ button{font-family:inherit}
 #errpanel button{font-size:16px;padding:8px 14px;margin:0 8px 10px 0}
 #errtxt{font:12px monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 /* главен екран: три цвята през променливи */
-body{--hbg:linear-gradient(#0b1230b0,#0b123066 22%,#0b1230d0),url(img/w/hub_0.webp) center/cover;--hfg:#fff;--btn:#ffffff1c;--lip:#00000055;--on:#41e0b0;--onfg:#06281f;--onlip:#1b9a75;--nav:#141f45;--lift:10%}
+body{--hbg:linear-gradient(#0b1230b0,#0b123066 22%,#0b1230d0),url(img/w/hub_0.webp) center/cover #0b1230;--hfg:#fff;--btn:#ffffff1c;--lip:#00000055;--on:#41e0b0;--onfg:#06281f;--onlip:#1b9a75;--nav:#141f45;--lift:10%}
 #hub{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 16px calc(100px + env(safe-area-inset-bottom));background:var(--hbg);color:var(--hfg);font-family:'Nunito',system-ui,sans-serif;z-index:4;overflow:auto}
 #hub button{font-family:'Baloo 2','Nunito',system-ui,sans-serif}
 #hub h1{margin:0;font-size:32px;line-height:1;font-family:'Baloo 2','Nunito',system-ui,sans-serif}
@@ -129,6 +129,7 @@ body.calm *{animation:none!important;transition:none!important}
 .ico .d2{animation-delay:.3s}.ico .d3{animation-delay:.6s}.ico .d4{animation-delay:.9s}
 body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .hero{animation:ibreath 1.6s ease-in-out infinite alternate}
 body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .lid{animation:ilid 7.3s infinite}
+.ico.topcho,svg.me,#mascot svg{overflow:visible}
 .lid{opacity:0}@keyframes ilid{0%,40%,42.5%,96%,98.5%,100%{opacity:0}40.5%,42%,96.5%,98%{opacity:1}}
 .ico.topcho .pup{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .2s}
 .life{display:inline-block;position:relative;width:15px;height:15px;margin:0 2px;vertical-align:-2px;border-radius:50%;background:radial-gradient(circle at 32% 44%,#1c1440 1.6px,#0000 2.2px),radial-gradient(circle at 68% 44%,#1c1440 1.6px,#0000 2.2px),var(--c)}
@@ -184,8 +185,9 @@ svg.me.fin{display:block;width:84px;height:84px;margin:0 auto -4px;overflow:visi
 /* вид „светове“: важи само за игра с тема (body.wt) */
 body.wt,body.wt button{font-family:Nunito,system-ui,sans-serif;font-weight:800}
 body.wt h1,body.wt h2,body.wt #hud b,body.wt #mr .res b,body.wt .pl{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800}
-body.wt #menu{background:linear-gradient(var(--w0),var(--w1))}
+body.wt #menu{background:linear-gradient(var(--w0),color-mix(in srgb,var(--w1) 55%,transparent) 30%,var(--w1))}
 body.wt #lgo,body.wt #go,body.wt #dayb,body.wt #share,body.wt .lvb,body.wt .pl,body.wt #back,body.wt #snd,body.wt #pz,body.wt #help,body.wt .btn,body.wt #howok,body.wt #wok{border:0;border-radius:16px;background:var(--wb);color:#fff;box-shadow:0 5px 0 var(--wd),inset 0 2px 0 #ffffff33;transition:transform .08s,box-shadow .08s}
+body.wt :is(#lgo,#go,#dayb,#share,.lvb,.pl,#back,.btn,#howok,#wok),#bMap,.cont{border:0 solid transparent;border-image:url(img/t-btn.webp) 60 fill/16px}
 body.wt #menu button:active:not([disabled]),body.wt>button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--wd)}
 body.wt #lgo,body.wt #wok,body.wt .lvb.on,body.wt #howok,body.wt #pgo{background:#ffd23f;color:#3a2a00;box-shadow:0 5px 0 #b98a00,inset 0 2px 0 #ffffff88}
 body.wt .pl.done{background:var(--w2)}body.wt .pl.on{background:var(--w2);box-shadow:0 5px 0 var(--wd),0 0 0 3px #ffd23f}
@@ -240,7 +242,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='5.4';
+const APPVER='5.5';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -541,7 +543,7 @@ function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow(),lv=lvNow()){if(!pic
     '<g class="pup">'+art('pp',()=>{for(const q of [-1,1])put('pupil',q*28,-13,44);})+'</g><g class="lid">'+[-30,30].map(q=>`<ellipse cx="${q}" cy="-16" rx="29" ry="34" fill="${lid}"/><path d="M${q-20} -10q20 16 40 0" fill="none" stroke="#1c1440" stroke-width="7" stroke-linecap="round"/>`).join('')+'</g>'+art('o'+wear+lv+my('hat')+my('face'),()=>LAYER.over(wear,lv))+'</g>';}
 /* къде стои Топчо в игрите, в които не управляваш топче */
 const low=()=>V.H<720,PEEK=()=>[400+V.ox-6,112,24,1]; /* на нисък екран долу няма място: Топчо наднича от ръба */
-const BUDDY={pairs_:()=>low()?PEEK():[200,V.H-84,27],lights_:()=>low()?PEEK():[200,V.H-58,28],numbers_:()=>low()?PEEK():[200,V.H-50,28],words_:()=>[40,215,19],
+const BUDDY={pairs_:()=>low()?PEEK():[200,V.H-84,27],lights_:()=>low()?PEEK():[200,V.H-58,28],numbers_:()=>low()?PEEK():[200,V.H-50,28],words_:()=>G.world()>0?PEEK():[40,215,19],
   blocks_:()=>[200,V.H-(low()?34:46),low()?17:24],arrows_:()=>[52,V.H-(low()?32:40),low()?17:23]};
 /* перспектива за игрите с движение: далечното (горе) е по-тясно; на височина base мащабът е 1, затова докосването съвпада */
 const PSC=(y,base)=>.5+.5*Math.max(0,Math.min(1.3,y/base));
@@ -1057,7 +1059,7 @@ function frame(now){const gap=now-lastT;if(state==='play'&&!paused&&gap<250){per
       ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b0d1a';ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
       ctx.save();ctx.beginPath();ctx.rect(0,0,400,V.H);ctx.clip();
       if(FX.sh>0)ctx.translate(Math.sin(now*.075)*FX.sh,Math.cos(now*.059)*FX.sh*.7);
-      try{G.draw();if(BUDDY[GM.id]&&state==='play')drawBuddy();fxDraw();nearDraw(now);banDraw(paused?0:dt);sayDraw(paused?0:dt);}finally{ctx.restore();}
+      try{if(state==='play')G.draw();else wscene(0);if(BUDDY[GM.id]&&state==='play')drawBuddy();fxDraw();nearDraw(now);banDraw(paused?0:dt);sayDraw(paused?0:dt);}finally{ctx.restore();}
     }
   }catch(e){showErr(e.message+' '+((e.stack||'').split('\n')[1]||''));}
   goalBar();themeSync();
@@ -1252,6 +1254,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['5.5','22.12.2026',['Всички игри са в 3D: светове, плочки, предмети','Нов Топчо с нови изражения и 3D дрехи','„Стрелки“ с очички и обем'],['Every game is now in 3D: worlds, tiles, items','A new Topcho with new faces and 3D outfits','Chunky 3D “Arrows” with eyes']],
 ['5.4','22.12.2026',['Нова игра „Залп на Топчо“: 200 нива в 5 свята','Бомби, растящи тухли, каски и удвояване на топчетата'],['New game “Topcho’s Volley”: 200 levels in 5 worlds','Bombs, growing bricks, helmets and ball doubling']],
 ['5.3','22.12.2026',['Топчо е цял: контур, блясък, ръчички и крачета','Новите награди по пътя: маратонки, ръкавички, шалче и плащ'],['Topcho is complete: outline, shine, hands and feet','New journey rewards: sneakers, gloves, scarf and cape']],
 ['5.2','22.12.2026',['Топчо с ново лице: вежди, по-големи очи и усмивка','Перчемът е пламък, който расте с твоите искри'],['Topcho has a new face: eyebrows, bigger eyes and smile','His quiff is a flame that grows with your sparks']],
@@ -1970,8 +1973,8 @@ function hero(x,y,a,col){
   ctx.restore();
 }
 function draw(){
-  const f=FL(),c=CE(),W=WORLDS[world]||WORLDS[0],col=SK().c[0];
-  wscene(Math.min(2,world));
+  const f=FL(),c=CE(),W=Object.assign({},WORLDS[world]||WORLDS[0]),col=SK().c[0];
+  const wo=wscene(Math.min(2,world));W.bar=wo.wb;W.dk=wo.wd;
   ctx.fillStyle='#ffffff';
   for(let i=0;i<30;i++){const sx=((i*97)%400-dist*(0.05+(i%3)*.04))%400,x=sx<0?sx+400:sx,y=c+(i*131)%CORR;ctx.globalAlpha=.2+(i%3)*.12;ctx.beginPath();ctx.arc(x,y,1+(i%3)*.7,0,7);ctx.fill();}
   ctx.globalAlpha=.3;hills(f,1,44,.35,W.dk);hills(c,-1,36,.45,W.dk);ctx.globalAlpha=1;
@@ -3649,5 +3652,7 @@ try{if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)navigato
 }
 /* първо се зарежда картинката с Топчо и предметите; ако не успее до 6 сек, играта тръгва и без нея */
 {let on=false;const go=()=>{if(!on){on=true;boot();}};pic('k');IMG.k.addEventListener('load',()=>on?(mkIcons(),state==='hub'&&buildHub()):go());IMG.k.addEventListener('error',go);setTimeout(go,6000);}
+/* после кротко се теглят и другите светове, за да работи играта без интернет; не при пестене на данни */
+setTimeout(()=>{if((navigator.connection||{}).saveData||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;const l=[];for(const g of GAMES)if(THEMES[g.id])THEMES[g.id].forEach((_,i)=>l.push('w/'+g.id+i));for(let i=0;i<5;i++)l.push('t'+i);(function nx(){const n=l.shift();if(n)fetch('img/'+n+'.webp').catch(()=>{}).then(()=>setTimeout(nx,300));})();},12000);
 </script>
 </body></html>

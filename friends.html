@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Изгубените приятели</title>
+<title>Изгубените приятели</title><link rel="preload" as="image" href="img/f.webp">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%}
-body{--sky:#1c2b56;--mid:#1f5a52;--low:#123c3a;--tree:#0b2a29;--box:#24504c;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:var(--low) linear-gradient(var(--sky),var(--mid) 55%,var(--low)) fixed;overflow-x:hidden}
+body{--sky:#1c2b56;--mid:#1f5a52;--low:#123c3a;--tree:#0b2a29;--box:#24504c;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:var(--low);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b1a22b0,#0b1a2255 35%,#0b1a22a0),var(--pic) center/cover}
 #app{max-width:480px;margin:0 auto;min-height:100%;padding:12px 12px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
 button{font:inherit;font-weight:700;color:#fff;border:0;border-radius:16px;padding:12px 16px;background:#ffffff22;box-shadow:inset 0 2px 0 #ffffff33,0 4px 0 #0005;cursor:pointer}
 button:active{transform:translateY(2px)}
+.big,#levels button,.row>button{border:0 solid transparent;border-image:url(img/t-btn.webp) 60 fill/16px}
 .big{background:#f4802b;box-shadow:0 5px 0 #b4561a;font-size:19px;padding:15px}
 .row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
 h1{font-size:34px;text-align:center}h2{font-size:20px;text-align:center}
 .sub{text-align:center;opacity:.8;font-size:14px}
 .screen{display:none;flex-direction:column;gap:12px;position:relative;z-index:1}.screen.on{display:flex}
-#trees{position:fixed;left:0;right:0;bottom:0;width:100%;height:150px;opacity:.55;pointer-events:none}
 #hero{width:100%;max-width:340px;margin:4px auto 0;display:block}#hero .hop{animation:hop 3s ease-in-out infinite;transform-box:fill-box}
 @keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-12px) rotate(-4deg)}90%{transform:translateY(0) rotate(2deg)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink-eye 4.2s infinite}
@@ -39,7 +40,7 @@ h1{font-size:34px;text-align:center}h2{font-size:20px;text-align:center}
 #levels button{aspect-ratio:1;padding:0;border-radius:14px}
 #levels button.done{background:#3fae6a}#levels button.next{background:#f4802b}#levels button:disabled{opacity:.3}
 #board{display:grid;aspect-ratio:1;width:100%;background:#3a2b22;border:4px solid #3a2b22;border-radius:16px;overflow:hidden;touch-action:none;box-shadow:0 8px 0 #24170f,0 18px 26px #0009;margin-bottom:8px}
-.cell{position:relative;display:flex;align-items:center;justify-content:center;border:solid #0002;border-width:0 1px 1px 0;min-width:0;min-height:0;border-radius:7px;background-image:linear-gradient(160deg,#ffffff66,#ffffff00 45%,#00000024);box-shadow:inset 0 2px 1px #ffffffa0,inset 0 -5px 0 #0000002e}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;border:solid #0002;border-width:0 1px 1px 0;min-width:0;min-height:0;border-radius:7px;background-image:url(img/t-soft.webp),linear-gradient(160deg,#ffffff44,#ffffff00 45%,#00000024);background-size:100% 100%}
 .cell svg{width:88%;height:88%;pointer-events:none;position:absolute;filter:drop-shadow(0 4px 2px #0007)}
 .cell .x{width:42%;height:42%;filter:drop-shadow(0 1.5px 0 #fff9)}.cell .x.auto{opacity:.35}
 .cell.bad{box-shadow:inset 0 0 0 100px #e0303066}
@@ -72,7 +73,7 @@ textarea{width:100%;height:110px;font-size:11px;border-radius:10px;border:0;padd
 /* прозорците изскачат живо */
 @keyframes mpop{from{opacity:0;transform:translateY(40px) scale(.85)}60%{transform:translateY(-6px) scale(1.02)}}@keyframes msl{from{opacity:0;transform:translateX(-24px)}}.modal.on{animation:mfade .2s}@keyframes mfade{from{opacity:0}}.modal.on .box{animation:mpop .42s cubic-bezier(.2,.9,.3,1.2);border:2px solid #ffffff33;box-shadow:0 18px 50px #0007}.calm .modal,.calm .modal .box{animation:none!important}
 </style></head><body>
-<svg id="trees" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path style="fill:var(--tree)" opacity=".55" d="M0 150V100l20-45 20 45 15-70 25 70 20-35 20 40 25-85 28 85 22-40 20 40 27-70 25 70 18-30 20 30 25-80 27 80 20-40 23 36V150z"/><path style="fill:var(--tree)" opacity=".75" d="M0 150V128Q60 108 130 132T270 126T400 122V150z"/><g id="flowers"></g></svg>
+
 <div id="app">
  <section class="screen on" id="home">
   <svg id="hero" viewBox="0 0 220 124"></svg>
@@ -143,37 +144,24 @@ const MARK={leaf:'<path fill="#3a2b22" d="M20 80Q18 24 82 18Q80 80 20 80z"/><pat
 ITEMS.forEach(i=>i.price=Math.min(i.price,900));
 const BERRY=['#ff8f8f','#ffc35c','#7fd08a','#5cc6e8','#b39bff','#ff93cf','#cfa57c','#8fa8ff','#dbe35c','#54cdb0'];
 const SHELF=[['animals',[0,5,6,7]],['marks',[12,13]],['effects',[14]],['meadows',[16]]];
-const FUR=[['#fff6b0','#ffd23f','#d98a00'],['#ffffff','#dbe7f2','#98aec6'],['#c6ced8','#8f98a5','#565e69'],['#7f84d6','#4a4e96','#262955'],['#ffe27a','#ffc01e','#b07a00']];
-// общите преливки за обем; стоят в един скрит SVG, за да работят навсякъде
-(()=>{const g=(id,[a,b,c])=>'<radialGradient id="'+id+'" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
- const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+FUR.map((c,i)=>g('f'+i,c)).join('')+g('cream',['#ffffff','#fff3e2','#d9bd9c'])+g('dark',['#5b5560','#2c2830','#131116'])+g('grey',['#d5d8de','#9a9fa9','#5d616b'])+g('tan',['#fbe3bd','#e9bd85','#ad7d4a'])+g('spike',['#a8815c','#6f4e33','#3a2616'])+'</defs></svg>';document.body.appendChild(d.firstChild)})();
+/* 3D картинки: всяка е клетка 160x160 в img/f.webp; b = топче, t = перчем (стил, цвят), p = предмети */
+const FA={b0:0,b1:1,b2:2,b3:3,b4:4,pt3f8f55:5,ptc9772f:6,pt2f7d6a:7,ptd96a7a:8,pse4523d:9,psf0a020:10,pfff8fb8:11,pfb99bff:12,pfffd23f:13,pb4c8a3f:14,pb6a9a35:15,py8fd0ff:16,pyffd23f:17,po:18,pr:19,t00:20,t10:21,t20:22,t30:23,t01:24,t11:25,t21:26,t31:27,t02:28,t12:29,t22:30,t32:31,t03:32,t13:33,t23:34,t33:35,t04:36,t14:37,t24:38,t34:39,t05:40,t15:41,t25:42,t35:43,t06:44,t16:45,t26:46,t36:47,t07:48,t17:49,t27:50,t37:51,t08:52,t18:53,t28:54,t38:55,t09:56,t19:57,t29:58,t39:59},cellArt=(n,x=0,y=0,w=100)=>{const k=FA[n];return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" viewBox="'+k%8*160+' '+(k>>3)*160+' 160 160"><image href="img/f.webp" width="1280" height="1280"/></svg>'};
 const P=(f,d)=>'<path fill="'+f+'" d="'+d+'"/>',E=(f,x,y,rx,ry,extra='')=>'<ellipse fill="'+f+'" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" '+extra+'/>';
-const G_=id=>'url(#'+id+')';
-const eyes=(y,dx=16)=>[50-dx,50+dx].map(x=>'<g class="eye">'+E('#1b1216',x,y,6.5,7.5)+E('#fff',x+2.2,y-3,2.4,2.6)+E('#fff',x-2,y+3,1.1,1.1)+'</g>').join('');
-const cheeks=y=>E('#ff6f7d55',22,y,7,4.5)+E('#ff6f7d55',78,y,7,4.5);
-const shade=E('#00000033',50,93,30,5.5),gloss=E('#ffffff66',37,31,13,7,'transform="rotate(-28 37 31)"')+E('#ffffff99',33,30,4,2.5,'transform="rotate(-28 33 30)"')+'<path fill="#0000001f" d="M20 70Q50 96 80 70Q72 90 50 90T20 70z"/>';
+const shade=E('#00000033',50,93,30,5.5);
 /* приятелите на Топчо: топче с перчем; формата и цветът на перчема идват от поляната */
-const TUFTS=['M-26 -88C-58 -164 16 -212 78 -178C40 -176 8 -144 34 -88Z','M-34 -88L-24 -170L-4 -124L12 -186L26 -122L52 -164L38 -86Z','M-46 -84a24 24 0 1 1 26 -30a26 26 0 1 1 44 0a24 24 0 1 1 22 32Z','M-6 -90v-40q-60 4 -56 -46q50 -4 62 38q12 -42 62 -38q4 50 -56 46v40Z'];
-const TCOL=['#ff9500','#e8486b','#7b52e0','#2f9e52','#1f8fd0','#d9477e','#a8632a','#3b5bd9','#8a9a10','#10977a'];
-const friend=(k,style,zone)=>{const sh=TUFTS[style===undefined?(zone||0)%TUFTS.length:style],col=zone===undefined?'#ff9500':TCOL[zone];
- return shade+E(G_('f'+k),50,60,34,34)+gloss+'<path transform="translate(50 60) scale(.34)" d="'+sh+'" fill="'+col+'" stroke="#00000055" stroke-width="7" stroke-linejoin="round"/>'+eyes(56,11)+'<path d="M40 70q10 13 20 0z" fill="#7a2338"/>'+cheeks(68)};
+const friend=(k,style,zone)=>{const st=style===undefined?(zone||0)%4:style;return shade+cellArt('b'+k,-18,-24,136)+cellArt('t'+st+(zone===undefined?0:zone),-18,-24,136)};
 const fox=(k=SAVE.skin,zone)=>{const it=ITEMS[k]||ITEMS[0];return it.kind==='style'?friend(0,it.n,zone):friend(ITEMS[k]?k:0,undefined,zone)};
 const dressed=zone=>fox(SAVE.skin,zone);
 /* горичката расте с решените нива: на всеки 4 нива идва нов обитател */
 const GSTEP=4;
-const tree=(c,d)=>P('#6b4327','M46 70h8v24h-8z')+P(d,'M50 4L78 44H22z')+P(c,'M50 22L84 76H16z')+E('#ffffff33',40,52,7,12);
-const shroom=c=>P('#f5e6d0','M40 62h20l4 30H36z')+P(c,'M12 66q4-44 38-44t38 44z')+E('#fff',34,46,6,5)+E('#fff',62,40,8,6)+E('#fff',70,58,5,4);
-const flower=c=>P('#4f8f4a','M48 60h4v34h-4z')+[0,72,144,216,288].map(a=>E(c,50,36,11,17,'transform="rotate('+a+' 50 52)"')).join('')+E('#ffe066',50,52,10,10);
-const bush=c=>E(c,30,72,24,22)+E(c,68,72,26,22)+E(c,50,58,26,26)+[[34,62],[62,52],[70,74],[46,78]].map(p=>E('#ff5d73',p[0],p[1],4.5,4.5)).join('');
-const pond=()=>E('#2f6f9f',50,70,48,20)+E('#63b7df',50,68,42,15)+E('#ffffff88',38,64,12,3)+E('#4f9f5a',66,72,10,5);
-const fly=c=>E(c,34,40,17,13,'transform="rotate(-25 34 40)"')+E(c,66,40,17,13,'transform="rotate(25 66 40)"')+E(c,38,62,11,9)+E(c,62,62,11,9)+E('#3a2a20',50,50,4,18);
+const thing=n=>cellArt(n,-14,-22,128);
 /* [рисунка, x, y, размер] - по реда на пристигане; подредени са отзад напред при рисуване */
 const GROVE=[
- [()=>tree('#3f8f55','#2f7044'),8,30,54],[()=>shroom('#e4523d'),48,92,28],[()=>flower('#ff8fb8'),150,94,26],[()=>tree('#c9772f','#a85a22'),162,28,56],
- [()=>friend(0,3,3),22,82,38],[()=>bush('#4c8a3f'),170,78,44],[()=>fly('#8fd0ff'),50,18,20],[()=>pond(),120,86,48],
- [()=>friend(1,1,1),168,82,34],[()=>flower('#b99bff'),4,96,24],[()=>tree('#2f7d6a','#21594c'),34,22,46],[()=>friend(2,2,2),52,62,34],
- [()=>shroom('#f0a020'),194,98,24],[()=>fly('#ffd23f'),156,8,18],[()=>friend(0,1,5),138,60,34],[()=>bush('#6a9a35'),-6,72,40],
- [()=>friend(2,0,4),2,62,30],[()=>tree('#d96a7a','#b04a5c'),138,20,44],[()=>friend(3,2,7),190,58,28],[()=>flower('#ffd23f'),74,98,22]];
+ [()=>thing('pt3f8f55'),8,30,54],[()=>thing('pse4523d'),48,92,28],[()=>thing('pfff8fb8'),150,94,26],[()=>thing('ptc9772f'),162,28,56],
+ [()=>friend(0,3,3),22,82,38],[()=>thing('pb4c8a3f'),170,78,44],[()=>thing('py8fd0ff'),50,18,20],[()=>thing('po'),120,86,48],
+ [()=>friend(1,1,1),168,82,34],[()=>thing('pfb99bff'),4,96,24],[()=>thing('pt2f7d6a'),34,22,46],[()=>friend(2,2,2),52,62,34],
+ [()=>thing('psf0a020'),194,98,24],[()=>thing('pyffd23f'),156,8,18],[()=>friend(0,1,5),138,60,34],[()=>thing('pb6a9a35'),-6,72,40],
+ [()=>friend(2,0,4),2,62,30],[()=>thing('ptd96a7a'),138,20,44],[()=>friend(3,2,7),190,58,28],[()=>thing('pfffd23f'),74,98,22]];
 const solved=()=>Object.values(SAVE.done).filter(v=>v>0).length;
 const groveCount=()=>Math.min(GROVE.length,Math.floor(solved()/GSTEP));
 function grove(){
@@ -190,7 +178,7 @@ const itemArt=k=>{const it=ITEMS[k];if(it.kind==='mark')return MARK[it.id];
 const WORLDS=[['#1c2b56','#1f5a52','#123c3a','#0b2a29','#24504c','#9fd87f','#ffd1e8'],['#4a2545','#a4502c','#4d2614','#2f150c','#6e3a26','#ffb02e','#ffd166'],['#2b4a75','#6f9cc4','#36607f','#e6f2fb','#3b6488','#ffffff','#9fd4ff'],['#0a0b22','#1b1d4a','#0d0e26','#05061a','#2a2c66','#ffe680','#8c8fe0']];
 const worldOf=i=>i<50?0:i<100?1:i<150?2:3;
 let curW=-1;function theme(w){if(w===curW)return;curW=w;const c=WORLDS[w],s=document.body.style;['--sky','--mid','--low','--tree','--box'].forEach((k,x)=>s.setProperty(k,c[x]));
- document.body.classList.toggle('night',w===3);$('flowers').innerHTML=[30,85,140,215,265,330,375].map((x,k)=>'<circle cx="'+x+'" cy="'+(132+k%3*6)+'" r="4" fill="'+c[6]+'"/>').join('');
+ document.body.classList.toggle('night',w===3);s.setProperty('--pic','url(img/w/'+['friends_0','numbers_0','volley_1','lights_1'][w]+'.webp)');
  document.querySelectorAll('.amb').forEach(e=>e.remove());for(let k=0;k<12;k++){const e=document.createElement('i');e.className='amb';e.style.cssText='left:'+(k*8.3+3)+'vw;background:'+c[5]+';animation-duration:'+(9+k%5*2)+'s;animation-delay:-'+k*1.7+'s';document.body.appendChild(e)}}
 const totalStars=()=>Object.values(SAVE.done).reduce((a,b)=>a+b,0)+Object.keys(SAVE.days).length;
 const app=()=>{try{return JSON.parse(localStorage.getItem('mg_save'))||{}}catch(e){return {}}},points=()=>app().coins||0;
@@ -262,7 +250,7 @@ function build(){const b=$('board'),n=G.n;b.innerHTML='';b.style.gridTemplateCol
 const att=(i,j)=>{const n=G.n,r=i/n|0,c=i%n,y=j/n|0,x=j%n;return i!==j&&(r===y||c===x||G.g[i]===G.g[j]||(Math.abs(r-y)<2&&Math.abs(c-x)<2))};
 const foxes=()=>G.m.map((v,i)=>v===2?i:-1).filter(i=>i>=0);
 const have=u=>u.cells.filter(i=>G.m[i]===2).length;
-const STONE='<ellipse cx="50" cy="82" rx="36" ry="8" fill="#00000033"/><path fill="#7d828c" d="M14 72Q10 46 30 34Q46 16 66 28Q90 38 88 66Q86 82 66 82H30Q16 82 14 72z"/><path fill="#aeb4bf" d="M24 52Q30 34 48 29Q62 26 68 35Q48 36 38 46Q30 54 24 52z"/>';
+const STONE=cellArt('pr',-10,-10,120);
 const paw=num=>'<g fill="#5a3b28" opacity=".55"><ellipse cx="50" cy="66" rx="27" ry="22"/><circle cx="20" cy="40" r="10"/><circle cx="39" cy="23" r="10.5"/><circle cx="61" cy="23" r="10.5"/><circle cx="80" cy="40" r="10"/></g><text x="50" y="79" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">'+num+'</text>';
 function draw(popped){const f=foxes(),cells=$('board').children,U=G.E.units,over=new Set(U.filter(u=>have(u)>u.need)),full=new Set(U.filter(u=>have(u)>=u.need)),near=i=>G.E.nb[i].some(j=>G.m[j]===2);let anyBad=false;
  for(let i=0;i<cells.length;i++){const bad=G.m[i]===2&&(near(i)||G.E.of[i].some(u=>over.has(u)));anyBad=anyBad||bad;cells[i].classList.toggle('bad',bad);

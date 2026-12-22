@@ -53,6 +53,7 @@ button.main:active:not(:disabled){box-shadow:0 1px 0 #b88a00}
 .c.gr:not(.on){color:var(--gold)}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(170,12,34,var(--vig,0)) 100%)}#vig.hot{animation:vp 4s ease-in-out infinite}@keyframes vp{50%{opacity:.55}}
 #deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#deco::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),#0000 60%,var(--bg)),var(--pic) center/cover;opacity:.62}
 #deco span{position:absolute;top:-8%;opacity:.14;animation:drift linear infinite}
 @keyframes drift{to{transform:translateY(115vh) rotate(70deg)}}
 @media(prefers-reduced-motion:reduce){#deco{display:none}}
@@ -93,9 +94,10 @@ textarea{width:100%;height:110px;margin-top:8px;background:var(--panel);color:va
 #edg{display:grid;gap:5px;max-width:240px;margin:6px auto}#edg button{aspect-ratio:1;padding:0;min-width:0}#edg button.on{background:var(--gold);color:#241a00}#edin{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:0;background:var(--panel);color:var(--ink)}
 /* 3D: дебели плочки и бутони със странична стена и сянка */
 button{background-image:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,0) 45%,rgba(0,0,0,.22));box-shadow:0 3px 0 var(--btn-d),0 6px 0 rgba(0,0,0,.45),0 10px 12px rgba(0,0,0,.35)}
+button{border:0 solid transparent;border-image:url(img/t-btn.webp) 60 fill/14px}
 button.main{box-shadow:0 3px 0 #b88a00,0 6px 0 #6d5200,0 10px 12px rgba(0,0,0,.35)}
 #board{gap:9px}
-.c,.c.on,.c.lock:not(.on){background-image:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 40%,rgba(0,0,0,.26));box-shadow:0 3px 0 var(--d),0 6px 0 var(--d),0 9px 0 rgba(0,0,0,.5),0 16px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.c,.c.on,.c.lock:not(.on){background-image:url(img/t-soft.webp),linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%,rgba(0,0,0,.2));background-size:100% 100%;background-origin:border-box;box-shadow:0 3px 0 var(--d),0 6px 0 var(--d),0 9px 0 rgba(0,0,0,.5),0 16px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .c.on{text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .c.head{transform:scale(1.08) translateY(-7px)}
 .lite *{animation:none!important;transition:none!important}.lite .fly,.lite #vig{display:none}
@@ -133,16 +135,16 @@ en:{undo:"Undo",reset:"Restart",bnext:"Next",bend:"End",bten:"Ten",rep:"Report",
 const t=(k,...a)=>{const v=I18[lang][k];return typeof v==="function"?v(...a):v};
 const $=id=>document.getElementById(id), board=$("board");
 const WORLDS=[
-{a:0,b:9,e:"🌿",d:"🍃",c:["#101c0f", "#5a7a22", "#3d5a28", "#243a18", "#1d2e14", "#47662c", "#243a18"],bg:["Поляна", "Тук започва пътят. Всяка отсечка прави точно 10."],en:["Meadow", "Your path starts here. Every segment adds up to exactly 10."]},
-{a:10,b:19,e:"⛰️",d:"🪨",c:["#17130f", "#5a4632", "#4a3b2d", "#2c2219", "#2a2119", "#55442f", "#2c2219"],bg:["Скали", "Червените черти са стени. Заобикаляй ги."],en:["Rocks", "Red bars are walls. Go around them."]},
-{a:20,b:29,e:"🌙",d:"✨",c:["#0b0a1f", "#3a2a80", "#2b2763", "#181640", "#1a1840", "#332e7a", "#181640"],bg:["Нощ", "×2 удвоява сбора до момента."],en:["Night", "×2 doubles the sum so far."]},
-{a:30,b:39,e:"❄️",d:"❄",c:["#0a1822", "#2a7090", "#23506a", "#14304a", "#142c3c", "#28607e", "#14304a"],bg:["Лед", "Числата с „−“ вадят от сбора."],en:["Ice", "Numbers with “−” subtract from the sum."]},
-{a:40,b:49,e:"💎",d:"💎",c:["#130a1c", "#5a2a78", "#44275f", "#261540", "#241338", "#53307a", "#261540"],bg:["Пещери", "Порталите (🌀) те пренасят, а 🔑 отваря 🔒."],en:["Caves", "Portals (🌀) teleport you and 🔑 opens 🔒."]},
-{a:50,b:59,e:"🌲",d:"🍂",c:["#07140d", "#1d6b3a", "#1f4d30", "#11301e", "#11291a", "#236a3c", "#11301e"],bg:["Гората", "При „?“ ти избираш числото."],en:["Forest", "On “?” you choose the number."]},
-{a:60,b:69,e:"🌉",d:"🌊",c:["#08181a", "#1f7a78", "#1f5559", "#11343a", "#11312f", "#247078", "#11343a"],bg:["Мостове", "✚ е мост: минаваш през него два пъти, направо. Числото се брои само първия път."],en:["Bridges", "✚ is a bridge: you cross it twice, straight through. Its number counts only the first time."]},
-{a:70,b:79,e:"🌫️",d:"☁️",c:["#14161c", "#5a6070", "#3a3f4d", "#22252f", "#22252f", "#454b5c", "#22252f"],bg:["Мъгла", "Механиките се смесват. Внимавай."],en:["Fog", "The mechanics mix. Be careful."]},
-{a:80,b:89,e:"⛈️",d:"⚡",c:["#0a0f1f", "#2a4aa0", "#26356a", "#141c42", "#151c3e", "#2f43a0", "#141c42"],bg:["Буря", "Стрелките сочат единствения изход, а ⚡ вдига съседните числа с 1."],en:["Storm", "Arrows show the only exit, and ⚡ raises neighbouring numbers by 1."]},
-{a:90,b:99,e:"🏔️",d:"🔥",c:["#1a0f14", "#a0502a", "#5a2f3a", "#351a24", "#321822", "#7a3b3a", "#351a24"],bg:["Върхът", "Всичко заедно. Последното изпитание."],en:["The Summit", "Everything together. The final test."]}];
+{a:0,b:9,p:"arrows_0",e:"🌿",d:"🍃",c:["#101c0f", "#5a7a22", "#3d5a28", "#243a18", "#1d2e14", "#47662c", "#243a18"],bg:["Поляна", "Тук започва пътят. Всяка отсечка прави точно 10."],en:["Meadow", "Your path starts here. Every segment adds up to exactly 10."]},
+{a:10,b:19,p:"gravity_1",e:"⛰️",d:"🪨",c:["#17130f", "#5a4632", "#4a3b2d", "#2c2219", "#2a2119", "#55442f", "#2c2219"],bg:["Скали", "Червените черти са стени. Заобикаляй ги."],en:["Rocks", "Red bars are walls. Go around them."]},
+{a:20,b:29,p:"path10_0",e:"🌙",d:"✨",c:["#0b0a1f", "#3a2a80", "#2b2763", "#181640", "#1a1840", "#332e7a", "#181640"],bg:["Нощ", "×2 удвоява сбора до момента."],en:["Night", "×2 doubles the sum so far."]},
+{a:30,b:39,p:"volley_1",e:"❄️",d:"❄",c:["#0a1822", "#2a7090", "#23506a", "#14304a", "#142c3c", "#28607e", "#14304a"],bg:["Лед", "Числата с „−“ вадят от сбора."],en:["Ice", "Numbers with “−” subtract from the sum."]},
+{a:40,b:49,p:"numbers_1",e:"💎",d:"💎",c:["#130a1c", "#5a2a78", "#44275f", "#261540", "#241338", "#53307a", "#261540"],bg:["Пещери", "Порталите (🌀) те пренасят, а 🔑 отваря 🔒."],en:["Caves", "Portals (🌀) teleport you and 🔑 opens 🔒."]},
+{a:50,b:59,p:"lights_1",e:"🌲",d:"🍂",c:["#07140d", "#1d6b3a", "#1f4d30", "#11301e", "#11291a", "#236a3c", "#11301e"],bg:["Гората", "При „?“ ти избираш числото."],en:["Forest", "On “?” you choose the number."]},
+{a:60,b:69,p:"blocks_1",e:"🌉",d:"🌊",c:["#08181a", "#1f7a78", "#1f5559", "#11343a", "#11312f", "#247078", "#11343a"],bg:["Мостове", "✚ е мост: минаваш през него два пъти, направо. Числото се брои само първия път."],en:["Bridges", "✚ is a bridge: you cross it twice, straight through. Its number counts only the first time."]},
+{a:70,b:79,p:"words_1",e:"🌫️",d:"☁️",c:["#14161c", "#5a6070", "#3a3f4d", "#22252f", "#22252f", "#454b5c", "#22252f"],bg:["Мъгла", "Механиките се смесват. Внимавай."],en:["Fog", "The mechanics mix. Be careful."]},
+{a:80,b:89,p:"arrows_2",e:"⛈️",d:"⚡",c:["#0a0f1f", "#2a4aa0", "#26356a", "#141c42", "#151c3e", "#2f43a0", "#141c42"],bg:["Буря", "Стрелките сочат единствения изход, а ⚡ вдига съседните числа с 1."],en:["Storm", "Arrows show the only exit, and ⚡ raises neighbouring numbers by 1."]},
+{a:90,b:99,p:"blocks_2",e:"🏔️",d:"🔥",c:["#1a0f14", "#a0502a", "#5a2f3a", "#351a24", "#321822", "#7a3b3a", "#351a24"],bg:["Върхът", "Всичко заедно. Последното изпитание."],en:["The Summit", "Everything together. The final test."]}];
 const LEG=[["st","","st"],["","7","num"],["x2","×2","x2",l=>l.v.includes(0)],["neg","−3","neg",l=>l.v.some(x=>x<0&&x!==99)],["","?","q",l=>!!l.q],["wl","▌","wl",l=>l.w.length>0],["por","🌀","por",l=>!!l.p],["","🔑","key",l=>l.k!==undefined],["lk","🔒","lock",l=>l.d!==undefined],["op","🔓","op",l=>l.d!==undefined],["br","✚","br",l=>!!l.x],["ar","▲","ar",l=>!!l.a],["gz","⚡","gz",l=>!!l.g],["","➡️","bnext"],["","🏁","bend"],["","🔟","bten"],["","✨","aha",l=>!!l.h]];
 function fillLeg(){$("legt").textContent=t("legt");$("legc").textContent=t("close");
  $("llist").innerHTML=LEG.map(([c,sym,k,f])=>{const n=f?LEVELS.findIndex(f)+1:0;return `<div class="li"><span class="sw ${c}">${sym}</span><p>${I18[lang].leg[k]}${n>1?`<em>${t("from")} ${n}</em>`:""}</p></div>`}).join("")}
@@ -161,7 +163,7 @@ const tension=()=>{const W=WORLDS[worldOf(li)];return Math.min(1,.8*li/(LEVELS.l
 function applyWorld(){const w=WORLDS[worldOf(li)],r=document.documentElement.style,T=tension(),c=w.c,soft=h=>mix(h,"#ffffff",.1*(1-T));
  [mix(c[0],"#2a0006",.5*T),mix(c[1],"#c4182d",.6*T),mix(soft(c[2]),"#5c0f1f",.35*T),mix(soft(c[3]),"#3a0812",.35*T),mix(c[4],"#3a0812",.35*T),mix(soft(c[5]),"#a01c2e",.35*T),mix(c[6],"#3a0812",.3*T)].forEach((v,j)=>r.setProperty(["--bg","--glow","--tile","--tile-d","--panel","--btn","--btn-d"][j],v));
  r.setProperty("--vig",(.5*T*T).toFixed(2));$("vig").classList.toggle("hot",T>.75);ambient();
- const e=$("deco");if(e.dataset.ch!==w.d){e.dataset.ch=w.d;e.innerHTML="";for(let k=0;k<9;k++){const s=document.createElement("span");s.textContent=w.d;s.style.cssText=`left:${k*11+Math.random()*6}%;font-size:${18+Math.random()*22}px;animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;e.appendChild(s)}}}
+ const e=$("deco");e.style.setProperty("--pic","url(img/w/"+w.p+".webp)");if(e.dataset.ch!==w.d){e.dataset.ch=w.d;e.innerHTML="";for(let k=0;k<9;k++){const s=document.createElement("span");s.textContent=w.d;s.style.cssText=`left:${k*11+Math.random()*6}%;font-size:${18+Math.random()*22}px;animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;e.appendChild(s)}}}
 function fillIntro(){const w=WORLDS[worldOf(li)],x=w[lang==="en"?"en":"bg"];$("wiE").textContent=w.e;$("wiN").textContent=x[0];$("wiD").textContent=x[1];$("wiP").textContent=t("wlv",w.a+1,w.b+1)}
 function showIntro(){fillIntro();["winp","pick","map","gal","wmap"].forEach(p=>$(p).hidden=true);$("wintro").hidden=false}
 function worldMap(){const l=$("wlist");l.innerHTML="";WORLDS.forEach((w,wi)=>{const b=document.createElement("button"),n=w.b-w.a+1,d=solvedIn(w);b.className="wc"+(wi===worldOf(li)?" cur":"");b.style.setProperty("--wc",w.c[1]);b.style.background=w.c[5];
