@@ -238,7 +238,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:9px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='5.3';
+const APPVER='5.4';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -266,7 +266,7 @@ const EN=(SAVE.set.lang||((navigator.language||'bg').toLowerCase().indexOf('bg')
 /* графика: 'auto' (сама преценява), 'lite' (за слаби телефони), 'full' (за силни); старото „По-малко ефекти“ става 'lite' */
 if('calm' in SAVE.set){if(SAVE.set.calm)SAVE.set.gfx='lite';delete SAVE.set.calm;persist();}
 const LITE=()=>SAVE.set.gfx==='lite';
-const DICT={"Автоматично":"Auto","Лека":"Light","Красива":"Rich","Играта сама преценява.":"The game decides by itself.","За по-слаби телефони: по-малко ефекти и по-малко батерия.":"For weaker phones: fewer effects, less battery.","За силни телефони: най-остра картина и всички ефекти.":"For strong phones: sharpest picture and all effects.","Приключенията на Топчо": "Topcho\u2019s Quest", "📋 Доклад за плавност": "📋 Smoothness report", "Приятели": "Friends", "Намери приятелите на Топчо": "Find Topcho\u2019s friends", "Освободи всички стрелки": "Free every arrow", "Скачай от планета на планета": "Leap from planet to planet", "Удряй в такт с музиката": "Tap to the beat", "Мини само през своя цвят": "Pass only through your colour", "Обърни гравитацията и оцелей": "Flip gravity and survive", "Намери всички двойки": "Find every pair", "Запомни кои светнаха": "Remember what lit up", "Слей числата до 2048": "Merge your way to 2048", "Познай скритата дума": "Guess the hidden word", "Отговори, преди да изтече времето": "Answer before time runs out", "Нареди блокчета, чисти редове": "Place blocks, clear lines", "Свържи числата, прави по 10": "Link numbers into tens", "Напредък": "Progress", "Изчисти 20 дъски в Стрелки": "Clear 20 boards in Arrows", "Стрелки": "Arrows", "Малка дъска": "Small board", "Средна дъска": "Medium board", "Голяма дъска": "Big board", "Бонбони": "Candy", "Жарава": "Embers", "Изчистени дъски: ": "Boards cleared: ", "Без грешка! +": "Flawless! +", "Чиста дъска! +": "Board cleared! +", "дъска": "board", "Подсказка": "Hint", "Тайната дума": "Secret Word", "ниво ": "level ", "Искри": "Sparks", "Ниво 8 в Искри": "Level 8 in Sparks", "Ето къде бяха": "Here is where they were", "Стигна ниво ": "You reached level ", "Запомни квадратчетата…": "Remember the squares…", "Твой ред: ": "Your turn: ", "👁 Покажи пак (": "👁 Show again (", "Напредък": "Progress", "Моят напредък": "My progress", "По игри": "By game", "Дневно предизвикателство": "Daily challenge", "Днешно предизвикателство": "Today's challenge", "Днешното е изиграно": "Today's done", "т.": "pts", "Днешната награда вече е взета": "Today's reward is already collected", "Копирай резултата": "Copy result", "Копирай въпроса": "Copy question", "Копирай": "Copy", "Копирано": "Copied", "Докладвай въпрос": "Report question", "Докладвай": "Report", "Копирай и ни го прати, като добавиш какво не е наред.": "Copy it and send it to us, adding what is wrong.", "Какво не е наред": "What is wrong", "Отбелязан за верен": "Marked as correct", "Отговори": "Answers", "Въпрос": "Question", "Днес: стигни 256": "Today: reach 256", "Размени": "Swap", "Няма място: размени фигурите": "No room: swap the shapes", "По-малко ефекти": "Fewer effects","Щ":"S","Гардероб":"Wardrobe","Постижения":"Awards","Награда":"Reward","Настройки":"Settings","настройки":"settings","← Игри":"← Games","звук":"sound","пауза":"pause","Пауза":"Paused","▶ Продължи":"▶ Continue","← Към игрите":"← Back to games","грешка":"error","Копирай":"Copy","Затвори":"Close","как се играе":"how to play","Старт":"Start","Игри":"Games","Копирано":"Copied","Маркирай ръчно":"Select it by hand","Първа игра":"First game","10 изиграни игри":"Play 10 games","Събери 100 монети":"Collect 100 coins","Събери 500 монети":"Collect 500 coins","10 перфектни улавяния в Звезден скок":"10 perfect catches in Star Hop","Хвани 50 планети":"Catch 50 planets","Песен с 3 звезди":"A 3-star song","Комбо 30 в Пулс":"30 combo in Pulse","30 точки в Хамелеон":"30 points in Chameleon","500 точки в Наопаки":"500 points in Upside","Стигни до Свят 2 в Наопаки":"Reach World 2 in Upside","Купи първия си нов вид":"Buy your first new look","3 звезди в Близнаци":"3 stars in Twins","Плочка 512 в Сливане":"Tile 512 in Fusion","Познай 10 думи":"Guess 10 words","100 верни отговора в Мозъчна атака":"100 correct answers in Brain Storm","Изчисти 100 реда в Пъзелиум":"Clear 100 lines in Blockium","Вземи дневната награда в 3 различни дни":"Claim the daily reward on 3 days","Вземи":"Claim","Имаш":"You have","Избран":"Selected","Избери":"Select","Нямаш достатъчно монети":"Not enough coins","Разширени":"Advanced","Нулирай прогреса":"Reset progress","Натисни пак: трие монети, рекорди и покупки":"Tap again: erases coins, records and purchases","· играта се пази":"· the game is saved","· ако излезеш, този опит се губи":"· if you leave, this run is lost","Пак":"Again","Закъснение на докосването:":"Touch delay:","мс":"ms","Край":"End","Резултат:":"Score:","Рекорд:":"Best:","🎉 Нов рекорд!":"🎉 New best!","Аркада":"Arcade","Памет":"Memory","Пъзел":"Puzzle","Думи":"Words","Всички":"All","звезди":"stars","🎯 Целта":"🎯 Goal","👆 Как се играе":"👆 How to play","💡 Какво помага":"💡 What helps","Разбрах":"Got it","Версия":"Version","за":"for","нови звезди":"new stars","Звезден скок":"Star Hop","Обикновена":"Normal","Тренировка":"Practice","Златно":"Gold","Неон":"Neon","Огън":"Fire","Розово":"Pink","Пак!":"Again!","Щит!":"Shield!","Изпусна!":"Missed!","Серия ×":"Streak ×","Перфектно!":"Perfect!","Щит":"Shield","Бавно":"Slow","тренировка":"practice","СЕГА!":"NOW!","Докосни, когато линията стане зелена":"Tap when the line turns green","Пулс":"Pulse","Слънце":"Sun","Нощ":"Night","Вихър":"Whirl","Класик":"Classic","Пастел":"Pastel","Комбото прекъсна":"Combo lost","Супер!":"Super!","Супер":"Super","Добре":"Good","Комбо":"Combo","Рано":"Early","Дълга!":"Hold!","Опитай пак":"Try again","Песента е изпълнена":"Song complete","Не стигна":"Not enough","Пропуск":"Miss","Край на животите":"Out of lives","комбо":"combo","КОМБО":"COMBO","Докосни колоната, когато плочката стигне линията":"Tap the lane when the tile hits the line","Дългата плочка се държи натисната":"Hold down the long tiles","Хамелеон":"Chameleon","Дневно предизвикателство":"Daily challenge","Свеж":"Fresh","Дневното предизвикателство е изпълнено +50 🪙":"Daily challenge complete +50 🪙","Магнит":"Magnet","Нов помощник!":"New helper!","· дневно":"· daily","Плъзгай, за да се движиш":"Swipe to move","Мини през същия цвят и форма":"Pass through your color and shape","Наопаки":"Upside","Свят":"World","Жълт":"Yellow","Циан":"Cyan","Розов":"Pink","Зелен":"Green","Зората":"Dawn","Лава":"Lava","Лед":"Ice","Космос":"Space","Рекорд!":"New best!","до Свят":"to World","Докосни, за да обърнеш гравитацията":"Tap to flip gravity","Близнаци":"Twins","4×3 Лесно":"4×3 Easy","4×4 Средно":"4×4 Medium","4×5 Трудно":"4×5 Hard","Градина":"Garden","Море":"Sea","Сладки":"Sweets","Браво!":"Well done!","Запомни картите…":"Remember the cards…","опити":"tries","опита и":"tries and","опита":"tries","★★★ до":"★★★ up to","★★ до":"★★ up to","Сливане":"Fusion","4×4 Класика":"4×4 Classic","5×5 Голяма":"5×5 Big","Океан":"Ocean","Гора":"Forest","Продължаваш играта":"Game resumed","Стигна":"You reached","Продължавай":"Keep going","Ходът е върнат":"Move undone","най-голяма плочка":"top tile","най-голяма":"top","· цел":"· goal","Няма ходове":"No moves","Ползвай помощник долу или натисни „Край“":"Use a helper below or tap “End”","↩ Върни":"↩ Undo","🔀 Разбъркай":"🔀 Shuffle","Да?":"Sure?","4 букви":"4 letters","5 букви":"5 letters","6 букви":"6 letters","Горски плод":"Berry","Контраст":"Contrast","Продължаваш думата":"Word resumed","Още букви":"More letters","Няма такава дума":"Not in the word list","Това вече го пробва":"Already tried","Невероятно!":"Incredible!","Блестящо!":"Brilliant!","Отлично!":"Excellent!","Добре!":"Good!","На косъм!":"Close call!","Думата беше":"The word was","поредни познати · опит":"in a row · try","от":"of","💡 Подсказка":"💡 Hint","⌫ Изтрий":"⌫ Delete","Провери ✓":"Check ✓","Мозъчна атака":"Brain Storm","Всичко":"Everything","География":"Geography","Наука":"Science","История на България":"Bulgarian history","Природа":"Nature","Спорт":"Sport","Залез":"Sunset","Времето свърши":"Time's up","верни":"correct","сек.":"sec.","въпрос":"question","· множител ×":"· multiplier ×","Пъзелиум":"Blockium","Спокойно":"Relaxed","Нормално":"Normal","Дърво":"Wood","Няма повече място":"No more room","наведнъж!":"at once!","серия ×":"streak ×","изчистени":"cleared","Натисни пак":"Tap again","↻ Нова игра":"↻ New game","Пътека 10":"Path 10"};
+const DICT={"Залп на Топчо":"Topcho’s Volley","Стреляй със залп по тухлите":"Fire a volley at the bricks","Автоматично":"Auto","Лека":"Light","Красива":"Rich","Играта сама преценява.":"The game decides by itself.","За по-слаби телефони: по-малко ефекти и по-малко батерия.":"For weaker phones: fewer effects, less battery.","За силни телефони: най-остра картина и всички ефекти.":"For strong phones: sharpest picture and all effects.","Приключенията на Топчо": "Topcho\u2019s Quest", "📋 Доклад за плавност": "📋 Smoothness report", "Приятели": "Friends", "Намери приятелите на Топчо": "Find Topcho\u2019s friends", "Освободи всички стрелки": "Free every arrow", "Скачай от планета на планета": "Leap from planet to planet", "Удряй в такт с музиката": "Tap to the beat", "Мини само през своя цвят": "Pass only through your colour", "Обърни гравитацията и оцелей": "Flip gravity and survive", "Намери всички двойки": "Find every pair", "Запомни кои светнаха": "Remember what lit up", "Слей числата до 2048": "Merge your way to 2048", "Познай скритата дума": "Guess the hidden word", "Отговори, преди да изтече времето": "Answer before time runs out", "Нареди блокчета, чисти редове": "Place blocks, clear lines", "Свържи числата, прави по 10": "Link numbers into tens", "Напредък": "Progress", "Изчисти 20 дъски в Стрелки": "Clear 20 boards in Arrows", "Стрелки": "Arrows", "Малка дъска": "Small board", "Средна дъска": "Medium board", "Голяма дъска": "Big board", "Бонбони": "Candy", "Жарава": "Embers", "Изчистени дъски: ": "Boards cleared: ", "Без грешка! +": "Flawless! +", "Чиста дъска! +": "Board cleared! +", "дъска": "board", "Подсказка": "Hint", "Тайната дума": "Secret Word", "ниво ": "level ", "Искри": "Sparks", "Ниво 8 в Искри": "Level 8 in Sparks", "Ето къде бяха": "Here is where they were", "Стигна ниво ": "You reached level ", "Запомни квадратчетата…": "Remember the squares…", "Твой ред: ": "Your turn: ", "👁 Покажи пак (": "👁 Show again (", "Напредък": "Progress", "Моят напредък": "My progress", "По игри": "By game", "Дневно предизвикателство": "Daily challenge", "Днешно предизвикателство": "Today's challenge", "Днешното е изиграно": "Today's done", "т.": "pts", "Днешната награда вече е взета": "Today's reward is already collected", "Копирай резултата": "Copy result", "Копирай въпроса": "Copy question", "Копирай": "Copy", "Копирано": "Copied", "Докладвай въпрос": "Report question", "Докладвай": "Report", "Копирай и ни го прати, като добавиш какво не е наред.": "Copy it and send it to us, adding what is wrong.", "Какво не е наред": "What is wrong", "Отбелязан за верен": "Marked as correct", "Отговори": "Answers", "Въпрос": "Question", "Днес: стигни 256": "Today: reach 256", "Размени": "Swap", "Няма място: размени фигурите": "No room: swap the shapes", "По-малко ефекти": "Fewer effects","Щ":"S","Гардероб":"Wardrobe","Постижения":"Awards","Награда":"Reward","Настройки":"Settings","настройки":"settings","← Игри":"← Games","звук":"sound","пауза":"pause","Пауза":"Paused","▶ Продължи":"▶ Continue","← Към игрите":"← Back to games","грешка":"error","Копирай":"Copy","Затвори":"Close","как се играе":"how to play","Старт":"Start","Игри":"Games","Копирано":"Copied","Маркирай ръчно":"Select it by hand","Първа игра":"First game","10 изиграни игри":"Play 10 games","Събери 100 монети":"Collect 100 coins","Събери 500 монети":"Collect 500 coins","10 перфектни улавяния в Звезден скок":"10 perfect catches in Star Hop","Хвани 50 планети":"Catch 50 planets","Песен с 3 звезди":"A 3-star song","Комбо 30 в Пулс":"30 combo in Pulse","30 точки в Хамелеон":"30 points in Chameleon","500 точки в Наопаки":"500 points in Upside","Стигни до Свят 2 в Наопаки":"Reach World 2 in Upside","Купи първия си нов вид":"Buy your first new look","3 звезди в Близнаци":"3 stars in Twins","Плочка 512 в Сливане":"Tile 512 in Fusion","Познай 10 думи":"Guess 10 words","100 верни отговора в Мозъчна атака":"100 correct answers in Brain Storm","Изчисти 100 реда в Пъзелиум":"Clear 100 lines in Blockium","Вземи дневната награда в 3 различни дни":"Claim the daily reward on 3 days","Вземи":"Claim","Имаш":"You have","Избран":"Selected","Избери":"Select","Нямаш достатъчно монети":"Not enough coins","Разширени":"Advanced","Нулирай прогреса":"Reset progress","Натисни пак: трие монети, рекорди и покупки":"Tap again: erases coins, records and purchases","· играта се пази":"· the game is saved","· ако излезеш, този опит се губи":"· if you leave, this run is lost","Пак":"Again","Закъснение на докосването:":"Touch delay:","мс":"ms","Край":"End","Резултат:":"Score:","Рекорд:":"Best:","🎉 Нов рекорд!":"🎉 New best!","Аркада":"Arcade","Памет":"Memory","Пъзел":"Puzzle","Думи":"Words","Всички":"All","звезди":"stars","🎯 Целта":"🎯 Goal","👆 Как се играе":"👆 How to play","💡 Какво помага":"💡 What helps","Разбрах":"Got it","Версия":"Version","за":"for","нови звезди":"new stars","Звезден скок":"Star Hop","Обикновена":"Normal","Тренировка":"Practice","Златно":"Gold","Неон":"Neon","Огън":"Fire","Розово":"Pink","Пак!":"Again!","Щит!":"Shield!","Изпусна!":"Missed!","Серия ×":"Streak ×","Перфектно!":"Perfect!","Щит":"Shield","Бавно":"Slow","тренировка":"practice","СЕГА!":"NOW!","Докосни, когато линията стане зелена":"Tap when the line turns green","Пулс":"Pulse","Слънце":"Sun","Нощ":"Night","Вихър":"Whirl","Класик":"Classic","Пастел":"Pastel","Комбото прекъсна":"Combo lost","Супер!":"Super!","Супер":"Super","Добре":"Good","Комбо":"Combo","Рано":"Early","Дълга!":"Hold!","Опитай пак":"Try again","Песента е изпълнена":"Song complete","Не стигна":"Not enough","Пропуск":"Miss","Край на животите":"Out of lives","комбо":"combo","КОМБО":"COMBO","Докосни колоната, когато плочката стигне линията":"Tap the lane when the tile hits the line","Дългата плочка се държи натисната":"Hold down the long tiles","Хамелеон":"Chameleon","Дневно предизвикателство":"Daily challenge","Свеж":"Fresh","Дневното предизвикателство е изпълнено +50 🪙":"Daily challenge complete +50 🪙","Магнит":"Magnet","Нов помощник!":"New helper!","· дневно":"· daily","Плъзгай, за да се движиш":"Swipe to move","Мини през същия цвят и форма":"Pass through your color and shape","Наопаки":"Upside","Свят":"World","Жълт":"Yellow","Циан":"Cyan","Розов":"Pink","Зелен":"Green","Зората":"Dawn","Лава":"Lava","Лед":"Ice","Космос":"Space","Рекорд!":"New best!","до Свят":"to World","Докосни, за да обърнеш гравитацията":"Tap to flip gravity","Близнаци":"Twins","4×3 Лесно":"4×3 Easy","4×4 Средно":"4×4 Medium","4×5 Трудно":"4×5 Hard","Градина":"Garden","Море":"Sea","Сладки":"Sweets","Браво!":"Well done!","Запомни картите…":"Remember the cards…","опити":"tries","опита и":"tries and","опита":"tries","★★★ до":"★★★ up to","★★ до":"★★ up to","Сливане":"Fusion","4×4 Класика":"4×4 Classic","5×5 Голяма":"5×5 Big","Океан":"Ocean","Гора":"Forest","Продължаваш играта":"Game resumed","Стигна":"You reached","Продължавай":"Keep going","Ходът е върнат":"Move undone","най-голяма плочка":"top tile","най-голяма":"top","· цел":"· goal","Няма ходове":"No moves","Ползвай помощник долу или натисни „Край“":"Use a helper below or tap “End”","↩ Върни":"↩ Undo","🔀 Разбъркай":"🔀 Shuffle","Да?":"Sure?","4 букви":"4 letters","5 букви":"5 letters","6 букви":"6 letters","Горски плод":"Berry","Контраст":"Contrast","Продължаваш думата":"Word resumed","Още букви":"More letters","Няма такава дума":"Not in the word list","Това вече го пробва":"Already tried","Невероятно!":"Incredible!","Блестящо!":"Brilliant!","Отлично!":"Excellent!","Добре!":"Good!","На косъм!":"Close call!","Думата беше":"The word was","поредни познати · опит":"in a row · try","от":"of","💡 Подсказка":"💡 Hint","⌫ Изтрий":"⌫ Delete","Провери ✓":"Check ✓","Мозъчна атака":"Brain Storm","Всичко":"Everything","География":"Geography","Наука":"Science","История на България":"Bulgarian history","Природа":"Nature","Спорт":"Sport","Залез":"Sunset","Времето свърши":"Time's up","верни":"correct","сек.":"sec.","въпрос":"question","· множител ×":"· multiplier ×","Пъзелиум":"Blockium","Спокойно":"Relaxed","Нормално":"Normal","Дърво":"Wood","Няма повече място":"No more room","наведнъж!":"at once!","серия ×":"streak ×","изчистени":"cleared","Натисни пак":"Tap again","↻ Нова игра":"↻ New game","Пътека 10":"Path 10"};
 const CYR=/[а-яА-Я]/,esc=k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),TRC=new Map(),MISS=new Set();
 const DRE=new RegExp(Object.keys(DICT).sort((a,b)=>b.length-a.length).map(k=>(/^[а-яА-Я]/.test(k)?'(?<![а-яА-Я])':'')+esc(k)+(/[а-яА-Я]$/.test(k)?'(?![а-яА-Я])':'')).join('|'),'g');
 function tr(v){
@@ -355,7 +355,7 @@ function fit(){const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1
 addEventListener('resize',fit);fit();
 /* ---- фон с тема за всяка игра: [горе, долу, сияние 1, сияние 2, фигурки]; „Лека“ графика спира движението ---- */
 let SCT=0;
-const SCENE={arrows_:['#12403f','#122238','#8dffd0','#ffd23f','tri'],orbit_:['#1b0f4a','#46207a','#ff6fb5','#4fe0ff','dot'],rhythm_:['#2b0a3e','#63154f','#ff5fa8','#7ff0ff','note'],
+const SCENE={volley_:['#4a2a1a','#1d1430','#ffb26b','#7ff0ff','block'],arrows_:['#12403f','#122238','#8dffd0','#ffd23f','tri'],orbit_:['#1b0f4a','#46207a','#ff6fb5','#4fe0ff','dot'],rhythm_:['#2b0a3e','#63154f','#ff5fa8','#7ff0ff','note'],
   colors_:['#06363c','#173e6e','#3dffc0','#4fc3ff','bubble'],gravity_:['#1a1030','#3a2050','#ffd23f','#ff6f91','tri'],
   pairs_:['#0f4a66','#1d1f55','#5ee7ff','#b58cff','diamond'],lights_:['#143a63','#1a1440','#ffd23f','#7ff0ff','spark'],
   numbers_:['#5a3208','#2a1030','#ffb23f','#ff6f61','square'],words_:['#0f4a33','#132a3c','#8dffb0','#ffd23f','letter'],
@@ -395,7 +395,13 @@ function scene(top,bottom,deco){ /* SCT е часовникът на фона: �
 }
 /* ---- светове: игра с запис тук получава тема, заоблен шрифт и картичка при нов свят ----
    e знак, n име [bg,en], t описание, bg [горе,долу], wb бутон, wd сянка, w2 изиграно, tile празно поле, f цветове на фигурите */
-const THEMES={orbit_:[
+const THEMES={volley_:[
+ {e:'🧱',n:['Каменна порта','Stone gate'],t:['Прицели се и пусни залпа.','Take aim and let them fly.'],bg:['#2c4a6e','#121a33'],wb:'#3f6fa8',wd:'#234468',w2:'#d9628f',tile:'#22395a',f:['#3fa9f5','#2fbf9a','#8a6cf0','#e0589a','#f0713a','#d63a4a']},
+ {e:'❄️',n:['Ледена стена','Ice wall'],t:['Търси пролуките: зад тях топчетата вършат най-много работа.','Look for the gaps: behind them the balls do the most work.'],bg:['#1b6a80','#0a2236'],wb:'#2387a3',wd:'#12536a',w2:'#17a89a',tile:'#145066',f:['#38b6e8','#2f8fe0','#6a78f0','#a95fe0','#e0589a','#e8553f']},
+ {e:'🔥',n:['Огнена кула','Fire tower'],t:['Здрави тухли. Пази място до Топчо.','Tough bricks. Keep them away from Topcho.'],bg:['#7a2a1a','#220a14'],wb:'#b5492e',wd:'#6d2417',w2:'#e0782b',tile:'#5e2222',f:['#38a8c8','#2fa86a','#8a6cf0','#d0509a','#f0713a','#d63a4a']},
+ {e:'🌿',n:['Изгубен храм','Lost temple'],t:['Старите стени крият изненади.','Old walls hide surprises.'],bg:['#2f6b3a','#0c2416'],wb:'#45934f',wd:'#28592f',w2:'#d9628f',tile:'#28552f',f:['#3fb8d8','#4f8af0','#9a6cf0','#e0589a','#f0713a','#d63a4a']},
+ {e:'🌌',n:['Звезден замък','Star castle'],t:['Последният замък. Тук е всичко наведнъж.','The last castle. Everything at once.'],bg:['#3a2478','#0c0622'],wb:'#6a4cc0',wd:'#3d2a78',w2:'#e0782b',tile:'#35246a',f:['#35c0f0','#2fbf9a','#6a88ff','#d060e0','#ff6a8a','#ff5a3a']}],
+orbit_:[
  {e:'🪐',n:['Близки орбити','Near orbits'],t:['Излитаме. Изчакай зелената линия.','Lift off. Wait for the green line.'],bg:['#2a1a6a','#0d0826'],wb:'#5b46c4',wd:'#33267a',w2:'#d9628f',tile:'#2e2370',f:['#ff7eb6','#ffd23f','#7ff0ff','#9dff8f','#c9a0ff','#ff9d5c']},
  {e:'☄️',n:['Пояс от комети','Comet belt'],t:['Планетите се раздалечават.','The planets drift apart.'],bg:['#0f4a6a','#07172a'],wb:'#1f86ad',wd:'#0d4f6b',w2:'#17a89a',tile:'#135777',f:['#4fe3d0','#ffe27a','#6ab8ff','#ff8a80','#b6f27a','#ffffff']},
  {e:'🌌',n:['Дълбок космос','Deep space'],t:['Тук всеки скок се брои.','Every hop counts out here.'],bg:['#3a0f5a','#0c0418'],wb:'#8a3fbf',wd:'#52207a',w2:'#e0782b',tile:'#3f1866',f:['#ff4dc4','#2fffd0','#ff8a3d','#ffe600','#8b7bff','#5ef2ff']}],
@@ -902,6 +908,7 @@ function renderLevels(){
 const path=(modes,...cs)=>Array.from({length:100},(_,i)=>{const [st,lo,hi,pow]=cs[i%cs.length];
   return [modes.length>3?modes[i%modes.length]:modes[Math.floor(i/34)],st,...lo.map((a,k)=>{const v=Math.round(a+(hi[k]-a)*i/99);return pow?2**v:v;})];});
 const PATH={
+volley_:Array.from({length:200},(_,i)=>[0,i<10?['vclear','vclear','vfriend','vclear','vspark','vclear','vclear','vspark','vfriend','vclear'][i]:i%5===2?'vfriend':i%5===4&&i%10!==9?'vspark':'vclear',1,2,3]),
 arrows_:Array.from({length:100},(_,i)=>[i<34?0:i<67?1:2,'aleft',1,2,3]),
 orbit_:path([0,0,0],['score',[5,8,12],[45,55,68]],['score',[8,12,16],[50,62,76]],['perfect',[3,5,7],[8,11,14]],['coins',[4,7,10],[12,16,20]]),
 rhythm_:path([1,2,3],['hits',[12,20,28],[60,68,74]],['combo',[8,14,20],[30,40,55]]),
@@ -914,12 +921,13 @@ words_:path([0,1,2],['wrem',[1,2,3],[2,3,4]]),
 quiz_:path([0,1,2,3,4,5],['qright',[5,7,9],[9,11,12]],['qstreak',[3,5,7],[6,8,10]],['qfast',[3,5,7],[6,8,10]]),
 blocks_:path([0,0,1],['blines',[3,5,8],[18,25,32]],['score',[200,350,500],[2000,2800,3600]],['bstreak',[2,3,4],[3,4,5]],['bmulti',[2,3,4],[2,3,4]])
 };
-const PTXT={aleft:['Изчисти дъската: всяко запазено ♥ е ★','Clear the board: each ♥ you keep is a ★'],abrd:['Изчисти дъски: {n}','Boards to clear: {n}'],aclean:['Дъски без грешка: {n}','Flawless boards: {n}'],astreak:['{n} стрелки поред','{n} arrows in a row'],score:['Направи {n} точки','Score {n} points'],perfect:['{n} перфектни','{n} perfect moves'],coins:['Събери {n} монети','Collect {n} coins'],hits:['Улучи {n} плочки','Hit {n} tiles'],combo:['Комбо {n}','Reach a {n} combo'],
+const WHOLE=['aleft','vclear','vfriend','vspark']; /* цели „всичко или нищо“: звездите идват наведнъж в края */
+const PTXT={vclear:['Счупи всички тухли','Break every brick'],vfriend:['Освободи приятелите на Топчо','Free Topcho’s friends'],vspark:['Събери искрите','Collect the sparks'],aleft:['Изчисти дъската: всяко запазено ♥ е ★','Clear the board: each ♥ you keep is a ★'],abrd:['Изчисти дъски: {n}','Boards to clear: {n}'],aclean:['Дъски без грешка: {n}','Flawless boards: {n}'],astreak:['{n} стрелки поред','{n} arrows in a row'],score:['Направи {n} точки','Score {n} points'],perfect:['{n} перфектни','{n} perfect moves'],coins:['Събери {n} монети','Collect {n} coins'],hits:['Улучи {n} плочки','Hit {n} tiles'],combo:['Комбо {n}','Reach a {n} combo'],
 walls:['Мини {n} врати','Pass {n} gates'],gold:['Мини {n} златни врати','Pass {n} golden gates'],used:['Ползвай {n} помощника','Use {n} helpers'],pstars:['Подреди дъската (звезди: {n})','Clear the board ({n}★)'],pstreak:['{n} верни двойки поред','{n} pairs in a row'],
 llevel:['Стигни до кръг {n}','Reach round {n}'],lclean:['{n} кръга без грешка','{n} flawless rounds'],nmax:['Направи плочка {n}','Make a {n} tile'],nmerge:['{n} сливания','{n} merges'],nmulti:['{n} сливания с един ход','{n} merges in one move'],
 wrem:['Познай думата (опит до {t})','Guess the word (within {t} tries)'],qright:['{n} верни отговора','{n} correct answers'],qstreak:['{n} верни поред','{n} in a row'],qfast:['{n} бързи верни','{n} fast correct'],blines:['Изчисти {n} реда','Clear {n} lines'],bstreak:['Серия от {n} изчиствания','{n} clears in a row'],bmulti:['Изчисти {n} наведнъж','Clear {n} at once']};
 /* по колко нива държи един свят и кой е светът на ниво i */
-const wPer=()=>{const n=PATH[GM.id].length;return n>12?Math.ceil(n/3):3;},wOf=i=>Math.min(2,Math.floor(i/wPer()));
+const worlds=()=>(theme()||PWORLD).length,wPer=()=>{const n=PATH[GM.id].length;return n>12?Math.ceil(n/worlds()):3;},wOf=i=>Math.min(worlds()-1,Math.floor(i/wPer()));
 const PPAGE=10;
 const PWORLD=[['Начало','Start'],['Напредък','Climb'],['Майстор','Master']],PSTARPAY=5;
 let PLV=-1,PSEL=0;
@@ -928,7 +936,7 @@ const pNext=()=>{const s=pStars(),i=PATH[GM.id].findIndex((l,k)=>!s[k]);return i
 const pOpen=i=>i===0||(pStars()[i-1]||0)>0;
 const wTries=mode=>mode?6:8;
 function pGoal(i,k){const [mode,st,...t]=PATH[GM.id][i],n=t[k||0],mn=GM.levels&&GM.levels.length>1?GM.levels[mode].n:'';
-  return PTXT[st][EN?1:0].replace('{n}',n).replace('{t}',wTries(mode)+1-n)+(mn&&st!=='aleft'?' · '+tr(mn):'');}
+  return PTXT[st][EN?1:0].replace('{n}',n).replace('{t}',wTries(mode)+1-n)+(mn&&!WHOLE.includes(st)?' · '+tr(mn):'');}
 /* записва звездите веднага щом целта е стигната - и ако играчът излезе по средата */
 /* изпълнено ниво не спира играта: надпис и направо следващото; при тези броячи се гледа най-доброто, не разликата */
 const MAXST=['nmax','llevel','pstreak','qstreak','combo','nmulti','bmulti','bstreak'];
@@ -951,7 +959,7 @@ function pathCheck(end){
       /* друг режим не може да се смени по средата: играта продължава, следващото ниво се избира накрая */
       if(PLV<L.length-1&&L[PLV+1][0]===L[PLV][0])pathFlow();else{RUN.pstay=true;celebrate(lvDone(PLV+1,3),EN?'Keep playing!':'Продължавай!');}}return '';}
   log('път '+GM.id+' ниво '+(PLV+1)+': '+v+' → '+RUN.pgot+' звезди');
-  const k=RUN.pgot||0,miss=k<3&&st!=='wrem'&&st!=='aleft'?t[k]-v:0;
+  const k=RUN.pgot||0,miss=k<3&&st!=='wrem'&&!WHOLE.includes(st)?t[k]-v:0;
   const more=miss>0?'<br>'+(EN?'Only '+miss+' more for ':'Още '+miss+' за ')+'★'.repeat(k+1):'';
   return (RUN.pfrom?'<br>'+(EN?'Completed on the way: ':'Минати в движение: ')+(PLV-RUN.pfrom+1)+(EN?' level(s) ★★★':' нива ★★★'):'')+(k?'<br>'+(EN?'Level ':'Ниво ')+(PLV+1)+': '+'★'.repeat(k)+(RUN.pcoins?' +'+RUN.pcoins+' 🪙':''):'<br>'+(EN?'Goal: ':'Целта: ')+pGoal(PLV))+more;
 }
@@ -1008,7 +1016,7 @@ function say(bg,en){
 function sayDraw(dt){
   if(!TIP)return;TIP.a-=dt;if(TIP.a<=0||state!=='play'){TIP=null;return;}
   ctx.save();ctx.globalAlpha=Math.min(1,TIP.a*3);ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='bold 15px system-ui';
-  const w=Math.min(340,ctx.measureText(TIP.t).width+62),x=(400-w)/2,y=84;
+  const w=Math.min(340,ctx.measureText(TIP.t).width+62),x=(400-w)/2,y=G.tipY?G.tipY():84;
   ctx.fillStyle='#000000b0';ctx.beginPath();ctx.roundRect(x,y,w,38,19);ctx.fill();ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.stroke();
   drawHero(x+22,y+19,13,{wear:GM.id,lx:.6,ly:0});
   ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(TIP.t,x+42,y+20,w-50);ctx.restore();
@@ -1018,8 +1026,8 @@ function goalBar(){
   const el=$('goal'),on=state==='play'&&PLV>=0;el.style.display=on?'':'none';if(!on)return;
   const [,st,...t]=PATH[GM.id][PLV],got=pStars()[PLV]||0,k=Math.min(2,got),n=t[k];
   const v=pVal(st);
-  const txt='🎯 '+PTXT[st][EN?1:0].replace('{n}',n).replace('{t}',wTries(PATH[GM.id][PLV][0])+1-n)+(st==='wrem'||st==='aleft'?'':' · '+Math.min(v,n)+'/'+n)+(st==='aleft'?'':' '+'★'.repeat(k+1));
-  if(el.textContent!==txt){el.textContent=txt;const p=st==='wrem'||st==='aleft'?0:Math.round(100*Math.min(1,v/t[2]));
+  const txt='🎯 '+PTXT[st][EN?1:0].replace('{n}',n).replace('{t}',wTries(PATH[GM.id][PLV][0])+1-n)+(st==='wrem'||WHOLE.includes(st)?'':' · '+Math.min(v,n)+'/'+n)+(WHOLE.includes(st)?'':' '+'★'.repeat(k+1));
+  if(el.textContent!==txt){el.textContent=txt;const p=st==='wrem'||WHOLE.includes(st)?0:Math.round(100*Math.min(1,v/t[2]));
     el.style.background=p?'linear-gradient(90deg,#2faa6acc '+p+'%,#000a '+p+'%)':'';}
 }
 function calMs(){return GM&&GM.cal?store.get('cal',0):0;}
@@ -1128,7 +1136,7 @@ function copyText(text){
 $('share').onclick=()=>copyText(SHARE);
 /* ---- моят напредък ---- */
 /* ---- пръст-подсказка при първото влизане: [движение, x, y] в координати на полето ---- */
-const FINGER={arrows_:['tap',200,.5],orbit_:['tap',200,.6],rhythm_:['tap',150,.82],colors_:['swipe',200,.7],gravity_:['tap',200,.6],pairs_:['tap',200,.5],lights_:['tap',200,.5],numbers_:['swipe',200,.5],blocks_:['drag',200,.87],words_:['tap',200,.75],quiz_:['tap',200,.72],path10_:['swipe',200,.55]};
+const FINGER={volley_:['swipe',200,.6],arrows_:['tap',200,.5],orbit_:['tap',200,.6],rhythm_:['tap',150,.82],colors_:['swipe',200,.7],gravity_:['tap',200,.6],pairs_:['tap',200,.5],lights_:['tap',200,.5],numbers_:['swipe',200,.5],blocks_:['drag',200,.87],words_:['tap',200,.75],quiz_:['tap',200,.72],path10_:['swipe',200,.55]};
 let fingerT=0;
 function hideFinger(){clearTimeout(fingerT);const f=$('finger');if(f)f.remove();}
 function showFinger(id){
@@ -1148,6 +1156,7 @@ const icL=(d,c,w=16)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="ro
 const icBg=c=>c.map(([x,y,r,f])=>`<circle class="tw" cx="${x}" cy="${y}" r="${r}" fill="${f||'#fff'}"/>`).join('');
 let ICON;
 function mkIcons(){ICON={
+volley_:icB(8,4,34,20,'#e0589a',6,4)+icT(25,20,'9',16)+icB(46,4,34,20,'#3fa9f5',6,4)+icT(63,20,'5',16)+icB(120,4,34,20,'#8a6cf0',6,4)+icT(137,20,'12',15)+'<path d="M98 40L118 28" stroke="#fff" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><g class="tw">'+icO(100,18,6,'#ffd23f')+'</g>'+icO(124,42,6,'#ffd23f')+icS(76,84,30)+'<g class="bob">'+heroSvg(76,60,22,'volley_')+'</g>',
 friends_:icS(80,82,58)+[[24,58,15,'#e8486b'],[138,60,14,'#7b52e0']].map(([x,y,r,c])=>icO(x,y,r,'#ffd23f')+`<path d="M${x-4} ${y-r+2}q-6 -16 14 -14q-9 3 -4 14z" fill="${c}"/><circle cx="${x-5}" cy="${y-2}" r="2.4" fill="#1c1440"/><circle cx="${x+5}" cy="${y-2}" r="2.4" fill="#1c1440"/>`).join('')+'<g class="bob">'+heroSvg(80,56,25,'friends_')+'</g>',arrows_:icS(80,82,56)+icL('M14 70V46H36','#ffd23f',12)+'<g class="sway">'+icL('M126 70h20V40','#ff7a59',13)+'<path d="M131 40l15-22 13 22z" fill="#ff7a59"/></g><g class="bob">'+heroSvg(80,56,25,'arrows_')+'</g>',
 orbit_:icBg([[20,18,2],[146,70,2]])+icO(34,70,22,'#ff5f8f')+'<path d="M4 76a34 9 -14 0062 -14" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><path class="run" d="M50 42Q66 12 80 28" fill="none" stroke="#7ff0ff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g class="bob">'+heroSvg(100,56,25,'orbit_')+'</g>',
 rhythm_:[10,122].map(x=>`<rect x="${x}" y="4" width="28" height="82" rx="8" fill="#fff" opacity=".12"/>`).join('')+'<g class="fall">'+icB(12,24,24,22,'#4fd8ff')+'</g><g class="fall d2">'+icB(124,10,24,30,'#ff5fa8')+'</g><g class="bob">'+heroSvg(80,56,25,'rhythm_')+'</g>'+icT(114,24,'♫',22),
@@ -1165,9 +1174,9 @@ mkIcons();
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="icg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><radialGradient id="ics" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></svg>');
 const ico=(id,cls='mini')=>'<svg class="ico '+cls+'" viewBox="0 0 160 90" aria-hidden="true">'+ICON[id].replace(/\{(\d)\}/g,(m,i)=>(EN?'WORD':'ДУМА')[i])+'</svg>';
 /* ---- менюто с игрите ---- */
-const CAT={arrows_:'Пъзел',orbit_:'Аркада',rhythm_:'Аркада',colors_:'Аркада',gravity_:'Аркада',pairs_:'Памет',lights_:'Памет',numbers_:'Пъзел',blocks_:'Пъзел',path10_:'Пъзел',friends_:'Пъзел',words_:'Думи',quiz_:'Думи'};
+const CAT={volley_:'Аркада',arrows_:'Пъзел',orbit_:'Аркада',rhythm_:'Аркада',colors_:'Аркада',gravity_:'Аркада',pairs_:'Памет',lights_:'Памет',numbers_:'Пъзел',blocks_:'Пъзел',path10_:'Пъзел',friends_:'Пъзел',words_:'Думи',quiz_:'Думи'};
 let FILTER='Всички';
-const TAG={arrows_:'Освободи всички стрелки',orbit_:'Скачай от планета на планета',rhythm_:'Удряй в такт с музиката',colors_:'Мини само през своя цвят',gravity_:'Обърни гравитацията и оцелей',pairs_:'Намери всички двойки',lights_:'Запомни кои светнаха',numbers_:'Слей числата до 2048',words_:'Познай скритата дума',quiz_:'Отговори, преди да изтече времето',blocks_:'Нареди блокчета, чисти редове',path10_:'Свържи числата, прави по 10',friends_:'Намери приятелите на Топчо'};
+const TAG={volley_:'Стреляй със залп по тухлите',arrows_:'Освободи всички стрелки',orbit_:'Скачай от планета на планета',rhythm_:'Удряй в такт с музиката',colors_:'Мини само през своя цвят',gravity_:'Обърни гравитацията и оцелей',pairs_:'Намери всички двойки',lights_:'Запомни кои светнаха',numbers_:'Слей числата до 2048',words_:'Познай скритата дума',quiz_:'Отговори, преди да изтече времето',blocks_:'Нареди блокчета, чисти редове',path10_:'Свържи числата, прави по 10',friends_:'Намери приятелите на Топчо'};
 /* звездите от Пътя са смисълът на сбирката: трупат ниво на играча */
 const gStars=g=>g.ext?extStars(g.id):((SAVE.path||{})[g.id]||[]).reduce((a,b)=>a+(b||0),0);
 const allStars=()=>GAMES.reduce((a,g)=>a+gStars(g),0);
@@ -1181,7 +1190,8 @@ const EVO=[[0,['Топче','Ball'],['Силен вятър отнесе при�
 const evoAt=st=>EVO.reduce((k,e,i)=>st>=e[0]?i:k,0);
 const shade='<ellipse cx="0" cy="142" rx="92" ry="14" fill="#000" opacity=".3"/>';
 function topcho(k){return '<svg class="ico topcho" viewBox="-165 -215 330 385" aria-hidden="true">'+shade+heroSvg(0,0,100,'',HY,'idle',flameAt(EVO[k][0]),k)+'</svg>';}
-const STORY={orbit_:['Приятелите са се пръснали чак до звездите. Топчо скача да ги търси.','His friends drifted all the way to the stars. Topcho jumps out to find them.'],
+const STORY={volley_:['Вятърът зазида приятелите на Топчо. Той вика всички топчета на помощ.','The wind walled up Topcho’s friends. He calls all the balls to help.'],
+ orbit_:['Приятелите са се пръснали чак до звездите. Топчо скача да ги търси.','His friends drifted all the way to the stars. Topcho jumps out to find them.'],
   rhythm_:['Една песен пази искра. Удряй в такт, за да я събудиш.','A song is hiding a spark. Hit the beat to wake it.'],
   colors_:['В долината на цветовете Топчо минава само през своя цвят.','In the valley of colors Topcho can only pass through his own.'],
   gravity_:['Тук вятърът обърна всичко наопаки. Топчо не се отказва.','Here the wind turned everything upside down. Topcho keeps going.'],
@@ -1240,7 +1250,7 @@ function buildHub(){
   const gr=$('grid');gr.innerHTML='';
   GAMES.filter(g=>FILTER==='Всички'||CAT[g.id]===FILTER).forEach((g,n)=>{
     const b=document.createElement('button');b.className='card';b.dataset.id=g.id;b.style.backgroundColor=g.col;b.style.backgroundColor='color-mix(in srgb,'+g.col+',#8fb4ff var(--lift))';b.style.animationDelay=(n*40)+'ms';
-    b.innerHTML=ico(g.id,'art')+'<span class="cx"><b>'+g.name+'</b><em>'+TAG[g.id]+'</em><i>★ '+gStars(g)+(g.ext?'':' · 🏅 '+bestOf(g.id))+'</i>'+(g.ext?'':'<u><s style="width:'+Math.min(100,gStars(g)/3)+'%"></s></u>')+'</span>';
+    b.innerHTML=ico(g.id,'art')+'<span class="cx"><b>'+g.name+'</b><em>'+TAG[g.id]+'</em><i>★ '+gStars(g)+(g.ext?'':' · 🏅 '+bestOf(g.id))+'</i>'+(g.ext?'':'<u><s style="width:'+Math.min(100,g.ext?0:gStars(g)*100/(PATH[g.id].length*3))+'%"></s></u>')+'</span>';
     b.onclick=()=>{SAVE.last=g.id;persist();pushNav();g.ext?openExt(g):pick(g);};gr.appendChild(b);
   });
   $('bSet').classList.toggle('dot',SAVE.seenVer!==APPVER);
@@ -1248,6 +1258,7 @@ function buildHub(){
 }
 /* ---- „Как се играе“: цел, управление, какво помага ---- */
 const HOW={
+volley_:['Изпълни целта на нивото, преди стената да стигне до Топчо.','Влачи пръст нагоре: пунктирът показва накъде ще полетят топчетата. Пусни за залп. Върнеш ли пръста под Топчо, залпът се отказва.','Числото е колко удара издържа тухлата. След всеки залп стената слиза с един ред. Зеленото + дава още топче, лилавото стреля по цял ред или колона. Новите тухли се обясняват, когато се появят.'],
 arrows_:['Изведи всички стрелки от дъската.','Докосни стрелка и тя тръгва натам, накъдето гледа главата ѝ.','Ако друга стрелка ѝ пречи, губиш живот. Имаш 3; дъска без грешка връща един. Веднъж на игра има подсказка 💡.'],
 orbit_:['Прескачай от планета на планета колкото можеш по-далеч.','Докосни, когато линията стане зелена.','Попадение близо до центъра дава повече точки. По пътя има щит 🛡 и забавяне ⏱.'],
 rhythm_:['Уцелвай плочките в ритъм и пази животите си.','Докосни колоната, когато плочката стигне линията. Дългите плочки задръж.','Поредни попадения качват множителя. „Тренировка“ е без загуба на животи.'],
@@ -1262,6 +1273,7 @@ blocks_:['Подреждай фигурите и чисти редове и ко
 friends_:['Намери скритите приятели на Топчо на всяка дъска.','Едно докосване слага ✕, второ - топче. По едно на всяка цветна поляна, ред и колона, и без да се допират.','Подсказката обяснява защо. Всяка нова звезда носи 2 монети.'],
 path10_:['Мини през ВСИЧКИ квадратчета, всяко по веднъж. Всяка отсечка по пътя прави точно 10.','Тръгни от белия контур и минавай през съседни квадратчета.','Бутонът „Назад“ връща ход, а бонусите помагат, когато заседнеш. Всяка нова звезда носи 2 монети.']};
 const HOW_EN={
+volley_:['Meet the level goal before the wall reaches Topcho.','Drag up: the dots show where the balls will fly. Let go to fire. Move back below Topcho to cancel.','The number is how many hits a brick takes. After every volley the wall moves down a row. Green + gives one more ball, purple hits a whole row or column. New bricks are explained when they first appear.'],
 arrows_:['Get every arrow off the board.','Tap an arrow and it leaves the way its head is facing.','If another arrow is in the way you lose a life. You have 3; a flawless board gives one back. One hint 💡 per run.'],
 orbit_:['Hop from planet to planet and get as far as you can.','Tap when the line turns green.','Landing near the centre gives more points. Grab the shield 🛡 and slow-down ⏱ on the way.'],
 rhythm_:['Hit the tiles in rhythm and keep your lives.','Tap the lane when a tile reaches the line. Hold the long tiles.','Hits in a row raise the multiplier. “Practice” costs no lives.'],
@@ -1288,6 +1300,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['5.4','22.12.2026',['Нова игра „Залп на Топчо“: 200 нива в 5 свята','Бомби, растящи тухли, каски и удвояване на топчетата'],['New game “Topcho’s Volley”: 200 levels in 5 worlds','Bombs, growing bricks, helmets and ball doubling']],
 ['5.3','22.12.2026',['Топчо е цял: контур, блясък, ръчички и крачета','Новите награди по пътя: маратонки, ръкавички, шалче и плащ'],['Topcho is complete: outline, shine, hands and feet','New journey rewards: sneakers, gloves, scarf and cape']],
 ['5.2','22.12.2026',['Топчо с ново лице: вежди, по-големи очи и усмивка','Перчемът е пламък, който расте с твоите искри'],['Topcho has a new face: eyebrows, bigger eyes and smile','His quiff is a flame that grows with your sparks']],
 ['5.1','22.12.2026',['Нова корица: Топчо се търкулва при първото влизане','Приятелство с Топчо и комплекти със сцена','Витрина на колекцията, картичка за споделяне и две редки награди от дневните подаръци'],['New opening: Topcho rolls in on your first visit','Friendship with Topcho and outfit sets with a scene','Collection showcase, a card to share and two rare rewards from daily gifts']],
@@ -3481,6 +3494,213 @@ function draw(){
 }
 /* peek: само за автоматичния тест */
 return {init,begin,onDown,update,draw,world:myWorld,peek:()=>({board,lives,score,g:geo(),free:list.filter(a=>!a.gone&&!blocker(list,a,W,H)).map(a=>a.cells[0]),stuck:list.filter(a=>!a.gone&&blocker(list,a,W,H)).map(a=>a.cells[0])})};
+})()}));
+GAMES.push(Object.assign({"id":"volley_","name":"Залп на Топчо","col":"#7a4630","rate":0.02,"cal":false,"skins":[{"n":"Класик","c":["#3fa9f5","#e0589a","#ffd23f"],"p":0}]},{api:(function(){
+/* <логика-volley> (чиста, без екран - робот я играе отделно) */
+/* поле 7×9 клетки; падне ли тухла на последния ред, стената е стигнала до Топчо */
+const CW=54,CH=46,COLS=7,ROWS=9,FW=CW*COLS,FY=CH*ROWS+18,BR=8,STEP=5,MINY=.24;
+/* ниво: цел, топчета, колко реда се виждат в началото, ходове за ★★★ и ★★, редове отгоре надолу.
+   число = тухла, F = приятел в тухла, + = още топче, s = искра, - | * = лъч по ред, колона, двете;
+   B = бомба, G = расте, A = с каска (отдолу не се чупи), d = удвоява топчетата, ~ = пръска ги */
+const LEVELS=[
+ {g:'vclear',b:12,vis:5,p:[3,5],m:['. 4 4 . 4 4 .','4 4 4 4 4 4 4','. 4 4 4 4 4 .','. . 4 4 4 . .','. . . 4 . . .']},
+ {g:'vclear',b:12,vis:4,p:[4,6],m:['8 8 . + . 8 8','. 9 9 . 9 9 .','8 . 8 8 8 . 8','6 6 + . + 6 6','. 6 6 6 6 6 .']},
+ {g:'vfriend',b:14,vis:5,p:[3,5],m:['. . 9 9 9 . .','. 9 . F12 . 9 .','+ 10 10 10 10 10 +','. 8 8 . 8 8 .','8 . . 8 . . 8']},
+ {g:'vclear',b:14,vis:4,p:[4,7],m:['10 . 10 . 10 . 10','10 + 10 | 10 + 10','11 . 11 . 11 . 11','11 11 11 - 11 11 11','. 8 . 8 . 8 .','8 . + . + . 8']},
+ {g:'vspark',b:16,vis:5,p:[3,5],m:['s 12 . s . 12 s','12 12 12 . 12 12 12','. 14 s 14 s 14 .','+ 14 14 14 14 14 +','10 . 10 . 10 . 10']},
+ {g:'vclear',b:18,vis:4,p:[5,8],m:['13 13 . 13 . 13 13','. + 13 | 13 + .','14 14 F14 . 14 14 14','14 . . - . . 14','11 11 + 11 + 11 11','. 11 11 . 11 11 .']},
+ {g:'vclear',b:20,vis:5,p:[5,7],m:['14 . 14 . 14 . 14','14 14 14 14 14 14 14','14 + . | . + 14','14 . 17 17 17 . 14','14 . - F14 - . 14','12 12 12 . 12 12 12']},
+ {g:'vspark',b:20,vis:5,p:[3,5],m:['s . 17 s 17 . s','20 20 20 . 20 20 20','s 17 + | + 17 s','20 20 . 20 . 20 20','. 17 s 17 s 17 .','14 . 14 . 14 . 14']},
+ {g:'vfriend',b:25,vis:5,p:[4,7],m:['F18 16 . 16 . 16 F18','16 16 . + . 16 16','. 18 18 - 18 18 .','18 . 18 18 18 . 18','+ 16 . | . 16 +','14 14 14 . 14 14 14']},
+ {g:'vclear',b:27,vis:5,p:[5,8],m:['20 . 20 . 20 . 20','20 20 20 20 20 20 20','. + 22 | 22 + .','18 18 18 F22 18 18 18','22 . - . - . 22','18 + 20 20 20 + 18','15 15 . 15 . 15 15']}];
+/* нива 11-200: форма по номер и семе; TAB = семе, здравина %, ходове за ★★★ и ★★ - избрани от робота */
+const TAB='1 100 3 5,1 68 4 6,2 170 3 5,1 100 4 6,1 180 3 5,1 52 4 6,1 84 4 6,1 130 3 5,1 68 4 6,1 60 5 7,1 68 3 5,1 68 4 6,1 200 4 6,1 52 4 6,2 160 3 5,1 76 3 5,1 68 4 6,3 125 3 5,1 60 4 6,2 140 4 6,1 100 4 6,1 52 4 6,3 88 3 5,1 60 4 6,1 180 4 6,1 68 4 6,1 68 4 6,2 92 4 6,1 68 3 5,1 105 5 7,1 52 3 5,1 100 3 5,2 100 3 5,1 52 4 6,4 84 3 5,1 52 5 7,1 140 5 7,1 90 3 5,1 100 5 7,1 120 5 7,1 52 4 6,1 52 4 6,1 100 4 6,1 100 4 6,4 100 3 5,1 40 4 6,1 68 4 6,1 84 3 5,1 185 5 7,1 68 5 7,1 100 4 6,1 100 4 6,1 76 4 6,1 68 4 7,1 110 4 6,1 68 4 6,2 76 4 6,1 52 4 6,1 68 4 6,1 52 5 7,1 100 4 6,1 68 4 6,1 68 4 6,1 92 4 6,2 90 3 5,1 68 5 7,1 88 4 6,1 160 4 6,1 100 5 8,1 52 5 7,1 52 4 6,1 52 4 6,1 180 4 6,1 84 5 7,2 130 4 6,1 92 4 6,1 68 4 6,1 68 3 5,1 76 5 7,1 110 5 8,1 84 5 7,1 38 5 7,1 68 5 7,1 60 5 7,2 76 4 6,1 62 5 7,1 68 5 7,2 92 3 5,1 100 5 7,1 52 6 8,1 68 4 6,1 84 5 7,1 100 4 6,1 44 5 7,2 140 4 6,1 68 5 7,1 100 5 7,1 84 5 7,1 68 5 7,1 110 6 8,1 68 5 7,1 52 5 7,1 100 5 7,1 100 5 7,1 110 5 7,1 68 5 7,1 50 5 7,1 92 4 6,1 100 5 7,1 96 6 8,1 60 5 7,1 84 5 7,1 100 4 6,1 62 6 8,1 160 5 7,1 100 5 7,1 84 5 7,1 76 4 6,1 60 5 7,1 66 6 8,1 80 5 7,1 68 5 7,1 100 3 5,1 100 5 7,1 160 3 5,1 52 6 8,1 115 6 8,1 100 5 7,1 100 7 9,1 52 7 9,1 68 6 8,1 52 6 8,1 120 5 7,1 92 6 9,1 180 5 7,1 84 6 8,1 68 6 8,1 68 5 7,2 76 7 9,1 140 8 10,1 50 6 8,1 56 6 8,1 100 6 8,1 60 6 8,1 165 4 6,1 100 6 8,1 66 6 8,1 96 5 7,1 68 6 8,1 68 7 9,1 100 6 8,1 68 6 8,1 84 5 7,1 48 6 8,1 240 4 6,1 56 6 8,1 100 7 9,1 76 6 8,1 140 7 9,1 120 7 9,1 68 6 8,1 58 6 8,1 100 4 6,1 100 6 8,2 90 4 6,2 60 6 8,1 100 7 9,1 80 6 8,1 100 7 9,1 68 7 9,1 76 7 9,1 110 8 10,1 100 6 8,1 70 7 10,1 100 5 7,1 92 6 8,1 64 7 9,1 40 6 8,2 140 7 9,1 52 8 10,1 140 8 10,1 60 7 9,2 110 4 6,1 100 7 9,1 84 6 8,1 68 7 9,1 68 6 8,1 110 5 7,1 66 7 9,1 50 8 10'.split(',').map(r=>r.split(' ').map(Number));
+const INTRO={B:10,'*':30,d:50,G:80,'~':110,A:140};
+const SHAPE=[(x,y)=>1,(x,y)=>x!==2,(x,y)=>(x+y)%2,(x,y)=>x===3||y%3===0,(x,y)=>(x+y)%4!==1,(x,y)=>x===3?y%4===0:y%4!==3,(x,y)=>Math.abs(x-3)===Math.abs(y%6-3)||y%3===1,(x,y,r)=>r()<.68,
+  (x,y)=>y%2?x>0:x!==1,(x,y)=>(3-x)<=y%5,(x,y)=>x!==0||y%2,(x,y,r)=>x%2===0||r()<.3];
+function make(i,t){const [seed,k]=t;let a=(i*7919+seed*104729+11)%2147483647;const r=()=>(a=(a*48271)%2147483647)/2147483647;for(let j=0;j<5;j++)r();
+  const b=Math.round(15+i*.2),h=5+Math.min(4,Math.floor(i/45))+(i%10===9?1:0),sh=SHAPE[(i*5+seed)%SHAPE.length],g=i%5===2?'vfriend':i%5===4&&i%10!==9?'vspark':'vclear',has=c=>i>=INTRO[c],fresh=c=>i===INTRO[c];
+  const m=[];for(let y=0;y<h;y++){const row=new Array(7).fill('.');for(let x=0;x<4;x++)if(sh(x,y,r)){const hp=Math.max(2,Math.round(b*.6*k/100*(.75+r()*.5)));row[x]=row[6-x]=''+hp;}m.push(row);}
+  const cells=f=>{const o=[];m.forEach((q,y)=>q.forEach((c,x)=>{if(f(c,y))o.push([x,y]);}));return o;},num=c=>+c>0;
+  /* слага знак на случайно място; първо в дупка, а ако няма - на мястото на тухла */
+  const put=(c,n,lo=0,hi=h)=>{while(n-->0){let o=cells((q,y)=>q==='.'&&y>=lo&&y<hi);if(o.length<3)o=cells((q,y)=>(q==='.'||num(q))&&y>=lo&&y<hi);if(!o.length)return;const p=o[Math.floor(r()*o.length)];m[p[1]][p[0]]=c;}};
+  const mark=(c,n,lo=0,hi=h)=>{while(n-->0){const o=cells((q,y)=>num(q)&&y>=lo&&y<hi);if(!o.length)return;const p=o[Math.floor(r()*o.length)];m[p[1]][p[0]]=c+m[p[1]][p[0]];}};
+  if(g==='vfriend')mark('F',1+(i>60)+(i>130),0,Math.ceil(h/2));else if(i%4===1)mark('F',1);
+  if(g==='vspark')put('s',5+(i>90));
+  put('+',2+Math.floor(r()*2));if(r()<.6)put(r()<.5?'-':'|',1);
+  for(const c of ['*','d','~'])if(fresh(c))put(c,2,h-5);else if(has(c)&&r()<.3)put(c,1);
+  if(fresh('B'))mark('B',4);else if(has('B')&&r()<.45)mark('B',1+Math.floor(r()*3));
+  if(fresh('G'))mark('G',3);else if(has('G')&&r()<.35)mark('G',1+Math.floor(r()*3));
+  if(fresh('A'))mark('A',3);else if(has('A')&&r()<.35)mark('A',1+Math.floor(r()*3));
+  return {g,b,vis:Math.min(5,h),p:[t[2],t[3]],m:m.map(q=>q.join(' '))};}
+const COUNT=200,level=i=>i<LEVELS.length?LEVELS[i]:make(i,TAB[i-LEVELS.length]);
+function newGame(i,own){const L=own||level(i),q=L.m.map(r=>r.split(' ')),S={L,br:[],it:[],q,balls:L.b,x:FW/2,shots:0,friends:0,sparks:0,over:''};
+  S.need=L.g==='vspark'?q.flat().filter(c=>c==='s').length-1:L.g==='vfriend'?q.flat().filter(c=>c[0]==='F').length:0;
+  for(let y=L.vis-1;y>=0;y--)enter(S,y);S.top=Math.max(20,...L.m.join(' ').split(' ').map(c=>+c.replace(/^[FBGA]/,'')||0));return S;}
+function enter(S,y){const r=S.q.pop();if(!r)return;r.forEach((c,x)=>{if(c==='.')return;
+  if('+s-|*d~'.includes(c))S.it.push({x,y,k:c,use:false});else{const t='FBGA'.includes(c[0])?c[0]:'',hp=+(t?c.slice(1):c);S.br.push({x,y,hp,max:hp,t,hit:0});}});}
+/* залп: топчетата тръгват едно по едно от мястото на Топчо; ъгълът се мери нагоре от дясно */
+function fire(S,a){S.shots++;const vx=Math.cos(a),vy=-Math.max(MINY,Math.sin(a)),k=Math.hypot(vx,vy);
+  return {vx:vx/k,vy:vy/k,x0:S.x,left:S.balls,wait:0,gap:Math.max(4,9-Math.ceil(S.balls/12)),b:[],nx:null,t:0,idle:0,ev:[],g:grid(S)};}
+function grid(S){const g=new Array(COLS*ROWS).fill(null);for(const b of S.br)g[b.y*COLS+b.x]=b;return g;}
+function hurt(S,V,b,n=1){if(b.hp<=0)return;b.hp=Math.max(0,b.hp-n);b.hit=1;V.idle=0;V.ev.push(['hit',b]);if(b.hp)return;
+  V.g[b.y*COLS+b.x]=null;S.br.splice(S.br.indexOf(b),1);if(b.t==='F'){S.friends++;if(S.L.g!=='vfriend')S.balls+=3;}V.ev.push(['gone',b]);
+  if(b.t==='B')for(const o of S.br.filter(o=>Math.abs(o.x-b.x)<2&&Math.abs(o.y-b.y)<2))hurt(S,V,o,b.max);}
+/* почти хоризонталните ъгли са забранени - затова топче не може да се върти безкрайно настрани */
+function tilt(p){if(Math.abs(p.vy)<MINY){p.vy=p.vy<0?-MINY:MINY;p.vx=Math.sign(p.vx||1)*Math.sqrt(1-MINY*MINY);}}
+function move(S,V,p,ghost){
+  p.x+=p.vx*STEP;p.y+=p.vy*STEP;
+  if(p.x<BR){p.x=BR;p.vx=Math.abs(p.vx);}else if(p.x>FW-BR){p.x=FW-BR;p.vx=-Math.abs(p.vx);}
+  if(p.y<BR){p.y=BR;p.vy=Math.abs(p.vy);}
+  const x0=Math.max(0,Math.floor((p.x-BR)/CW)),x1=Math.min(COLS-1,Math.floor((p.x+BR)/CW)),y0=Math.max(0,Math.floor((p.y-BR)/CH)),y1=Math.min(ROWS-1,Math.floor((p.y+BR)/CH));
+  let face=null,fd=-1,ax=0,corner=null;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const b=V.g[y*COLS+x];if(!b)continue;
+    const l=x*CW,t=y*CH,dx=p.x<l?p.x-l:p.x>l+CW?p.x-l-CW:0,dy=p.y<t?p.y-t:p.y>t+CH?p.y-t-CH:0;
+    if(dx&&dy){if(dx*dx+dy*dy<BR*BR&&!corner)corner=[b,dx,dy];continue;}
+    const d=dx?BR-Math.abs(dx):dy?BR-Math.abs(dy):BR+1;if(d>fd){fd=d;face=b;ax=dx?1:dy?2:3;}}
+  let hit=null,under=false;
+  if(face){hit=face;const l=face.x*CW,t=face.y*CH;
+    if(ax===3){p.y=p.y>t+CH/2?t+CH+BR:t-BR;p.vy=p.y>t?Math.abs(p.vy):-Math.abs(p.vy);}
+    else if(ax===1){const s=p.x<l?-1:1;p.x=s<0?l-BR:l+CW+BR;p.vx=s*Math.abs(p.vx);}
+    else{const s=p.y<t?-1:1;p.y=s<0?t-BR:t+CH+BR;p.vy=s*Math.abs(p.vy);under=s>0;}}
+  else if(corner){const [b,dx,dy]=corner,d=Math.hypot(dx,dy)||1,nx=dx/d,ny=dy/d,v=p.vx*nx+p.vy*ny;
+    if(v<0){hit=b;under=ny>0;p.vx-=2*v*nx;p.vy-=2*v*ny;p.x+=nx*(BR-d);p.y+=ny*(BR-d);}}
+  if(hit){tilt(p);if(!ghost&&!(under&&hit.t==='A'))hurt(S,V,hit);}
+  return hit;
+}
+/* една малка стъпка за всички топчета; връща true, когато залпът е свършил */
+function tick(S,V){
+  V.t++;V.idle++;
+  if(V.left&&--V.wait<=0){V.wait=V.gap;V.left--;V.b.push({x:V.x0,y:FY-BR,vx:V.vx,vy:V.vy,on:null});}
+  const stop=V.idle>900||V.t>4200; /* предпазител: прибира топчетата, ако дълго нищо не става */
+  for(let i=V.b.length-1;i>=0;i--){const p=V.b[i];move(S,V,p);
+    let on=null;for(const k of S.it)if(Math.abs(p.x-(k.x+.5)*CW)<BR+13&&Math.abs(p.y-(k.y+.5)*CH)<BR+13){on=k;break;}
+    if(on&&on!==p.on)take(S,V,on,p);p.on=on;
+    if((p.vy>0&&p.y>FY-BR)||stop){if(V.nx===null)V.nx=Math.max(20,Math.min(FW-20,p.x));V.b[i]=V.b[V.b.length-1];V.b.pop();}}
+  if(stop)V.left=0;
+  return !V.left&&!V.b.length;
+}
+function take(S,V,k,p){
+  if('-|*'.includes(k.k)){k.use=true;V.ev.push(['ray',k]);for(const b of S.br.filter(b=>k.k!=='|'&&b.y===k.y||k.k!=='-'&&b.x===k.x))hurt(S,V,b);return;}
+  if(k.k==='d'){if(!p.two&&V.b.length<200){k.use=p.two=true;V.b.push({...p,vx:-p.vx,on:k});V.ev.push(['two',k]);}return;}
+  if(k.k==='~'){const a=.5+(V.t*7919+V.b.length*131)%1000/1000*(Math.PI-1);k.use=true;p.vx=Math.cos(a);p.vy=-Math.sin(a);V.ev.push(['two',k]);return;}
+  S.it.splice(S.it.indexOf(k),1);if(k.k==='+')S.balls++;else S.sparks++;V.idle=0;V.ev.push(['take',k]);
+}
+/* край на залпа: проверка за победа, после стената слиза с един ред */
+function settle(S,V){
+  S.x=V.nx===null?S.x:V.nx;const g=S.L.g;
+  if(g==='vclear'?!S.br.length&&!S.q.length:g==='vfriend'?S.friends>=S.need:S.sparks>=S.need){S.over='win';return;}
+  S.it=S.it.filter(k=>!k.use);for(const b of S.br){b.y++;if(b.t==='G')b.hp+=Math.ceil(b.max*.15);}for(const k of S.it)k.y++;enter(S,0);
+  S.it=S.it.filter(k=>k.y<ROWS-1);
+  if(S.br.some(b=>b.y>=ROWS-1)){S.over='wall';return;}
+  if(g==='vspark'&&S.sparks+S.it.filter(k=>k.k==='s').length+S.q.flat().filter(c=>c==='s').length<S.need)S.over='spark';
+}
+const starsOf=S=>S.shots<=S.L.p[0]?3:S.shots<=S.L.p[1]?2:1;
+/* </логика-volley> */
+/* Z = залпът във въздуха; полето се рисува с начало (OX, TOP) */
+let S,Z=null,aim=null,endT=0,acc=0,shiftT=0,rays=[],fast=false,score=0,shown=0,hudT=0,sndT=0,bornAt=0,heroX=0,tries={};
+const OX=(400-FW)/2,TOP=()=>112+Math.max(0,V.H-640)*.35,FBTN=()=>({x:125,y:TOP()+FY+44,w:150,h:34});
+const lvl=()=>PLV<0?pNext():PLV;
+function init(){S=newGame(lvl());Z=aim=null;endT=acc=shiftT=hudT=sndT=score=shown=0;rays=[];fast=false;bornAt=SCT;heroX=S.x;}
+function begin(){if(PLV<0)PLV=pNext();init();tries[PLV]=(tries[PLV]||0)+1;log('залп ниво '+(PLV+1)+' опит '+tries[PLV]);
+  if(NEWS[PLV]){TIPAT=-9;say(...NEWS[PLV]);}}
+/* кратък съвет в нивото, в което нещо се появява за пръв път */
+const NEWS={0:['Влачи нагоре и пусни','Drag up and let go'],10:['💣 гърми и чупи съседите си','💣 blows up its neighbours'],30:['Лилавият кръст стреля по ред и колона','The purple cross hits a row and a column'],50:['×2 удвоява топчетата в залпа','×2 doubles the balls in flight'],80:['🌱 расте след всеки залп','🌱 grows after every volley'],110:['Синьото колело пръска топчетата','The blue wheel scatters the balls'],140:['Каската пази отдолу: удряй отгоре','Helmets block from below: hit from above']};
+/* пръстът сочи накъде лети залпът; пръст под Топчо отказва изстрела */
+function aimAt(x,y){const dx=x-OX-S.x,dy=TOP()+FY-BR-y;if(dy<-6)return null;const a=Math.atan2(Math.max(dy,1),dx);return Math.max(.25,Math.min(Math.PI-.25,a));}
+function onDown(x,y){const b=FBTN();
+  if(Z){if(y>b.y-10&&y<b.y+b.h+14&&x>b.x-20&&x<b.x+b.w+20){fast=!fast;tone(700,.05,'square',.05);}return;}
+  if(endT||shiftT)return;aim={a:aimAt(x,y),x,y,far:false};}
+function onMove(x,y){if(!aim)return;if(Math.hypot(x-aim.x,y-aim.y)>8)aim.far=true;aim.a=aimAt(x,y);}
+function onUp(x,y,e){const q=aim;aim=null;if(!q||paused||e.type==='pointercancel')return;
+  if(q.a===null)return;if(!q.far){say('Влачи, за да се прицелиш','Drag to take aim');return;}
+  Z=fire(S,q.a);acc=0;fast=false;buzz(20);
+  log('ход '+S.shots+': ъгъл '+Math.round(q.a*57.3)+'°, топчета '+S.balls+', тухли '+S.br.length);}
+const bx=x=>OX+(x+.5)*CW,by=y=>TOP()+(y+.5)*CH;
+function event([k,o]){
+  if(k==='hit'){score++;if(SCT-sndT>.055){sndT=SCT;tone(380+Math.min(24,shown++)*22,.06,'triangle',.07);}}
+  else if(k==='gone'){score+=5;shake2();burst(bx(o.x),by(o.y),cols()[tier(o.max,S.top)],6,130);
+    if(o.t==='B'){ring(bx(o.x),by(o.y),'#ff8a3d',12,95);shake(4);HM.t=0;tone(90,.3,'sawtooth',.12,40);}
+    if(o.t==='F'){popText(bx(o.x),by(o.y),S.L.g==='vfriend'?(EN?'Free!':'Свободен!'):'+3 ⚪','#ffd23f',24);ring(bx(o.x),by(o.y),'#ffd23f',10,90);chime();}}
+  else if(k==='take'){const p=o.k==='+';ring(bx(o.x),by(o.y),p?'#8dffb0':'#ffd23f',6,40);popText(bx(o.x),by(o.y),p?'+1':'✨',p?'#8dffb0':'#ffd23f',20);tone(p?760:980,.12,'sine',.12,1300);}
+  else if(k==='two'){ring(bx(o.x),by(o.y),'#7ff0ff',6,36);if(SCT-sndT>.055){sndT=SCT;tone(620,.1,'triangle',.1,1100);}}
+  else if(k==='ray'){if(!rays.some(r=>r.o===o&&r.a>.6))rays.push({o,a:1});if(SCT-sndT>.055){sndT=SCT;tone(1200,.1,'sawtooth',.03,500);}}
+}
+const shake2=()=>{if(SCT-hudT>.12){hudT=SCT;tone(200,.1,'sine',.1,90);buzz(8);}};
+function finish(){
+  if(S.over==='win'){const k=starsOf(S);RUN[S.L.g]=k;addCoin(k);log('минато ниво '+(PLV+1)+' за '+S.shots+' хода, '+k+' звезди');gameOver(score,EN?'Well done!':'Браво!',k,true);return;}
+  log('загуба ниво '+(PLV+1)+' на ход '+S.shots+' ('+S.over+')');
+  if(score>best){best=score;store.set('best',best);} /* загубата не се празнува като рекорд */
+  gameOver(score,S.over==='wall'?(EN?'The wall reached Topcho':'Стената стигна до Топчо'):(EN?'Too few sparks left':'Не останаха достатъчно искри'));
+}
+/* целта се брои веднага: щом е изпълнена, залпът се ускорява и нивото свършва без излишно чакане */
+const met=()=>S.L.g==='vclear'?!S.br.length&&!S.q.length:S.L.g==='vfriend'?S.friends>=S.need:S.sparks>=S.need;
+function update(dt){
+  for(const r of rays)r.a-=dt*4;rays=rays.filter(r=>r.a>0);
+  for(const b of S.br)if(b.hit>0)b.hit=Math.max(0,b.hit-dt*8);
+  if(state!=='play')return;
+  if(Z){
+    acc+=dt*120*(met()?6:fast?3:Z.t>1200?3:Z.t>600?1.7:1);let n=Math.min(60,Math.floor(acc)),end=false;acc-=Math.floor(acc);
+    while(n-->0&&!end)end=tick(S,Z);
+    for(const e of Z.ev)event(e);Z.ev.length=0;
+    if(end){settle(S,Z);Z=null;shown=0;if(S.over==='win'){endT=.7;confetti();}else{shiftT=1;tone(130,.16,'sine',.12,90);if(S.over){endT=1.1;shake(8);buzz(120);}else if(S.br.some(b=>b.y===ROWS-2))say('Стената е съвсем близо!','The wall is very close!');}}
+  }
+  if(shiftT>0)shiftT=Math.max(0,shiftT-dt*4.5);
+  heroX+=(((Z&&Z.nx!==null&&!Z.left)?Z.nx:S.x)-heroX)*Math.min(1,dt*12);
+  if(endT>0){endT-=dt;if(endT<=0){endT=0;finish();return;}}
+  const [a,b]=S.L.p,m=S.shots,g=S.L.g,need=g==='vclear'?'':g==='vfriend'?' · 💛 '+S.friends+'/'+S.need:' · ✨ '+Math.min(S.sparks,S.need)+'/'+S.need;
+  hud(m,(EN?'shots · level ':m===1?'ход · ниво ':'хода · ниво ')+(PLV+1)+' · '+(m<=a?'★★★ '+(EN?'up to ':'до ')+a:m<=b?'★★ '+(EN?'up to ':'до ')+b:'★')+need);
+  RUN.live=score;
+}
+/* цветът казва колко здрава е тухлата */
+const tier=(h,top)=>Math.max(0,Math.min(5,Math.ceil(h/top*6)-1)),cols=()=>worldNow(0).f;
+function face(x,y,r,col){ctx.drawImage(sprite('vf'+r+col,r*3,r*3.6,()=>{ctx.translate(r*1.5,r*2.3);ctx.scale(r/100,r/100);shapes(FLAME[0]);ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,100,0,7);ctx.fill();shapes([[oval(0,0,96),'','#3a2a00',14]]);shapes(heroFace('idle'));}),x-r*1.5,y-r*2.3,r*3,r*3.6);}
+function brick(b,dy){
+  const x=OX+b.x*CW+2,y=TOP()+b.y*CH+2+dy,w=CW-4,h=CH-4,c=cols()[tier(b.hp,S.top)],z=LITE()?1:Math.min(1,back((SCT-bornAt-(b.x+b.y)*.025)/.3)),near=b.y===ROWS-2&&!LITE()?.5+.5*Math.sin(SCT*7):0;
+  if(z<=0)return;
+  around(x+w/2,y+h/2,z*(1-b.hit*.07),z*(1-b.hit*.07),()=>{
+    ctx.drawImage(sprite('vb'+c,w+4,h+6,()=>chunk(0,0,w,h,9,5,c)),x,y,w+4,h+6);
+    if(b.hit>.05){ctx.globalAlpha=b.hit*.45;rbox(x,y,w,h-5,9,'#ffffff');ctx.globalAlpha=1;}
+    if(b.t==='F')face(x+14,y+h/2+1,9,'#ff9ad9');
+    else if(b.t==='A')ctx.drawImage(sprite('va',w,16,()=>{rbox(0,2,w,12,6,'#5b6b8c');rbox(0,2,w,10,6,'#c9d6ea');for(let i=0;i<4;i++){ctx.fillStyle='#5b6b8c';ctx.beginPath();ctx.arc(7+i*(w-14)/3,7,1.8,0,7);ctx.fill();}}),x,y+h-14,w,16);
+    else if(b.t)ctx.drawImage(sprite('ve'+b.t,22,22,()=>{ctx.font='16px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.t==='B'?'💣':'🌱',11,12);}),x+1,y+h/2-13,22,22);
+    const tx=b.t&&b.t!=='A'?x+w-17:x+w/2;ctx.drawImage(sprite('vn'+b.hp,44,30,()=>{ctx.font=ff(20);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='#00000099';ctx.strokeText(b.hp,22,16);ctx.fillStyle='#fff';ctx.fillText(b.hp,22,16);}),tx-22,y+h/2-18,44,30);
+    if(near){ctx.globalAlpha=near;ctx.strokeStyle='#ff4d5e';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x,y,w,h,9);ctx.stroke();ctx.globalAlpha=1;}
+  });
+}
+function item(k,dy){const x=bx(k.x),y=by(k.y)+dy+bob(k.x*3,2),ray='-|*'.includes(k.k),c={'+':'#2fbf6b',s:'#ffb300',d:'#f0713a','~':'#1f9fd0'}[k.k]||'#7a5cff';
+  ctx.globalAlpha=k.use?.45:1;glow(x,y,20,c);rbox(x-13,y-13,26,26,13,c);ctx.strokeStyle='#ffffffcc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.stroke();
+  ctx.fillStyle=ctx.strokeStyle='#fff';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.beginPath();
+  if(k.k==='s'){shapesAt(star5(0,0,9),x,y);}
+  else if(k.k==='d'){ctx.font=ff(14);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('×2',x,y+1);ctx.textBaseline='alphabetic';}
+  else if(k.k==='~'){for(let i=0;i<3;i++){const q=SCT*2*(LITE()?0:1)+i*2.094;ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(q)*5,y+Math.sin(q)*5,x+Math.cos(q+.8)*9,y+Math.sin(q+.8)*9);}ctx.stroke();}
+  else{const h=k.k!=='|',v=k.k!=='-';if(h){ctx.moveTo(x-7,y);ctx.lineTo(x+7,y);}if(v){ctx.moveTo(x,y-7);ctx.lineTo(x,y+7);}ctx.stroke();}
+  ctx.globalAlpha=1;}
+function shapesAt(d,x,y){ctx.save();ctx.translate(x,y);ctx.fill(p2(d));ctx.restore();}
+/* пунктирът ползва същото движение като истинските топчета, затова не лъже */
+function aimLine(){
+  const p={x:S.x,y:FY-BR,vx:Math.cos(aim.a),vy:-Math.max(MINY,Math.sin(aim.a))},k=Math.hypot(p.vx,p.vy);p.vx/=k;p.vy/=k;
+  const g={g:grid(S)};let left=260,hit=null;ctx.fillStyle='#fff';
+  for(let i=1;i<left;i++){const h=move(S,g,p,true);if(h&&!hit){hit={x:p.x,y:p.y};left=Math.min(left,i+16);}if(p.vy>0&&p.y>FY-BR)break;
+    if(i%4===0){ctx.globalAlpha=hit?.45:.9;ctx.beginPath();ctx.arc(OX+p.x,TOP()+p.y,hit?2:2.8,0,7);ctx.fill();}}
+  ctx.globalAlpha=1;if(hit){ctx.strokeStyle='#ffd23f';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(OX+hit.x,TOP()+hit.y,BR+1,0,7);ctx.stroke();}
+}
+function draw(){
+  const wo=wscene(0,SK().bg),T=TOP(),dy=-shiftT*shiftT*CH;
+  rbox(OX-5,T-5,FW+10,FY+10,16,'#0c0b1ecc');
+  ctx.strokeStyle='#ff4d5e88';ctx.lineWidth=2;ctx.setLineDash([6,7]);ctx.beginPath();ctx.moveTo(OX,T+CH*(ROWS-1));ctx.lineTo(OX+FW,T+CH*(ROWS-1));ctx.stroke();ctx.setLineDash([]);
+  ctx.save();ctx.beginPath();ctx.rect(OX-5,T-3,FW+10,FY+60);ctx.clip();
+  for(const k of S.it)item(k,dy);for(const b of S.br)brick(b,dy);ctx.restore();
+  for(const r of rays){ctx.globalAlpha=r.a;ctx.fillStyle='#c9b8ff';const w=10*r.a;if(r.o.k!=='|')ctx.fillRect(OX,by(r.o.y)-w/2,FW,w);if(r.o.k!=='-')ctx.fillRect(bx(r.o.x)-w/2,T,w,FY);}ctx.globalAlpha=1;
+  if(aim&&aim.a!==null&&aim.far&&state==='play')aimLine();
+  const hc=my('col');if(Z)for(const p of Z.b)face(OX+p.x,T+p.y,BR,hc);
+  const n=Z?Z.left:S.balls,hx=OX+heroX,hy=T+FY+10,l=aim&&aim.a!==null?aim.a:Math.PI/2;
+  shadow3(hx,hy+24,18);drawHero(hx,hy,18,{wear:GM.id,lx:Math.cos(l),ly:-Math.sin(l),lean:aim?Math.cos(l)*25:0});
+  if(state==='play'){if(n){const s=hx>300?-1:1;ctx.font=ff(17);ctx.textAlign=s>0?'left':'right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('×'+n,hx+s*28,hy+8);ctx.textBaseline='alphabetic';}
+    if(Z&&Z.t>70){const b=FBTN();btn3d(b.x,b.y,b.w,b.h,fast?(EN?'▶ Normal':'▶ Нормално'):(EN?'⏩ Speed up':'⏩ Ускори'),wo,fast);}}
+}
+/* peek: само за автоматичния тест */
+return {tipY:()=>TOP()+FY-88,init,begin,onDown,onMove,onUp,update,draw,peek:()=>({S,Z,top:TOP()})};
 })()}));
 GAMES.push({"ext": "path10.html", "id": "path10_", "name": "Пътека 10", "col": "#2d3163"},{"ext": "friends.html", "id": "friends_", "name": "Приятели", "col": "#1f5a52"});
 buildHub();
