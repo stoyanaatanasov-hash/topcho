@@ -2,6 +2,7 @@
 <html lang="bg"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Приключенията на Топчо</title>
+<link rel="preload" as="image" href="img/k.webp">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0d1a"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="claude:search" content="Сборник от кратки игри за телефон с герой Топчо: скокове по орбити, ритъм, цветни врати, бегач с обръщане на гравитацията, двойки за памет, числа за събиране, думи, въпроси за обща култура, блок-пъзел, Пътека 10 и Изгубените приятели. Монети, дневна награда, постижения и гардероб за Топчо. Избираш игра от менюто и играеш на телефон или компютър.">
 <style>
@@ -78,8 +79,8 @@ button{font-family:inherit}
 #errpanel button{font-size:16px;padding:8px 14px;margin:0 8px 10px 0}
 #errtxt{font:12px monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 /* главен екран: три цвята през променливи */
-body{--hbg:radial-gradient(circle at 50% 0,#2456a6,#10204a 60%,#0b1230);--hfg:#fff;--btn:#ffffff1c;--lip:#00000055;--on:#41e0b0;--onfg:#06281f;--onlip:#1b9a75;--nav:#141f45;--lift:10%}
-#hub{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 16px calc(100px + env(safe-area-inset-bottom));background:var(--hbg);background-attachment:fixed;color:var(--hfg);font-family:'Nunito',system-ui,sans-serif;z-index:4;overflow:auto}
+body{--hbg:linear-gradient(#0b1230b0,#0b123066 22%,#0b1230d0),url(img/w/hub_0.webp) center/cover;--hfg:#fff;--btn:#ffffff1c;--lip:#00000055;--on:#41e0b0;--onfg:#06281f;--onlip:#1b9a75;--nav:#141f45;--lift:10%}
+#hub{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 16px calc(100px + env(safe-area-inset-bottom));background:var(--hbg);color:var(--hfg);font-family:'Nunito',system-ui,sans-serif;z-index:4;overflow:auto}
 #hub button{font-family:'Baloo 2','Nunito',system-ui,sans-serif}
 #hub h1{margin:0;font-size:32px;line-height:1;font-family:'Baloo 2','Nunito',system-ui,sans-serif}
 #hhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;width:100%;max-width:340px}
@@ -107,7 +108,7 @@ summary{padding:12px 0;font-size:14px;cursor:pointer}
 body.calm *{animation:none!important;transition:none!important}
 .card{content-visibility:auto;contain-intrinsic-size:auto 240px;display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box;overflow:hidden;border:0;border-radius:22px;padding:0;text-align:left;color:#fff;font-size:12px;line-height:1.3;background-image:linear-gradient(160deg,#ffffff2e,#00000000 45%,#00000066);box-shadow:0 8px 0 #00000077,0 16px 20px #00000066,inset 0 3px 0 #ffffff55,inset 0 -6px 0 #00000044,inset 0 0 0 1px #ffffff3d;animation:cardIn .35s ease-out both;transition:transform .12s}
 .card:active{transform:scale(.96)}
-.card .art{display:block;width:100%;height:auto;background:#ffffff14}
+.card .art,.tg .art,.ico.mini{background:url(img/cards.webp) var(--cx,0) var(--cy,0)/400% 400%}.card .art{display:block;width:100%;height:auto}
 .card .cx{min-width:0;padding:8px 12px 12px}
 .card b{display:block;font-size:19px;margin-bottom:1px;font-family:'Baloo 2','Nunito',system-ui,sans-serif}.card em{display:block;font-style:normal;opacity:.9;margin-bottom:3px}
 .card i{display:inline-block;font-style:normal;font-size:13px;font-weight:700;background:#00000050;border-radius:10px;padding:2px 8px;margin-top:5px}
@@ -127,7 +128,8 @@ body.calm *{animation:none!important;transition:none!important}
 #mascot{position:fixed;top:4px;left:50%;margin-left:-28px;width:56px;height:52px;z-index:5;pointer-events:none}#mascot .ico{width:56px;height:52px}
 .ico .d2{animation-delay:.3s}.ico .d3{animation-delay:.6s}.ico .d4{animation-delay:.9s}
 body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .hero{animation:ibreath 1.6s ease-in-out infinite alternate}
-body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .eyes{transform-box:view-box;transform-origin:0 -14px;animation:iblink 7.3s infinite}
+body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .lid{animation:ilid 7.3s infinite}
+.lid{opacity:0}@keyframes ilid{0%,40%,42.5%,96%,98.5%,100%{opacity:0}40.5%,42%,96.5%,98%{opacity:1}}
 .ico.topcho .pup{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .2s}
 .life{display:inline-block;position:relative;width:15px;height:15px;margin:0 2px;vertical-align:-2px;border-radius:50%;background:radial-gradient(circle at 32% 44%,#1c1440 1.6px,#0000 2.2px),radial-gradient(circle at 68% 44%,#1c1440 1.6px,#0000 2.2px),var(--c)}
 .life::before{content:'';position:absolute;left:5px;top:-5px;width:7px;height:7px;border-radius:100% 0 100% 0;background:#ff9500}
@@ -136,7 +138,7 @@ svg.me.fin{display:block;width:84px;height:84px;margin:0 auto -4px;overflow:visi
 .scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}.scene i{position:absolute;font-style:normal;font-size:22px;opacity:.85;left:6px;top:10px}.scene i:nth-child(2){left:auto;right:8px;top:18px}.scene i:nth-child(3){top:auto;bottom:8px;left:22px}.scene i:nth-child(4){left:auto;right:24px;top:auto;bottom:14px}.mel{position:relative}.mel .scene{grid-area:auto}.mel .scene i:nth-child(even){display:none}
 .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}.shelf>span{display:flex;align-items:center;justify-content:center;background:#00000038;border-radius:12px;aspect-ratio:1}.shelf svg.me{width:100%;height:100%}.shelf .no>*{filter:brightness(0);opacity:.35}
 @keyframes ibreath{from{scale:1.012 .988}to{scale:.988 1.012}}
-@keyframes iblink{0%,38%,41%,43%,45%,97%,100%{scale:1 1}39.5%,44%,98.5%{scale:1 .12}}
+
 @keyframes ibob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 @keyframes isway{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(4px) rotate(3deg)}}
 @keyframes ifall{0%{transform:translateY(-12px);opacity:0}20%{opacity:1}100%{transform:translateY(26px)}}
@@ -353,46 +355,24 @@ let Q=1,qSum=0,qN=0;const MAXPX={auto:2.6e6,lite:8e5,full:3.2e6},SPR=new Map();
 function fit(){const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,3,Math.sqrt(MAXPX[SAVE.set.gfx||'auto']/(w*h)))*Q;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';
   const s=Math.min(w/400,h/640);V.s=s;V.ox=(w/s-400)/2;V.H=h/s;ctx.setTransform(dpr*s,0,0,dpr*s,dpr*s*V.ox,0);V.k=dpr*s;SPR.clear();}
 addEventListener('resize',fit);fit();
-/* ---- фон с тема за всяка игра: [горе, долу, сияние 1, сияние 2, фигурки]; „Лека“ графика спира движението ---- */
 let SCT=0;
-const SCENE={volley_:['#4a2a1a','#1d1430','#ffb26b','#7ff0ff','block'],arrows_:['#12403f','#122238','#8dffd0','#ffd23f','tri'],orbit_:['#1b0f4a','#46207a','#ff6fb5','#4fe0ff','dot'],rhythm_:['#2b0a3e','#63154f','#ff5fa8','#7ff0ff','note'],
-  colors_:['#06363c','#173e6e','#3dffc0','#4fc3ff','bubble'],gravity_:['#1a1030','#3a2050','#ffd23f','#ff6f91','tri'],
-  pairs_:['#0f4a66','#1d1f55','#5ee7ff','#b58cff','diamond'],lights_:['#143a63','#1a1440','#ffd23f','#7ff0ff','spark'],
-  numbers_:['#5a3208','#2a1030','#ffb23f','#ff6f61','square'],words_:['#0f4a33','#132a3c','#8dffb0','#ffd23f','letter'],
-  quiz_:['#3a1a7a','#14123c','#c08bff','#ffd23f','ask'],blocks_:['#23307a','#2c1450','#8fb8ff','#ff9ac8','block']};
-function mark2(kind,r,i){
-  if(kind==='note'||kind==='ask'||kind==='letter'){ctx.font='bold '+Math.round(r*2.4)+'px system-ui';ctx.textAlign='center';
-    ctx.fillText(kind==='note'?'♪♫'[i%2]:kind==='ask'?'?':(EN?'ABCDEF':'АБВГДЖ')[i%6],0,r*.8);return;}
-  ctx.beginPath();
-  if(kind==='tri'){ctx.moveTo(0,-r);ctx.lineTo(r,r*.8);ctx.lineTo(-r,r*.8);}
-  else if(kind==='diamond'){ctx.moveTo(0,-r*1.3);ctx.lineTo(r,0);ctx.lineTo(0,r*1.3);ctx.lineTo(-r,0);}
-  else if(kind==='square'||kind==='block')ctx.roundRect(-r,-r,2*r,2*r,kind==='block'?3:r*.5);
-  else if(kind==='spark'){for(let k=0;k<8;k++){const a=k*Math.PI/4,q=k%2?r*.35:r*1.4;ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);}}
-  else ctx.arc(0,0,kind==='dot'?r*.4:r,0,7);
-  if(kind==='bubble'){ctx.lineWidth=2;ctx.strokeStyle=ctx.fillStyle;ctx.stroke();}else ctx.fill();
-}
-const BG={cv:document.createElement('canvas'),key:'',age:0};BG.x=BG.cv.getContext('2d');
-/* top/bottom се подават, когато цветът идва от купен вид или от свят */
-function scene(top,bottom,deco){ /* SCT е часовникът на фона: спира при пауза */
-  const [t,b,c1,c2,kind]=SCENE[GM.id],T=LITE()?0:SCT,H=V.H,L=-V.ox,W=400+2*V.ox;
-  const key=GM.id+top+bottom+Math.round(H)+Math.round(W);
-  if(BG.key!==key||(!LITE()&&++BG.age>=6)){BG.key=key;BG.age=0;const k=100/W,x=BG.x;BG.cv.width=100;BG.cv.height=Math.ceil(H*k);x.setTransform(k,0,0,k,-L*k,0);
-    const f=x.createLinearGradient(0,0,0,H);f.addColorStop(0,top||t);f.addColorStop(1,bottom||b);x.fillStyle=f;x.fillRect(L,0,W,H);
-    [[c1,70+Math.sin(T*.35)*60,H*.18],[c2,330+Math.cos(T*.27)*60,H*.82]].forEach(([c,cx,cy])=>{
-      const g=x.createRadialGradient(cx,cy,0,cx,cy,260);g.addColorStop(0,c+'40');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(L,0,W,H);});}
-  ctx.drawImage(BG.cv,L,0,W,H);
-  for(let i=0,N=LITE()?0:16;i<N;i++){
-    const r=6+(i*7)%11,y=H+30-((i*137+T*(9+(i%4)*5))%(H+60)),x=(i*89+40)%400+Math.sin(T*.6+i)*14;
-    ctx.save();ctx.translate(x,y);ctx.rotate(T*.3*(i%2?1:-1)+i);ctx.globalAlpha=.1+(i%3)*.05;ctx.fillStyle=i%2?c1:c2;if(deco){ctx.globalAlpha=.28;ctx.font=Math.round(r*2)+'px system-ui';ctx.textAlign='center';ctx.fillText(deco,0,r*.7);}else mark2(kind,r,i);ctx.restore();
-  }
-  if(GM.id!=='rhythm_'&&GM.id!=='colors_'&&GM.id!=='orbit_'){ /* под, който се отдалечава */
-    const hz=H*.66,fl=ctx.createLinearGradient(0,hz,0,H);fl.addColorStop(0,'#00000000');fl.addColorStop(1,'#00000055');ctx.fillStyle=fl;ctx.fillRect(L,hz,W,H-hz);
-    ctx.strokeStyle='#ffffff14';ctx.lineWidth=1.5;ctx.beginPath();
-    for(let i=-7;i<=7;i++){ctx.moveTo(200+i*22,hz);ctx.lineTo(200+i*110,H);}
-    for(let i=0;i<7;i++){const q=((i+T*.25)%7)/7,y=hz+q*q*(H-hz);ctx.moveTo(L,y);ctx.lineTo(L+W,y);}
-    ctx.stroke();
-  }
-}
+/* ---- 3D картинки: снимани модели. k = Топчо, дрехи, предмети и плочки; w/ИГРА_N = светове; tN = тухли ---- */
+const IMG={},pic=n=>{let i=IMG[n];if(!i){i=IMG[n]=new Image();i.onerror=()=>log('липсва картинка '+n);i.src='img/'+n+'.webp';}return i.complete&&i.naturalWidth?i:null;};
+const AT={worbit:[0,0,400,400,108,133,616,616],body0:[402,0,382,322,117,211,616,616],body1:[786,0,382,322,117,211,616,616],body2:[1170,0,382,322,117,211,616,616],body3:[1554,0,382,322,117,211,616,616],body4:[0,402,382,322,117,211,616,616],wpath10:[384,402,324,299,146,164,616,616],cape:[710,402,434,257,91,287,616,616],wrhythm:[1146,402,354,228,131,172,616,616],hattop:[1502,402,233,211,122,105,616,616],hatparty:[1737,402,182,201,133,106,616,616],tuft2:[0,726,219,200,200,42,616,616],hatcrown:[221,726,216,200,111,108,616,616],tuftred:[439,726,208,197,202,63,616,616],tuft1:[649,726,161,193,228,42,616,616],tsoft:[812,726,192,192,0,0,192,192],tgem:[1006,726,192,192,0,0,192,192],ttoy:[1200,726,192,192,0,0,192,192],tbtn:[1394,726,192,192,0,0,192,192],tslot:[1588,726,192,192,0,0,192,192],hatcap:[1782,726,233,190,167,190,616,616],hatstar:[0,928,208,190,192,52,616,616],tuftgold:[210,928,169,178,251,85,616,616],facewin:[381,928,228,175,194,265,616,616],oball:[611,928,170,171,11,11,193,193],eyestar:[783,928,278,170,169,250,616,616],oorb:[1063,928,170,169,11,12,193,193],facefast:[1235,928,228,167,194,265,616,616],facesmirk:[1465,928,228,161,194,263,616,616],faceidle:[1695,928,228,153,194,273,616,616],facelose:[0,1120,228,152,194,277,616,616],tuftcloud:[230,1120,201,148,209,111,616,616],tuft0:[433,1120,150,147,234,85,616,616],wwords:[585,1120,140,146,374,351,616,616],hatbow1:[727,1120,162,140,130,160,616,616],oshield:[891,1120,116,137,17,9,150,150],oclock:[1009,1120,130,133,10,7,150,150],wpairs:[1141,1120,118,132,382,384,616,616],oplanet0:[1261,1120,132,132,9,9,150,150],oplanet1:[1395,1120,132,132,9,9,150,150],oplanet2:[1529,1120,132,132,9,9,150,150],ocrystal:[1663,1120,74,128,38,16,150,150],ocoin:[1739,1120,123,123,14,13,150,150],omagnet:[1864,1120,108,123,21,17,150,150],osaw:[0,1274,124,123,13,14,150,150],wquiz:[126,1274,66,122,435,129,616,616],wlights:[194,1274,120,119,405,334,616,616],wblocks:[316,1274,292,119,152,198,616,616],ball0:[610,1274,85,117,17,9,120,144],star:[697,1274,124,117,2,0,128,128],bomb:[823,1274,105,116,20,0,128,128],wnumbers:[930,1274,114,115,122,406,616,616],wfriends:[1046,1274,362,115,115,199,616,616],scarf:[1410,1274,262,113,177,424,616,616],plus:[1674,1274,112,110,8,10,128,128],rayh:[1788,1274,112,110,8,10,128,128],rayv:[1902,1274,112,110,8,10,128,128],rayx:[0,1399,112,110,8,10,128,128],two:[114,1399,112,110,8,10,128,128],fan:[228,1399,112,110,8,10,128,128],eyeround:[342,1399,190,102,213,292,616,616],gloves:[534,1399,396,96,110,348,616,616],sprout:[932,1399,102,91,13,23,128,128],friend:[1036,1399,82,85,11,6,104,104],shard2:[1120,1399,79,82,25,18,128,128],shoes:[1201,1399,224,81,196,461,616,616],warrows:[1427,1399,376,79,172,233,616,616],shard3:[1805,1399,73,79,28,30,128,128],eyesun:[0,1511,183,61,216,312,616,616],shard1:[185,1511,57,60,33,34,128,128],plate:[244,1511,202,58,7,5,216,68],pupil:[448,1511,48,55,7,3,61,61]};
+/* рисува картинка n с център (x, y); w е ширината на цялата ѝ рамка */
+function put(n,x,y,w){const i=pic('k'),a=AT[n];if(!i)return;const k=w/a[6];ctx.drawImage(i,a[0],a[1],a[2],a[3],x-w/2+a[4]*k,y-a[7]*k/2+a[5]*k,a[2]*k,a[3]*k);}
+/* сива картинка, оцветена в col; пази се готова */
+function dyed(n,x,y,w,col){const q=Math.max(8,Math.ceil(w/4)*4),h=q*AT[n][7]/AT[n][6];if(!pic('k'))return;
+  ctx.drawImage(sprite('dy'+n+q+col,q,h,()=>{put(n,q/2,h/2,q);ctx.globalCompositeOperation='multiply';ctx.fillStyle=col;ctx.fillRect(0,0,q,h);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.25;ctx.fillRect(0,0,q,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in';put(n,q/2,h/2,q);}),x-w/2,y-h*w/q/2,w,h*w/q);}
+/* колко да потъмнее светът зад игра с движение, за да се вижда тя */
+const DIM={orbit_:.42,rhythm_:.5,colors_:.4,gravity_:.3,words_:.42,quiz_:.3,lights_:.32,pairs_:.25};
+function scene(w,tint){const n='w/'+GM.id+theme().indexOf(w),i=pic(n),H=V.H,L=-V.ox,W=400+2*V.ox;
+  if(!i){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,w.bg[0]);g.addColorStop(1,w.bg[1]);ctx.fillStyle=g;ctx.fillRect(L,0,W,H);return;}
+  const a=LITE()?0:Math.sin(SCT*.22)*5,b=LITE()?0:Math.cos(SCT*.17)*5,W2=W+12,H2=H+12;
+  ctx.drawImage(sprite('sc'+n+(tint||''),W2,H2,()=>{const k=Math.max(W2/i.naturalWidth,H2/i.naturalHeight),iw=i.naturalWidth*k,ih=i.naturalHeight*k;ctx.drawImage(i,(W2-iw)/2,(H2-ih)/2,iw,ih);
+    if(tint){ctx.globalAlpha=.45;ctx.fillStyle=tint;ctx.fillRect(0,0,W2,H2);ctx.globalAlpha=1;}
+    const d=DIM[GM.id]||0;if(d){ctx.globalAlpha=d;ctx.fillStyle=w.bg[1];ctx.fillRect(0,0,W2,H2);ctx.globalAlpha=1;}
+    const g=ctx.createLinearGradient(0,0,0,H2);g.addColorStop(0,'#060418c8');g.addColorStop(.17,'#06041866');g.addColorStop(.3,'#06041800');g.addColorStop(1,'#06041844');ctx.fillStyle=g;ctx.fillRect(0,0,W2,H2);}),L-6+a,-6+b,W2,H2);}
 /* ---- светове: игра с запис тук получава тема, заоблен шрифт и картичка при нов свят ----
    e знак, n име [bg,en], t описание, bg [горе,долу], wb бутон, wd сянка, w2 изиграно, tile празно поле, f цветове на фигурите */
 const THEMES={volley_:[
@@ -448,22 +428,24 @@ blocks_:[
 const theme=()=>GM&&THEMES[GM.id];
 const own=()=>SK()!==GM.skins[0];
 /* фон на света (купен вид пази своя) и цветовете за играта */
-function wscene(free,alt){const w=worldNow(free);if(own())scene(alt);else scene(w.bg[0],w.bg[1],w.e);return w;}
+function wscene(free,alt){const w=worldNow(free);scene(w,own()&&(alt||SK().c[SK().c.length-1]));return w;}
 const wpal=(free,def)=>own()?def:worldNow(free).f; /* купен вид пази своите цветове; първият следва света */
 /* обемни плочки, дъска и бутони - общи за игрите с тема */
 function rbox(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 /* обем: светъл горен ръб и тъмно дъно върху правоъгълник или кръг */
-function sprite(key,w,h,paint,hi=1){let c=SPR.get(key);if(!c){if(SPR.size>300)SPR.clear();c=document.createElement('canvas');c.width=Math.ceil(w*V.k*hi)||1;c.height=Math.ceil(h*V.k*hi)||1;
+function sprite(key,w,h,paint,hi=1){let c=SPR.get(key);if(!c){if(SPR.size>600)SPR.clear();c=document.createElement('canvas');c.width=Math.ceil(w*V.k*hi)||1;c.height=Math.ceil(h*V.k*hi)||1;
   const main=ctx;ctx=c.getContext('2d');ctx.scale(c.width/w,c.height/h);try{paint();}finally{ctx=main;}SPR.set(key,c);}return c;}
-function gl3(x,y,w,h,r){const W=Math.round(w),H=Math.round(h);if(W<1||H<1)return;ctx.drawImage(sprite('g'+W+' '+H+' '+r,W,H,()=>glPaint(0,0,W,H,r)),x,y,w,h);}
+/* обем от истинска 3D плочка: светлите и тъмните ѝ части лягат върху всеки цвят; n = материал */
+const MATL={blocks_:'ttoy',numbers_:'tsoft',lights_:'tgem',words_:'tsoft',pairs_:'tsoft'};
+function relief(n,x,y,w,h,r){const im=pic('k');ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip();
+  const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ffffff3a');g.addColorStop(.45,'#ffffff00');g.addColorStop(1,'#00000038');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  if(im){const [X,Y,A,B]=AT[n];if(Math.abs(w-h)<w*.3)ctx.drawImage(im,X,Y,A,B,x,y,w,h);
+    else{const c=60,d=Math.min(r*1.7,w/2,h/2),q=[[0,c,0,d],[c,A-2*c,d,w-2*d],[A-c,c,w-d,d]],p=[[0,c,0,d],[c,B-2*c,d,h-2*d],[B-c,c,h-d,d]];for(const [a,b,e,f] of q)for(const [a2,b2,e2,f2] of p)if(f>0&&f2>0)ctx.drawImage(im,X+a,Y+a2,b,b2,x+e,y+e2,f+.4,f2+.4);}}
+  ctx.restore();}
+function gl3(x,y,w,h,r,n='tbtn'){const W=Math.ceil(w/2)*2,H=Math.ceil(h/2)*2;if(W<2||H<2)return;ctx.drawImage(sprite('g'+n+W+' '+H+' '+Math.round(r),W,H,()=>relief(n,0,0,W,H,r)),x,y,w,h);}
 function glow(x,y,R,col){if(LITE())return;ctx.drawImage(sprite('glow'+R+col,R*2,R*2,()=>{const g=ctx.createRadialGradient(R,R,R*.35,R,R,R);g.addColorStop(0,col+'b0');g.addColorStop(1,col+'00');ctx.fillStyle=g;ctx.fillRect(0,0,R*2,R*2);}),x-R,y-R,R*2,R*2);}
-function glPaint(x,y,w,h,r){const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ffffff8c');g.addColorStop(.22,'#ffffff2a');g.addColorStop(.62,'#00000000');g.addColorStop(1,'#00000052');rbox(x,y,w,h,r,g);
-  const e=ctx.createLinearGradient(x,0,x+w,0);e.addColorStop(0,'#ffffff30');e.addColorStop(.2,'#ffffff00');e.addColorStop(.8,'#00000000');e.addColorStop(1,'#00000038');rbox(x,y,w,h,r,e);
-  ctx.strokeStyle='#ffffff45';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x+1.5,y+1.5,w-3,h-3,Math.max(0,r-1.5));ctx.stroke();}
 /* лъскава топка: блясък горе, тъмен край и отразена светлина долу */
-function ball3(x,y,R){const n=Math.round(R);if(n<1)return;ctx.drawImage(sprite('b'+n,2*n,2*n,()=>ballPaint(n,n,n)),x-R,y-R,2*R,2*R);}
-function ballPaint(x,y,R){const g=ctx.createRadialGradient(x-R*.38,y-R*.42,R*.04,x,y,R);g.addColorStop(0,'#ffffffee');g.addColorStop(.22,'#ffffff40');g.addColorStop(.55,'#00000000');g.addColorStop(1,'#0000008c');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
-  ctx.strokeStyle='#ffffff55';ctx.lineWidth=Math.max(1,R*.1);ctx.beginPath();ctx.arc(x,y,R*.82,.5,2.2);ctx.stroke();}
+function ball3(x,y,R){if(R>=1)put('oorb',x,y,R*2.3);}
 /* оживяване: леко „дишане“, изскачане с пружина и мащаб около точка */
 
 const bob=(i,a=2,sp=2.4)=>LITE()?0:Math.sin(SCT*sp+i*.7)*a;
@@ -472,59 +454,30 @@ function around(x,y,sx,sy,fn){ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx
 function shadow3(x,y,rx){ctx.fillStyle='#0000004d';ctx.beginPath();ctx.ellipse(x,y,rx,rx*.34,0,0,7);ctx.fill();}
 /* кубче: мека сянка, странична стена и горна повърхност */
 function chunk(x,y,w,h,r,lip,col){const d=Math.max(3,Math.round(lip*1.1));rbox(x+1,y+3,w,h,r,'#00000048');
-  rbox(x,y+d,w,h-d,r,col);rbox(x,y+d,w,h-d,r,'#00000080');rbox(x,y,w,h-d,r,col);gl3(x,y,w,h-d,r);}
+  rbox(x,y+d,w,h-d,r,col);rbox(x,y+d,w,h-d,r,'#00000080');rbox(x,y,w,h-d,r,col);gl3(x,y,w,h-d,r,MATL[GM.id]);}
 function board3d(x,y,size,c){rbox(x+2,y+30,size+6,size,26,'#00000030');rbox(x+4,y+24,size,size,22,'#00000050');
   rbox(x,y+17,size,size,20,c);rbox(x,y+17,size,size,20,'#00000090');rbox(x,y+9,size,size,20,c);rbox(x,y+9,size,size,20,'#00000055');rbox(x,y,size,size,20,c);
   const g=ctx.createLinearGradient(0,y,0,y+size);g.addColorStop(0,'#ffffff24');g.addColorStop(.5,'#ffffff00');g.addColorStop(1,'#00000030');rbox(x,y,size,size,20,g);
   ctx.strokeStyle='#ffffff4a';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x+2,y+2,size-4,size-4,18);ctx.stroke();}
-function slot3d(x,y,w,c){rbox(x,y,w,w,11,'#00000090');rbox(x,y+6,w,w-6,11,c);const g=ctx.createLinearGradient(0,y+6,0,y+w);g.addColorStop(0,'#00000055');g.addColorStop(.45,'#00000000');g.addColorStop(1,'#ffffff1a');rbox(x,y+6,w,w-6,11,g);rbox(x+5,y+w-2,w-10,2,1,'#ffffff4a');}
+function slot3d(x,y,w,c){rbox(x,y,w,w,11,c);rbox(x,y,w,w,11,'#00000040');gl3(x,y,w,w,11,'tslot');}
 function btn3d(x,y,w,h,label,wo,hot,dim){
   ctx.globalAlpha=dim?.45:1;rbox(x+3,y+12,w,h,14,'#00000048');const side=hot?'#8a6600':wo.wd;rbox(x,y+8,w,h,14,side);rbox(x,y+8,w,h,14,'#00000050');rbox(x,y+4,w,h,14,side);rbox(x,y,w,h,14,hot?'#ffd23f':wo.wb);gl3(x,y,w,h,14);
   ctx.fillStyle=hot?'#3a2a00':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=ff(15);ctx.fillText(label,x+w/2,y+h/2+1,w-10);ctx.textBaseline='alphabetic';ctx.globalAlpha=1;
 }
-/* ---- Топчо: един герой за всички игри. Тук е единственият му рисунък - ползват го и платното, и иконките.
-   Мерки: радиус 100, център 0,0. Всяка фигура е [контур, пълнеж, линия, дебелина]. Перчемът е запазената му марка. */
-const oval=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0z`;
-const HY='#ffd23f',TUFT='M-26 -88C-58 -164 16 -212 78 -178C40 -176 8 -144 34 -88Z',INK='#1c1440';
+/* ---- Топчо: един герой за всички игри, сниман на части - тяло, лице, перчем, дрехи. Радиус 100, център 0,0. ---- */
+const HY='#ffd23f';
 /* перчемът е пламък, който расте с искрите: пламъче -> по-голям (60) -> Легенда (450) */
-const FLAME=[[['M-26 -90C-52 -146 -8 -168 4 -196C14 -172 34 -164 30 -140C46 -148 50 -160 50 -166C62 -136 46 -112 32 -90Z','#ff8a14','#c2410c',8],['M-6 -96C-20 -126 0 -140 6 -158C18 -138 30 -126 18 -96Z','#ffd23f']],
-  [['M-32 -90C-63 -158 -10 -185 5 -219C17 -190 41 -180 37 -151C56 -161 61 -175 61 -183C76 -146 56 -117 39 -90Z','#ff7a1a','#b4380a',8],['M-8 -98C-26 -137 0 -155 8 -178C23 -152 39 -137 23 -98Z','#ffd23f'],['M84 -190Q84 -172 102 -172Q84 -172 84 -154Q84 -172 66 -172Q84 -172 84 -190Z','#fff6a8','#d98200',3]],
-  [['M-42 -88C-92 -160 -30 -188 -30 -228C-6 -210 -4 -196 2 -188C4 -214 22 -224 26 -230C38 -200 56 -192 56 -170C70 -180 74 -196 72 -204C100 -170 82 -122 42 -88Z','#ff6a1a','#b4380a',8],['M-18 -96C-42 -136 -6 -160 4 -190C16 -160 48 -140 26 -96Z','#ffd23f'],['M-4 -100C-14 -122 2 -136 6 -150C14 -134 24 -122 12 -100Z','#fffbe0'],['M-92 -186Q-92 -170 -76 -170Q-92 -170 -92 -154Q-92 -170 -108 -170Q-92 -170 -92 -186Z','#fff6a8','#d98200',3],['M108 -170Q108 -150 128 -150Q108 -150 108 -130Q108 -150 88 -150Q108 -150 108 -170Z','#fff6a8','#d98200',3]]];
 const flameAt=st=>st>=450?2:st>=60?1:0;
 let QS=null; /* искрите, преброени веднъж до следващата игра */
 const stNow=()=>{if(QS===null)try{QS=allStars();}catch(e){return 0;}return QS;};
 const flameNow=()=>flameAt(stNow()),lvNow=()=>{try{return evoAt(stNow());}catch(e){return 0;}};
-/* тялото: ръчички и крачета от старта, с контур; lv (стъпка от пътя) добавя 1 маратонки, 2 ръкавички, 3 шалче, 4 плащ */
-const rimCol=col=>col===HY?'#b45309':'#00000066';
-function heroBody(col,lv){const r=rimCol(col),back=[],front=[],rim=[[oval(0,0,100),'',r,9],['M-78 -30Q-70 -72 -30 -88','','#ffffffcc',12]];
-  if(lv>=4)back.push(['M-62 -20Q-150 40 -146 136Q-96 108 -52 132Q0 104 52 132Q96 108 146 136Q150 40 62 -20Z','#e8334f','#8f1430',8]);
-  for(const k of [-1,1]){const x=k*44;back.push([oval(x,108,35,21),lv>=1?'#e8334f':'#ff7a1a',lv>=1?'#8f1430':r,8]);
-    if(lv>=1)back.push([`M${x-24} 116q24 10 48 0`,'','#fff',7]);
-    front.push([oval(k*108,38,24,28),lv>=2?'#fff':col,lv>=2?'#6b5fb0':r,8]);
-    if(lv>=2)front.push([`M${k*92} 58q${k*16} 10 ${k*32} -2`,'','#6b5fb0',6]);}
-  if(lv>=3)front.push(['M-74 66Q0 100 74 66L68 90Q0 122 -68 90Z','#2f7cff','#1b4a9c',7],['M34 96l14 40 24 -8 -16 -40z','#2f7cff','#1b4a9c',7]);
-  return {back,rim,front};}
-function heroFace(m,lx=0,ly=0,blink=1){
-  const o=[],dx=lx*7,dy=ly*7;
-  for(const k of [-1,1]){o.push([oval(k*34,-13,25,31*blink),'#fff']);o.push([oval(k*34+3+dx,-8+dy,14,16*blink),INK]);o.push([oval(k*34+9+dx,-16+dy,5,5*blink),'#fff']);}
-  if(m==='lose')o.push(['M-28 48q28 -28 56 0','',INK,9],['M-58 -50l34 -10M58 -50l-34 -10','',INK,8]);
-  else if(m==='win'||m==='fire')o.push(['M-36 26q36 52 72 0z','#7a2338']);
-  else if(m==='fast')o.push([oval(0,40,13,16),'#7a2338']);
-  else o.push(['M-40 28q40 58 80 0z','#7a2338',INK,6],['M-18 52q18 -16 36 0q-18 11 -36 0z','#ff7a8a']);
-  if(m!=='lose')o.push(['M-58 -55q22 -18 46 -8M12 -65q26 -12 46 8','',INK,9]);
-  o.push([oval(-66,24,13),'#ff7a5988'],[oval(66,24,13),'#ff7a5988']);
-  return o;
-}
 /* „Моят Топчо“: [цена или име на трофей, вид]; 0 = безплатно */
-const star5=(x,y,r)=>Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,d=i%2?r*.45:r;return (i?'L':'M')+(x+Math.cos(a)*d).toFixed(1)+' '+(y+Math.sin(a)*d).toFixed(1);}).join('')+'Z';
+
 const MY={
  col:{t:['Цвят','Color'],v:[[0,HY],[200,'#6ee7b7'],null,[400,'#ff9ad9'],null,[900,'#ff7a5c']]},
- tuft:{t:['Перчем','Quiff'],v:[[0,null],[250,['M-34 -88L-24 -170L-4 -124L12 -186L26 -122L52 -164L38 -86Z','#ff3b30','#a81c14']],[500,['M-46 -84a24 24 0 1 1 26 -30a26 26 0 1 1 44 0a24 24 0 1 1 22 32Z','#8fe3ff','#2a8fb8']],null,['gold',[TUFT,'#fff3a0','#d99a00']]]},
- hat:{t:['Шапка','Hat'],v:[[0,[]],[200,[['M-92 -52L-100 -156L-30 -94Z','#ff5fa8','#fff',6],[oval(-100,-158,15),'#7ff0ff']]],null,
-   [400,[['M-102 -40C-108 -122 -14 -134 0 -98Z','#2f7cff','#1b4a9c',7],['M-102 -46l-44 8q4 16 48 12z','#1b4a9c']]],[900,[['M-108 -168h70l6 76h-70z','#221a3a','#fff',5],['M-132 -88l120 -22 4 18-120 22z','#221a3a','#fff',5],['M-106 -112l72 -6 1 14-72 8z','#ff4d5e']]],
-   ['crown',[['M-104 -58L-118 -136L-84 -106L-64 -152L-44 -106L-10 -132L-26 -70Z','#ffd23f','#b8860b',8],[oval(-66,-96,10),'#ff4d5e']]],
-   ['gift7',[['M-30 -98Q-110 -175 -150 -140Q-96 -138 -62 -82Z','#8fe3ff88'],[star5(6,-124,46),'#fff3a0','#d99a00',7]]]]},
- face:{t:['Очила','Glasses'],v:[[0,[]],[300,[[oval(-33,-14,31)+oval(33,-14,31),'','#5a3a22',9],['M-3 -20h6','','#5a3a22',9]]],[600,[['M-68 -36h60v24q-30 26 -60 0zM8 -36h60v24q-30 26 -60 0z','#14122a','#fff',4],['M-10 -30h20','','#14122a',9]]],['star',[[star5(-33,-14,38)+star5(33,-14,38),'#ffd23f88','#d99a00',6]]]]},
+ tuft:{t:['Перчем','Quiff'],v:[[0,null],[250,'tuftred'],[500,'tuftcloud'],null,['gold','tuftgold']]},
+ hat:{t:['Шапка','Hat'],v:[[0,''],[200,'hatparty'],null,[400,'hatcap'],[900,'hattop'],['crown','hatcrown'],['gift7','hatstar']]},
+ face:{t:['Очила','Glasses'],v:[[0,''],[300,'eyeround'],[600,'eyesun'],['star','eyestar']]},
  fx:{t:['Ефект при победа','Victory effect'],v:[[0,''],[300,'★'],null,[600,'✿'],['rain','💎'],['gift14','☄']]}
 };
 let TRY={};
@@ -538,21 +491,6 @@ const DECO={orbit_:['','🌙','🛸'],rhythm_:['','♪','★'],colors_:['','★'
 const TRS=[null,{price:250,need:3},{price:600,need:12}];
 const EL=id=>(SAVE.dec||{})[id]||0;
 function stamp(id,x,y,z,c='#fff'){const i=EL(id);if(!i)return;ctx.save();ctx.fillStyle=c;ctx.font=Math.round(z)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(DECO[id][i],x,y);ctx.restore();}
-/* добавката на всяка игра: back - зад тялото, mid - върху лицето, over - върху перчема */
-const WEAR={
- orbit_:{over:[[oval(0,-22,156),'#ffffff1c','#ffffffcc',9],['M-118 -96q34 -62 100 -72','','#ffffff',13]]},
- rhythm_:{mid:[['M-106 -6C-112 -152 112 -152 106 -6','','#2b1d5c',18],[oval(-106,6,26,40),'#ff5fa8','#2b1d5c',9],[oval(106,6,26,40),'#ff5fa8','#2b1d5c',9]]},
- gravity_:{},
- pairs_:{mid:[['M58 20h70v96h-70z','#f4f0ff','#6b4fd0',8],['M93 42l8 17 19 3-14 13 3 19-16-9-16 9 3-19-14-13 19-3z','#ffb300']]},
- lights_:{mid:[['M112 -18l11 30 32 11-32 11-11 30-11-30-32-11 32-11z','#7ff0ff','#fff',6]]},
- numbers_:{mid:[[oval(-96,70,42),'#ff7a2f','#fff',7],[oval(-110,62,7,9)+oval(-82,62,7,9),INK],['M-112 84q16 16 32 0','',INK,7]]},
- words_:{mid:[[oval(84,42,42),'#bfefff55','#3a2a7a',14],['M112 74l40 44','','#3a2a7a',22]]},
- quiz_:{mid:[[oval(-33,-14,34)+oval(33,-14,34),'','#2b1d5c',10],['M-2 -20h4','','#2b1d5c',10]],over:[['M92 -128q4 -30 34 -28q30 4 22 30q-6 16 -20 22v16','','#fff',14],[oval(128,-58,9),'#fff']]},
- blocks_:{mid:[['M-92 -46C-92 -128 92 -128 92 -46Z','#ff8a1f','#c25a00',7],['M-112 -46h224v18h-224z','#ffa53d','#c25a00',6]]},
- arrows_:{mid:[['M-97 -56q97 -28 194 0l-5 24q-92 -24 -184 0z','#ff4d5e'],['M92 -50l56 -18-14 26 24 14-58 4z','#ff4d5e']]},
- friends_:{mid:[['M-104 -52q104 -34 208 0l-12 14q-92 -26 -184 0z','#8a5a2b'],['M-62 -66C-58 -128 58 -128 62 -66Q0 -82 -62 -66Z','#a8702f','#6e4518',7]]},
- path10_:{back:[['M-146 -20h70v106h-70z','#35d0ff','#1a7fa8',9],['M-132 20h42v34h-42z','#fff6']]}
-};
 /* настроение: idle, win, lose, fire; перчемът го показва */
 const HM={m:'idle',t:0,row:0,px:null,py:null};
 function heroMood(m,sec){if(HM.m==='lose'&&HM.t>0&&m==='win')return;HM.m=m;HM.t=sec;if(m==='lose')HM.row=0;}
@@ -571,24 +509,36 @@ function drawBuddy(){let [x,y,r,peek]=BUDDY[GM.id]();if(peek&&HM.t>0)x+=HM.m==='
   if(HM.row>=3&&!peek){const bx=x+r*1.5,by=y-r*.5;ctx.save();rbox(bx-17,by-11,34,22,11,'#000000a0');ctx.fillStyle='#ffd23f';ctx.font=ff(13);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('×'+HM.row,bx,by+1);ctx.restore();}
   if(z&&!LITE()){const k=(SCT*.6)%1;ctx.save();ctx.globalAlpha=1-k;ctx.fillStyle='#fff';ctx.font=ff(Math.round(r*.55+k*6));ctx.textAlign='center';ctx.fillText('z',x+r*(.9+k*.5),y-r*(.7+k));ctx.restore();}}
 function tuftPose(m,sway,lean){return m==='win'?{a:sway*3,k:1.25}:m==='lose'?{a:78,k:.95}:m==='fire'?{a:sway*2,k:1.3}:{a:sway+lean,k:1};}
-const P2=new Map(),p2=d=>{let v=P2.get(d);if(!v){if(P2.size>400)P2.clear();P2.set(d,v=new Path2D(d));}return v;};
-function shapes(list){for(const [d,f,l,w] of list){const q=p2(d);if(f){ctx.fillStyle=f;ctx.fill(q);}if(l){ctx.strokeStyle=l;ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.stroke(q);}}}
-/* рисуване на платното: o = {col, wear, mood, lx, ly, lean} */
+/* рамката на частите е 440: център на тялото 0,0, а на снимката (0,-30) */
+const PART=n=>put(n,0,-30,440),BODY={[HY]:'body0','#6ee7b7':'body1','#ff9ad9':'body2','#ff7a5c':'body3'},FACE={idle:'faceidle',win:'facewin',fire:'facewin',fast:'facefast',lose:'facelose',sly:'facesmirk'};
+/* тяло в произволен цвят: светлото тяло, оцветено без крачетата */
+function bodyArt(col){if(BODY[col])return PART(BODY[col]);PART('body4');ctx.save();ctx.beginPath();ctx.arc(0,0,103,0,7);for(const k of [-1,1]){ctx.moveTo(k*112+30,34);ctx.arc(k*112,34,30,0,7);}ctx.clip();ctx.globalCompositeOperation='multiply';ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,103,0,7);for(const k of [-1,1]){ctx.moveTo(k*112+28,30);ctx.ellipse(k*112,30,25,27,0,0,7);ctx.moveTo(k*98+16,16);ctx.arc(k*98,16,14,0,7);}ctx.fill();ctx.restore();}
+/* три слоя: зад перчема, тялото с лицето и дрехите, и нещата пред очите */
+const LAYER={back:(w,lv)=>{if(lv>=4)PART('cape');if(w==='path10_')PART('wpath10');},
+  mid:(w,lv,col,m)=>{bodyArt(col);if(lv>=1)PART('shoes');PART(FACE[m]||'faceidle');},
+  over:(w,lv)=>{if(lv>=3)PART('scarf');if(lv>=2)PART('gloves');if(my('face'))PART(my('face'));const h=my('hat'),n='w'+(w||'').slice(0,-1);if(AT[n]&&w!=='path10_'&&!(h&&/blocks|friends|arrows/.test(n)))PART(n);if(h)PART(h);}};
+const LIDC={[HY]:'#eaa516','#6ee7b7':'#35b985','#ff9ad9':'#e066b0','#ff7a5c':'#e0563a'};
+/* рисуване на платното: o = {col, wear, mood, lx, ly, lean, sly, doze} */
 function drawHero(x,y,r,o={}){
-  const calm=LITE(),m=o.mood||(HM.t>0?HM.m:'idle'),col=o.col||my('col'),tf=my('tuft'),w=WEAR[o.wear]||{},sway=calm?0:Math.sin(SCT*(m==='fire'?16:5))*(m==='idle'?7:9),
-    lean=calm?0:Math.max(-60,Math.min(60,o.lean||0)),po=tuftPose(m,sway,lean),jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,blink=o.doze?.28:blinkAt(SCT),br=calm?0:Math.sin(SCT*(o.doze?1.4:2.4))*.025;
+  if(!pic('k'))return;
+  let m=o.mood||(HM.t>0?HM.m:'idle');if(m==='idle'&&o.sly)m='sly';
+  const calm=LITE(),col=o.col||my('col'),lv=lvNow(),sway=calm?0:Math.sin(SCT*(m==='fire'?16:5))*(m==='idle'?7:9),lean=calm?0:Math.max(-60,Math.min(60,o.lean||0)),po=tuftPose(m,sway,lean),
+    jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,bl=o.doze?.28:blinkAt(SCT),br=calm?0:Math.sin(SCT*(o.doze?1.4:2.4))*.025,tf=my('tuft')||'tuft'+(m==='fire'?2:flameNow()),
+    R=Math.ceil(r/6)*6,F=R*4.4,k=440/F,lay=(n,key,a)=>ctx.drawImage(sprite('hl'+n+R+key,F,F,()=>{ctx.scale(1/k,1/k);ctx.translate(220,250);LAYER[n](...a);}),-220,-250,440,440);
   ctx.save();ctx.translate(x,y-jump*r);ctx.scale(r/100,r/100);ctx.translate(0,100);ctx.scale(1-br,1+br);ctx.translate(0,-100);
-  const bd=heroBody(col,lvNow());shapes(bd.back);if(w.back)shapes(w.back);
-  ctx.drawImage(sprite('hero'+col,200,200,()=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(100,100,100,0,7);ctx.fill();const g=ctx.createRadialGradient(72,60,0,100,100,112);g.addColorStop(0,'#ffffffbf');g.addColorStop(.35,'#ffffff14');g.addColorStop(.65,'#00000000');g.addColorStop(1,'#0000006e');ctx.fillStyle=g;ctx.fill();}),-100,-100,200,200);
-  shapes(bd.rim);shapes(heroFace(m,o.lx||0,o.ly||0,blink));if(w.mid)shapes(w.mid);shapes(my('face'));shapes(bd.front);
-  ctx.save();ctx.translate(0,-92);ctx.rotate(po.a*Math.PI/180);ctx.scale(po.k,po.k);ctx.translate(0,92);
-  if(!tf)shapes(FLAME[m==='fire'?2:flameNow()]);else shapes([m==='fire'?[tf[0],'#ff5a1f','#ffd23f',12]:[tf[0],tf[1],tf[2],9]]);
-  ctx.restore();if(w.over)shapes(w.over);shapes(my('hat'));ctx.restore();
+  if(lv>=4||o.wear==='path10_')lay('back',o.wear+lv,[o.wear,lv]);
+  ctx.save();ctx.translate(0,-80);ctx.rotate(po.a*Math.PI/180);ctx.scale(po.k,po.k);ctx.translate(0,80);PART(tf);ctx.restore();
+  lay('mid',col+m+(lv>=1),[o.wear,lv,col,m]);
+  for(const q of [-1,1])if(bl<.9){ctx.fillStyle=LIDC[col]||col;ctx.beginPath();ctx.ellipse(q*30,-16,29,34,0,0,7);ctx.fill();ctx.strokeStyle='#1c1440';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(q*30-20,-10);ctx.quadraticCurveTo(q*30,6,q*30+20,-10);ctx.stroke();}
+    else put('pupil',q*28+(o.lx||0)*8,-13+(o.ly||0)*8,44);
+  lay('over',o.wear+lv+my('hat')+my('face'),[o.wear,lv]);ctx.restore();
 }
-/* същият герой като SVG за менютата */
-const svgP=list=>list.map(([d,f,l,w])=>`<path d="${d}" fill="${f||'none'}"${l?` stroke="${l}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`).join('');
-function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow(),lv=lvNow()){const w=WEAR[wear]||{},tf=my('tuft');if(col===HY)col=my('col');const bd=heroBody(col,lv);
-  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+svgP(bd.back)+svgP(w.back||[])+`<circle r="100" fill="${col}"/><circle r="100" fill="url(#ics)"/>`+svgP(bd.rim)+(f=>'<g class="eyes">'+[0,3].map(i=>svgP([f[i]])+'<g class="pup">'+svgP(f.slice(i+1,i+3))+'</g>').join('')+'</g>'+svgP(f.slice(6)))(heroFace(mood))+svgP(w.mid||[])+svgP(my('face'))+svgP(bd.front)+'<g class="tuft">'+svgP(tf?[[tf[0],tf[1],tf[2],9]]:FLAME[fl])+'</g>'+svgP(w.over||[])+svgP(my('hat'))+'</g>';}
+/* същият герой за менютата: готови картинки в SVG, за да работят движенията от стиловете */
+const ART=new Map();
+function art(key,fn){let u=ART.get(key);if(!u){const c=document.createElement('canvas');c.width=c.height=400;const q=ctx;ctx=c.getContext('2d');ctx.scale(400/440,400/440);ctx.translate(220,250);try{fn();}finally{ctx=q;}u=c.toDataURL('image/webp',.9);ART.set(key,u);}return '<image href="'+u+'" x="-220" y="-250" width="440" height="440"/>';}
+function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow(),lv=lvNow()){if(!pic('k'))return '';if(col===HY)col=my('col');const tf=my('tuft')||'tuft'+fl,lid=LIDC[col]||col;
+  return `<g class="hero" transform="translate(${x} ${y}) scale(${r/100})">`+(lv>=4||wear==='path10_'?art('b'+wear+lv,()=>LAYER.back(wear,lv)):'')+'<g class="tuft">'+art(tf,()=>PART(tf))+'</g>'+art('m'+col+mood+(lv>=1),()=>LAYER.mid(wear,lv,col,mood))+
+    '<g class="pup">'+art('pp',()=>{for(const q of [-1,1])put('pupil',q*28,-13,44);})+'</g><g class="lid">'+[-30,30].map(q=>`<ellipse cx="${q}" cy="-16" rx="29" ry="34" fill="${lid}"/><path d="M${q-20} -10q20 16 40 0" fill="none" stroke="#1c1440" stroke-width="7" stroke-linecap="round"/>`).join('')+'</g>'+art('o'+wear+lv+my('hat')+my('face'),()=>LAYER.over(wear,lv))+'</g>';}
 /* къде стои Топчо в игрите, в които не управляваш топче */
 const low=()=>V.H<720,PEEK=()=>[400+V.ox-6,112,24,1]; /* на нисък екран долу няма място: Топчо наднича от ръба */
 const BUDDY={pairs_:()=>low()?PEEK():[200,V.H-84,27],lights_:()=>low()?PEEK():[200,V.H-58,28],numbers_:()=>low()?PEEK():[200,V.H-50,28],words_:()=>[40,215,19],
@@ -601,7 +551,8 @@ function trap(x0,x1,y0,y1,base,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.move
 function slab(x0,x1,y0,y1,base,col,th){const t=th*PSC(y1,base),a=PX(x0,y1,base),b=PX(x1,y1,base);
   ctx.fillStyle=col;ctx.fillRect(a,y1,b-a,t);ctx.fillStyle='#00000080';ctx.fillRect(a,y1,b-a,t);
   trap(x0,x1,y0,y1,base,col);const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#ffffff55');g.addColorStop(.5,'#ffffff10');g.addColorStop(1,'#00000030');trap(x0,x1,y0,y1,base,g);
-  ctx.strokeStyle='#ffffff60';ctx.lineWidth=1.5;ctx.stroke();}
+  const im=pic('k');if(im){const [X,Y,A,B]=AT.tbtn,n=6;for(let i=0;i<n;i++){const a=y0+(y1-y0)*i/n,l=PX(x0,a,base);ctx.drawImage(im,X,Y+B*i/n,A,B/n,l,a,PX(x1,a,base)-l,(y1-y0)/n+.5);}}
+  trap(x0,x1,y0,y1,base,'#00000000');ctx.strokeStyle='#ffffff60';ctx.lineWidth=1.5;ctx.stroke();}
 /* кой свят се вижда: по нивото от Пътя (по 3 на свят), а в свободна игра - по изчистените редове */
 function worldNow(free){const L=theme();return L[Math.min(L.length-1,state==='menu'||state==='over'?wOf(PSEL):PLV>=0?wOf(PLV):free||0)];}
 let WCSS=null;
@@ -747,11 +698,10 @@ function showcase(L){const all=ITEMS(),T=(bg,en)=>L?en:bg;
   return '<p class="hint">'+T('Колекция: ','Collection: ')+all.filter(x=>x.own).length+'/'+all.length+'</p><div class="shelf">'+all.map(x=>'<span class="'+(x.own?'':'no')+'">'+(x.k==='fx'?'<span class="sym">'+MY.fx.v[x.i][1]+'</span>':heroPic({[x.k]:x.i}))+'</span>').join('')+'</div>'+
     SETS.map(x=>{const w=Object.entries(x.w),n=w.filter(([k,i])=>has('t'+k+i,MY[k].v[i][0])).length;return '<button class="row play" data-set="'+SETS.indexOf(x)+'"'+(n<w.length?' disabled':'')+'><span class="g"><b>'+x.e+' '+x.n[L]+'</b><small>'+(n<w.length?n+'/'+w.length+' · '+w.map(([k])=>MY[k].t[L]).join(', '):T('Докосни, за да го облечеш','Tap to wear it'))+'</small></span></button>';}).join('');}
 /* картичка със снимка на Топчо: споделяне, а където не може - сваляне */
-function photo(){const svg=heroPic({},'big').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640"').replace(/<circle r="100" fill="url\(#ics\)"\/>/,''),img=new Image();
-  img.onload=()=>{const c=document.createElement('canvas');c.width=720;c.height=900;const x=c.getContext('2d');x.fillStyle='#2b2470';x.fillRect(0,0,720,900);x.drawImage(img,40,60,640,640);x.fillStyle='#fff';x.textAlign='center';x.font='bold 46px system-ui';x.fillText(EN?'Topcho’s Quest':'Приключенията на Топчо',360,780,680);x.font='30px system-ui';x.fillText('topcho.pages.dev',360,840);
+function photo(){const c=document.createElement('canvas');c.width=720;c.height=900;const q=ctx,x=c.getContext('2d');x.fillStyle='#2b2470';x.fillRect(0,0,720,900);const h=IMG['w/hub_0'];if(h&&h.naturalWidth)x.drawImage(h,0,-300,720,1584);x.fillStyle='#120a2ea0';x.fillRect(0,715,720,185);
+  ctx=x;try{drawHero(360,450,150,{mood:'win'});}finally{ctx=q;}x.fillStyle='#fff';x.textAlign='center';x.font='bold 46px system-ui';x.fillText(EN?'Topcho’s Quest':'Приключенията на Топчо',360,780,680);x.font='30px system-ui';x.fillText('topcho.pages.dev',360,840);
     c.toBlob(async b=>{try{const f=new File([b],'topcho.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}
-      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='topcho.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}catch(e){if(e.name!=='AbortError')log('снимка: '+e.message);}});};
-  img.onerror=()=>log('снимка: не се зареди');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='topcho.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}catch(e){if(e.name!=='AbortError')log('снимка: '+e.message);}});}
 /* ---- магазин за външен вид ---- */
 let STAB='me',CAT_='hat',GAME_='orbit_',PICK=null,SAY='';
 const heroPic=(over,cls='',mood,wear='')=>{const old=TRY;TRY=Object.assign({},old,over);const h='<svg class="me '+cls+'" viewBox="-160 -205 320 365" aria-hidden="true">'+(cls?shade:'')+heroSvg(0,0,100,wear,HY,mood)+'</svg>';TRY=old;return h;};
@@ -1018,7 +968,7 @@ function sayDraw(dt){
   ctx.save();ctx.globalAlpha=Math.min(1,TIP.a*3);ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='bold 15px system-ui';
   const w=Math.min(340,ctx.measureText(TIP.t).width+62),x=(400-w)/2,y=G.tipY?G.tipY():84;
   ctx.fillStyle='#000000b0';ctx.beginPath();ctx.roundRect(x,y,w,38,19);ctx.fill();ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.stroke();
-  (G.hero||drawHero)(x+22,y+19,13,{wear:GM.id,lx:.6,ly:0});
+  drawHero(x+22,y+19,13,{wear:GM.id,lx:.6,ly:0});
   ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(TIP.t,x+42,y+20,w-50);ctx.restore();
 }
 /* ---- целта на нивото стои горе, с брояч ---- */
@@ -1172,7 +1122,9 @@ path10_:icL('M16 70H50V30H64','#35d0ff',9)+icO(16,70,13,'#f4f0ff')+icT(16,76,'3'
 mkIcons();
 /* преливките за обема стоят веднъж в страницата и се ползват от всички иконки */
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="icg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><radialGradient id="ics" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></svg>');
-const ico=(id,cls='mini')=>'<svg class="ico '+cls+'" viewBox="0 0 160 90" aria-hidden="true">'+ICON[id].replace(/\{(\d)\}/g,(m,i)=>(EN?'WORD':'ДУМА')[i])+'</svg>';
+/* зад всяка иконка стои малка снимка на света: 4 на ред в cards.webp */
+const CARDS='orbit_ rhythm_ colors_ gravity_ pairs_ lights_ numbers_ words_ quiz_ arrows_ blocks_ volley_ path10_ friends_'.split(' ');
+const ico=(id,cls='mini')=>'<svg class="ico '+cls+'" style="--cx:'+CARDS.indexOf(id)%4*100/3+'%;--cy:'+(CARDS.indexOf(id)>>2)*100/3+'%" viewBox="0 0 160 90" aria-hidden="true">'+ICON[id].replace(/\{(\d)\}/g,(m,i)=>(EN?'WORD':'ДУМА')[i])+'</svg>';
 /* ---- менюто с игрите ---- */
 const CAT={volley_:'Аркада',arrows_:'Пъзел',orbit_:'Аркада',rhythm_:'Аркада',colors_:'Аркада',gravity_:'Аркада',pairs_:'Памет',lights_:'Памет',numbers_:'Пъзел',blocks_:'Пъзел',path10_:'Пъзел',friends_:'Пъзел',words_:'Думи',quiz_:'Думи'};
 let FILTER='Всички';
@@ -1497,29 +1449,6 @@ function update(dt){
   if(!LEVEL)nearBest(score);
   hud(score,(EN?'sector ':'сектор ')+(Math.floor(hops/10)+1)+' · '+hops%10+'/10 · '+(LEVEL?'тренировка':'🪙 '+RUN.coins)+(shield?' · 🛡':'')+(slowT>0?' · ⏱':''));
 }
-/* кадри на въртяща се планета: за всяка точка от диска се смята къде пада върху сферата и колко светлина получава */
-const PL={},PF=24,PD=72;
-function planet(col,kind){
-  const key=col+kind;if(PL[key])return PL[key];
-  const c=document.createElement('canvas');c.width=PD*PF;c.height=PD;const x=c.getContext('2d'),im=x.createImageData(PD*PF,PD),d=im.data;
-  x.fillStyle=col;x.fillRect(0,0,1,1);const [r,g,b]=x.getImageData(0,0,1,1).data;x.clearRect(0,0,1,1);
-  const R=PD/2-1;
-  for(let py=0;py<PD;py++)for(let px=0;px<PD;px++){
-    const nx=(px-PD/2+.5)/R,ny=(py-PD/2+.5)/R,q=nx*nx+ny*ny;if(q>1)continue;
-    const nz=Math.sqrt(1-q),lat=Math.asin(ny),lon=Math.atan2(nx,nz),
-      lit=.22+.95*Math.max(0,-.55*nx-.55*ny+.63*nz),spec=Math.pow(Math.max(0,-.32*nx-.32*ny+.9*nz),24)*150,rim=Math.pow(1-nz,3)*.7,edge=Math.min(1,(1-Math.sqrt(q))*R);
-    for(let f=0;f<PF;f++){
-      const u=lon+f*Math.PI*2/PF;
-      /* 0: газов гигант на ивици, 1: континенти, 2: кратери */
-      const t=kind===0?.82+.28*Math.sin(lat*11+Math.sin(u*2)*1.2)+.1*Math.sin(lat*23+u*3):
-        kind===1?(Math.sin(u*3+lat*2)+Math.sin(u*5-lat*4)+Math.sin(lat*7+u)>.6?1.35:.78):
-        1-.34*Math.max(0,Math.sin(u*6)*Math.sin(lat*7)-.45)*2+.08*Math.sin(u*9+lat*13);
-      const o=(py*PD*PF+f*PD+px)*4,k=t*lit;
-      d[o]=r*k+spec+rim*(r*.5+120);d[o+1]=g*k+spec+rim*(g*.5+120);d[o+2]=b*k+spec+rim*(b*.5+140);d[o+3]=255*edge;
-    }
-  }
-  x.putImageData(im,0,0);return PL[key]=c;
-}
 function draw(){
   const wo=wscene(Math.min(2,Math.floor(hops/10)));
   for(const [x,fy,r,c] of NEB){const h=V.H+2*r;let y=(fy*h-camY*.09)%h;if(y<0)y+=h;y-=r;
@@ -1544,13 +1473,12 @@ function draw(){
     const col=pc||['#ff7a59','#ffc24d','#58d68d','#4fb8ff','#a57bff','#ff6fb5'][Math.floor(p.h/60)%6],kind=Math.floor(p.h/7)%3;
     shadow3(p.x+4,y+pr*1.55,pr*.8);
     const ringed=Math.floor(p.h)%3===0,ring=(a,b)=>{if(!ringed)return;ctx.strokeStyle=pc||'hsl('+p.h+',80%,70%)';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(p.x,y,pr*1.55,pr*.48,-.35,a,b);ctx.stroke();ctx.strokeStyle='#ffffff80';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(p.x,y-1,pr*1.55,pr*.48,-.35,a,b);ctx.stroke();};
-    ring(Math.PI,2*Math.PI);ctx.drawImage(planet(col,kind),Math.floor(tm*(5+kind*2)+p.h)%PF*PD,0,PD,PD,p.x-pr*1.12,y-pr*1.12,pr*2.24,pr*2.24);ring(0,Math.PI);stamp('orbit_',p.x+Math.cos(tm*1.5+p.h)*pr*1.7,y+Math.sin(tm*1.5+p.h)*pr*.7,18);
+    ring(Math.PI,2*Math.PI);glow(p.x,y,36,col);dyed('oplanet'+kind,p.x,y,pr*2.6,col);ring(0,Math.PI);stamp('orbit_',p.x+Math.cos(tm*1.5+p.h)*pr*1.7,y+Math.sin(tm*1.5+p.h)*pr*.7,18);
   }
   ctx.globalAlpha=1;
   for(const it of items){
     const y=SY(it.y);glow(it.x,y,20,it.k==='c'?'#ffd23f':it.k==='s'?'#7fd0ff':'#ff9ad9');
-    if(it.k==='c'){ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(it.x,y,7+Math.sin(tm*6)*1,0,7);ctx.fill();ball3(it.x,y,7+Math.sin(tm*6));}
-    else{ctx.strokeStyle=it.k==='s'?'#7fd0ff':'#ff9ad9';ctx.lineWidth=3;ctx.beginPath();ctx.arc(it.x,y,10,0,7);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.font=ff(11);ctx.textAlign='center';ctx.fillText(it.k==='s'?'Щ':'⏱',it.x,y+4);}
+    {const q=LITE()?1:Math.cos(tm*3+it.x);around(it.x,y,it.k==='c'?Math.max(.18,Math.abs(q)):1+q*.05,1,()=>put(it.k==='c'?'ocoin':it.k==='s'?'oshield':'oclock',it.x,y,it.k==='c'?26:30));}
       }
   if(state==='play'&&!fly){
     const {p:hit,t:L,vx,vy}=aim(ang);
@@ -1571,7 +1499,7 @@ function draw(){
   if(deadT>0)return;
   shadow3(pos.x+3,SY(pos.y)+17,8);
   const bx=pos.x,by=SY(pos.y),dx=bx-(HM.px??bx),dy=by-(HM.py??by),l=Math.hypot(dx,dy)||1;HM.px=bx;HM.py=by;
-  glow(bx,by,26,c[0]);ctx.fillStyle=c[1];ctx.beginPath();ctx.arc(bx,by,11,0,7);ctx.fill();
+  glow(bx,by,26,c[0]);
   drawHero(bx,by,13,{col:SAVE.sel[GM.id]?c[1]:0,wear:'orbit_',lx:dx/l,ly:dy/l,lean:l>4?-dx/l*55:0});
   if(shield>0){ctx.strokeStyle='#7fd0ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pos.x,SY(pos.y),23,0,7);ctx.stroke();}
   if(state==='play'&&!fly&&score===0){ctx.fillStyle='#fff';ctx.globalAlpha=.8;ctx.font=ff(16);ctx.textAlign='center';ctx.fillText('Докосни, когато линията стане зелена',200,V.H*0.92);ctx.globalAlpha=1;}
@@ -1754,7 +1682,7 @@ function draw(){
   ballX+=(laneX(ballLane)-ballX)*.35;
   const hop=Math.sin(ballT*Math.PI),dance=hop?0:pulse,bx=ballX,by=hy+72-hop*48+dance*5;
   shadow3(bx,hy+94,19-hop*6);
-  around(bx,by+19,1+dance*.22-hop*.14,1-dance*.2+hop*.2,()=>{glow(bx,by,38,cs[ballLane]);ctx.fillStyle=cs[ballLane];ctx.beginPath();ctx.arc(bx,by,18,0,7);ctx.fill();
+  around(bx,by+19,1+dance*.22-hop*.14,1-dance*.2+hop*.2,()=>{glow(bx,by,38,cs[ballLane]);
     drawHero(bx,by,19,{wear:'rhythm_',mood:bad[ballLane]>0?'lose':'',lx:(laneX(ballLane)-bx)/60,ly:hop?-1:0,lean:(bx-laneX(ballLane))*.8});});
   if(state==='play'&&now<LEAD-0.2&&score===0){ctx.fillStyle='#fff';ctx.globalAlpha=.85;ctx.font=ff(16);ctx.textAlign='center';ctx.fillText('Докосни колоната, когато плочката стигне линията',200,V.H*0.45,384);ctx.fillText('Дългата плочка се държи натисната',200,V.H*0.45+22);ctx.globalAlpha=1;}
 }
@@ -1883,10 +1811,9 @@ function draw(){
     const br=PR*(1+Math.max(0,pop)*1.5);
     shadow3(px,py+br+7,br);
     const mv=tx-px,st=1+Math.min(.34,Math.abs(mv)/220),jig=bob(0,.04,9);
-    around(px,py+br,st+jig,1/st-jig,()=>{const R=br*1.4,cy=py+br-R;glow(px,cy,R*2,cc[ci]);ctx.fillStyle=cc[ci];
-      ctx.beginPath();ctx.arc(px,cy,R,0,7);ctx.fill();
+    around(px,py+br,st+jig,1/st-jig,()=>{const R=br*1.4,cy=py+br-R;glow(px,cy,R*2,cc[ci]);
       drawHero(px,cy,R,{col:cc[ci],lx:Math.max(-1,Math.min(1,mv/40)),ly:-1,lean:-mv*.6,mood:walls.some(w=>!w.passed&&py-w.y<130&&py>w.y)?'fast':''});
-      ctx.beginPath();ctx.arc(px,cy,R,0,7);ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();mark(ci,px,cy+R*.72,3.6);});
+      mark(ci,px,cy+R*.78,3.6);});
     if(shield>0){ctx.strokeStyle='#7fd0ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,PR+7,0,7);ctx.stroke();}
     if(magT>0){ctx.strokeStyle='#ffd23f';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(px,py,PR+11,0,7);ctx.stroke();ctx.setLineDash([]);}
     const nx=(ci+1)%ncol(),sx=px+(px>360?-27:27);ctx.fillStyle=cc[nx];ctx.beginPath();ctx.arc(sx,py+18,8,0,7);ctx.fill();mark(nx,sx,py+18,3.5);
@@ -1899,7 +1826,7 @@ function draw(){
       if(sel){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(bx,by,r,0,7);ctx.stroke();}
       mark(k,bx,by,sel?10:8);}
     ctx.globalAlpha=1;
-    inv.forEach((k,i)=>{ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.arc(43+i*46,80,19+Math.sin(age*5+i)*1.2,0,7);ctx.fill();ctx.font=ff(20);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(ICON[k],43+i*46,87);});
+    inv.forEach((k,i)=>{ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.arc(43+i*46,80,19+Math.sin(age*5+i)*1.2,0,7);ctx.fill();ctx.font=ff(20);ctx.textAlign='center';put({s:'oshield',m:'omagnet'}[k]||'oclock',43+i*46,80,34);});
   }
   if(state==='play'&&wn<2){ctx.fillStyle='#fff';ctx.globalAlpha=.85;ctx.font=ff(16);ctx.textAlign='center';
     ctx.fillText('Плъзгай, за да се движиш',200,V.H*0.64);ctx.fillText('Мини през същия цвят и форма',200,V.H*0.64+24);ctx.globalAlpha=1;}
@@ -2013,17 +1940,11 @@ function hills(y0,dir,amp,sp,col){
   ctx.lineTo(400,y0);ctx.fill();
 }
 function platform(y,dir,W){
-  const y1=dir>0?V.H:0,s=ctx.createLinearGradient(0,y,0,y+dir*120);s.addColorStop(0,W.bar);s.addColorStop(.12,W.dk);s.addColorStop(1,'#070510');
-  ctx.fillStyle=s;ctx.fillRect(0,Math.min(y,y1),400,Math.abs(y1-y));
-  ctx.fillStyle='#ffffff55';ctx.fillRect(0,y-(dir<0?3:0),400,3);
-  ctx.fillStyle='#00000045';const off=dist%80;for(let x=-off;x<400;x+=80){ctx.beginPath();ctx.roundRect(x,y+(dir>0?18:-32),44,14,7);ctx.roundRect(x+38,y+(dir>0?44:-56),30,12,6);ctx.fill();}
+  const y1=dir>0?V.H:0,s=ctx.createLinearGradient(0,y,0,y+dir*150);s.addColorStop(0,W.dk);s.addColorStop(1,'#070510');ctx.fillStyle=s;ctx.fillRect(-V.ox,Math.min(y,y1),400+V.ox*2,Math.abs(y1-y));
+  /* редица 3D блокове по ръба, вторият ред е по-тъмен */
+  for(const [w,k,a] of [[58,1,.55],[58,0,0]]){const off=(dist+k*29)%w,yy=dir>0?y+k*34:y-36-k*34;for(let x=-off-V.ox;x<400+V.ox;x+=w){rbox(x+1,yy,w-2,36,8,W.bar);gl3(x+1,yy,w-2,36,8);if(a){ctx.globalAlpha=a;rbox(x+1,yy,w-2,36,8,W.dk);ctx.globalAlpha=1;}}}
 }
-function saw(cx,cy,R,col){
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(SCT*7);ctx.beginPath();
-  for(let i=0;i<20;i++){const a=i*Math.PI/10,r=i%2?R*.78:R+3;ctx[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}
-  ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();ball3(0,0,R*.78);
-  ctx.fillStyle='#14102a';ctx.beginPath();ctx.arc(0,0,R*.25,0,7);ctx.fill();ctx.restore();
-}
+function saw(cx,cy,R,col){glow(cx,cy,Math.round(R*1.5),col);ctx.save();ctx.translate(cx,cy);ctx.rotate(SCT*7);put('osaw',0,0,R*2.5);ctx.restore();}
 function obstacle(o,W){
   const f=FL(),c=CE(),mine=o.k==='mv'||o.side===g,base=o.side>0?f:c,d=-o.side;
   if(o.k==='ls'){
@@ -2035,13 +1956,8 @@ function obstacle(o,W){
   }
   if(o.k==='mv'){const b=boxOf(o);ctx.strokeStyle='#ffffff30';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(o.x+o.w/2,c);ctx.lineTo(o.x+o.w/2,f);ctx.stroke();saw(o.x+o.w/2,b.y+b.h/2,o.w/2,W.ob);return;}
   if(mine){ctx.globalAlpha=.22+.1*Math.sin(SCT*8);ctx.fillStyle=W.ob;ctx.beginPath();ctx.ellipse(o.x+o.w/2,base,o.w,o.h+16,0,0,7);ctx.fill();ctx.globalAlpha=1;}
-  /* кристали: лява светла и дясна тъмна стена */
-  const n=o.k==='sp'?3:1,cw=o.w/n;
-  for(let i=0;i<n;i++){const x=o.x+i*cw,h=o.h*(n>1&&i!==1?.78:1),tip=base+d*h,sh=base+d*h*(n>1?.45:.72),mx=x+cw/2;
-    ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,sh);ctx.lineTo(mx,tip);ctx.lineTo(x+cw,sh);ctx.lineTo(x+cw,base);ctx.closePath();
-    ctx.fillStyle=W.ob;ctx.fill();ctx.lineJoin='round';ctx.lineWidth=2.5;ctx.strokeStyle=mine?'#fff':'#ffffff70';ctx.stroke();
-    ctx.fillStyle='#00000055';ctx.beginPath();ctx.moveTo(mx,tip);ctx.lineTo(x+cw,sh);ctx.lineTo(x+cw,base);ctx.lineTo(mx,base);ctx.fill();
-    ctx.fillStyle='#ffffff45';ctx.beginPath();ctx.moveTo(mx,tip);ctx.lineTo(x+cw*.18,sh);ctx.lineTo(x+cw*.18,base);ctx.lineTo(x+cw*.34,base);ctx.lineTo(x+cw*.34,sh);ctx.fill();}
+  /* кристали, оцветени за света; нагоре или надолу според страната */
+  ctx.save();ctx.translate(o.x+o.w/2,base);ctx.scale(o.w/(o.k==='sp'?46:30),(o.h/62)*(d<0?1:-1));dyed('ocrystal',0,-27,o.k==='sp'?76:70,W.ob);ctx.restore();
 }
 /* героят: кръгло същество с крачета; при обърната гравитация тича с главата надолу */
 function hero(x,y,a,col){
@@ -2055,16 +1971,16 @@ function hero(x,y,a,col){
 }
 function draw(){
   const f=FL(),c=CE(),W=WORLDS[world]||WORLDS[0],col=SK().c[0];
-  const wo=worldNow(Math.min(2,world)),B=PLV>=0?wo.bg:['#120a2e',W.dk];scene(B[0],B[1],wo.e);
+  wscene(Math.min(2,world));
   ctx.fillStyle='#ffffff';
   for(let i=0;i<30;i++){const sx=((i*97)%400-dist*(0.05+(i%3)*.04))%400,x=sx<0?sx+400:sx,y=c+(i*131)%CORR;ctx.globalAlpha=.2+(i%3)*.12;ctx.beginPath();ctx.arc(x,y,1+(i%3)*.7,0,7);ctx.fill();}
-  ctx.globalAlpha=.22;hills(f,1,90,.12,W.bar);hills(c,-1,70,.18,W.bar);ctx.globalAlpha=.3;hills(f,1,44,.35,W.dk);hills(c,-1,36,.45,W.dk);ctx.globalAlpha=1;
+  ctx.globalAlpha=.3;hills(f,1,44,.35,W.dk);hills(c,-1,36,.45,W.dk);ctx.globalAlpha=1;
   platform(f,1,W);platform(c,-1,W);
   if(world<3&&!practice&&state==='play'&&PLV<0){const k=(score%WP)/WP;ctx.fillStyle='#0008';ctx.beginPath();ctx.roundRect(110,c-44,180,28,14);ctx.fill();
     ctx.fillStyle=WORLDS[world+1].bar;ctx.beginPath();ctx.roundRect(113,c-41,Math.max(22,174*k),22,11);ctx.fill();
     ctx.fillStyle='#fff';ctx.font=ff(13);ctx.textAlign='center';ctx.fillText((EN?'to World ':'до Свят ')+(world+2),200,c-25);}
   for(const it of items){const iy=it.y>0?f-20:c+20,k=Math.max(.2,Math.abs(Math.cos(it.x/28)));ctx.save();ctx.translate(it.x,iy);ctx.scale(k,1);
-    if(EL('gravity_'))stamp('gravity_',0,0,22);else{ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();ball3(0,0,10);ctx.strokeStyle='#8a5a00';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.stroke();}ctx.restore();}
+    if(EL('gravity_'))stamp('gravity_',0,0,22);else put('ocoin',0,0,27);ctx.restore();}
   for(const o of obs){try{obstacle(o,W);}catch(e){showErr('пречка: '+e.message)}}
   if(ghostBest&&state==='play'){const gi=Math.floor(runT*10);if(gi<ghostBest.length){ctx.globalAlpha=.25;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(RX+RS/2,ghostBest[gi]+RS/2,RS/2,0,7);ctx.fill();ctx.globalAlpha=1;}}
   /* сянка: колкото е по-далеч от опората, толкова по-малка */
@@ -2165,10 +2081,9 @@ function card(c,i){
     if(c.done||c.bad){ctx.lineWidth=4;ctx.strokeStyle=c.done?wpal(LEVEL,s.c)[2]:'#ff7a6b';ctx.stroke();}
     ctx.fillStyle='#222';ctx.font=Math.round(Math.min(cw,chh)*.56)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.v,0,3);
   }else{
-    const g=ctx.createLinearGradient(x,y,-x,-y);g.addColorStop(0,own()?s.c[0]:wo.wb);g.addColorStop(1,own()?s.c[1]:wo.wd);ctx.fillStyle=g;ctx.fill();
+    const g=ctx.createLinearGradient(x,y,-x,-y);g.addColorStop(0,own()?s.c[0]:wo.wb);g.addColorStop(1,own()?s.c[1]:wo.wd);ctx.fillStyle=g;ctx.fill();gl3(x,y,cw,chh,12,'tsoft');
     ctx.lineWidth=2;ctx.strokeStyle='#ffffff55';ctx.beginPath();ctx.roundRect(x+6,y+6,cw-12,chh-12,8);ctx.stroke();
-    const r=Math.min(cw,chh)*.19;if(EL('pairs_'))stamp('pairs_',0,2,r*3,'#ffffffcc');ctx.fillStyle=EL('pairs_')?'#0000':'#ffffff40';ctx.beginPath();ctx.moveTo(0,-r*1.3);ctx.lineTo(r,0);ctx.lineTo(0,r*1.3);ctx.lineTo(-r,0);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(0,0,r*.3,0,7);ctx.fill();
+    const r=Math.min(cw,chh)*.19;if(EL('pairs_'))stamp('pairs_',0,2,r*3,'#ffffffcc');else put('star',0,0,r*3.4);
   }
   ctx.restore();
 }
@@ -2409,7 +2324,7 @@ function tile(x,y,c,val,z){
   ctx.fillStyle=dark?'#4a2f14':'#fff';ctx.fillText(val,0,-2);stamp('numbers_',c*.3,-c*.3,c*.24,dark?'#4a2f14':'#fff');ctx.restore();
 }
 function draw(){
-  const s=SK(),g=geo(),w=worldNow(myWorld());if(own())scene();else scene(w.bg[0],w.bg[1],w.e);
+  const s=SK(),g=geo(),w=wscene(myWorld());
   board3d(g.x,g.y,g.size,own()?s.bg:w.wd);
   for(let i=0;i<n*n;i++){const p=g.at(i);slot3d(p.x,p.y,g.c,own()?'#ffffff1c':w.tile);}
   if(anim){
@@ -3325,7 +3240,7 @@ function update(dt){
 }
 /* обемна плочка: тъмен ръб отдолу, лице и блясък отгоре */
 function cell(x,y,w,col,a=1){
-  ctx.globalAlpha=a;chunk(x+2,y+1,w-4,w-2,w*.24,w*.11,col);rbox(x+w*.18,y+w*.11,w*.64,w*.18,w*.09,'#ffffff55');stamp('blocks_',x+w/2,y+w*.58,w*.46,'#ffffffdd');ctx.globalAlpha=1;
+  ctx.globalAlpha=a;chunk(x+1,y+1,w-2,w-2,w*.18,w*.1,col);stamp('blocks_',x+w/2,y+w*.58,w*.46,'#ffffffdd');ctx.globalAlpha=1;
 }
 /* бутон в долните ъгли */
 const btn=(x,label,hot,dim)=>btn3d(x,V.H-46,136,34,label,worldNow(myWorld()),hot,dim);
@@ -3333,7 +3248,7 @@ function piece(p,cx,cy,size,a){
   const sh=SHAPES[p.s];for(const [i,j] of sh.cells)cell(cx-sh.w*size/2+j*size,cy-sh.h*size/2+i*size,size,colOf(p.col),a);
 }
 function draw(){
-  const w=worldNow(myWorld());if(own())scene(SK().bg);else scene(w.bg[0],w.bg[1],w.e);
+  const w=wscene(myWorld(),SK().bg);
   board3d(X0-9,Y0-9,N*CS+18,w.wd);
   for(let i=0;i<N*N;i++){const x=X0+i%N*CS,y=Y0+Math.floor(i/N)*CS;
     slot3d(x+2,y+2,CS-4,w.tile);if((i%N+Math.floor(i/N))%2)rbox(x+2,y+5,CS-4,CS-7,11,'#ffffff0c');
@@ -3472,15 +3387,17 @@ function drawArrow(g,a,s,col,glow){
   if(glow){ctx.globalAlpha=.5;paint('#ffffff',.7);ctx.globalAlpha=1;}
   ctx.save();ctx.translate(0,c*.09);paint(col,.46);paint('#00000080',.46);ctx.restore(); /* дебелина отдолу */
   paint(col,.46);
-  ctx.save();ctx.translate(-c*.04,-c*.07);ctx.globalAlpha=.3;ctx.strokeStyle='#fff';ctx.lineWidth=c*.12;ctx.stroke(body);ctx.restore();
+  /* тръба с обем: тъмни ръбове, светла среда и тънък отблясък */
+  ctx.save();ctx.globalAlpha=.2;ctx.strokeStyle=ctx.fillStyle='#000';ctx.lineWidth=c*.46;ctx.stroke(body);ctx.lineWidth=c*.14;ctx.stroke(hd);ctx.fill(hd);ctx.globalAlpha=1;ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=c*.36;ctx.stroke(body);ctx.lineWidth=c*.02;ctx.fill(hd);
+  ctx.strokeStyle='#fff';for(const [w,o,a] of [[.26,.02,.13],[.15,.05,.2],[.05,.09,.75]]){ctx.save();ctx.translate(-c*o*.6,-c*o*1.2);ctx.globalAlpha=a;ctx.lineWidth=c*w;ctx.stroke(body);ctx.restore();}ctx.restore();
   for(const k of [-.17,.17]){ /* очички: гледат натам, накъдето отива стрелката */
-    const [ex,ey]=tip(.0,k);ctx.fillStyle='#fff';ctx.strokeStyle='#2a1a3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ex,ey,c*.12,0,7);ctx.fill();ctx.stroke();
+    const [ex,ey]=tip(.0,k);ctx.fillStyle='#fff';ctx.strokeStyle='#2a1a3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ex,ey,c*.13,0,7);ctx.fill();ctx.stroke();ball3(ex,ey,c*.13);
     ctx.fillStyle='#2a1a3a';ctx.beginPath();ctx.arc(ex+d[0]*c*.045,ey+d[1]*c*.045,c*.06,0,7);ctx.fill();
   }
 }
 function draw(){
   const g=geo(),wo=worldNow(myWorld()),mine=own(),cols=mine?SK().f:wo.f;
-  if(mine)scene(SK().bg);else scene(wo.bg[0],wo.bg[1],wo.e);
+  wscene(myWorld(),SK().bg);
   rbox(g.x-4,g.y-8,W*g.c+8,H*g.c+16,14,'#0c0b1ee6');
   ctx.fillStyle='#ffffff24';for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(mask(shape,x,y,W,H)){const [cx,cy]=mid(g,[x,y]);ctx.beginPath();ctx.arc(cx,cy,2.5,0,7);ctx.fill();}
   if(list!==shown){shown=list;shownT=SCT;}
@@ -3607,7 +3524,7 @@ const starsOf=S=>S.shots<=S.L.p[0]?3:S.shots<=S.L.p[1]?2:1;
 let S,Z=null,aim=null,endT=0,acc=0,shiftT=0,rays=[],fast=false,score=0,shown=0,hudT=0,sndT=0,bornAt=0,heroX=0,tries={};
 const OX=(400-FW)/2,TOP=()=>112+Math.max(0,V.H-640)*.35,FBTN=()=>({x:125,y:TOP()+FY+44,w:150,h:34});
 const lvl=()=>PLV<0?pNext():PLV;
-function init(){S=newGame(lvl());Z=aim=null;endT=acc=shiftT=hudT=sndT=score=shown=0;rays=[];DB=[];FL=[];pic('p');pic('t'+wi());pic('s'+wi());fast=false;bornAt=SCT;heroX=S.x;}
+function init(){S=newGame(lvl());Z=aim=null;endT=acc=shiftT=hudT=sndT=score=shown=0;rays=[];DB=[];FL=[];pic('t'+wi());fast=false;bornAt=SCT;heroX=S.x;}
 function begin(){if(PLV<0)PLV=pNext();init();tries[PLV]=(tries[PLV]||0)+1;log('залп ниво '+(PLV+1)+' опит '+tries[PLV]);
   if(NEWS[PLV]){TIPAT=-9;say(...NEWS[PLV]);}}
 /* кратък съвет в нивото, в което нещо се появява за пръв път */
@@ -3661,24 +3578,7 @@ function update(dt){
 }
 /* цветът казва колко здрава е тухлата */
 const tier=(h,top)=>Math.max(0,Math.min(5,Math.ceil(h/top*6)-1)),cols=()=>worldNow(0).f;
-/* 3D картинки (снимани модели): p = Топчо и бонуси, tN = тухли на свят N, sN = сцена на свят N */
-const IMG={},pic=n=>{let i=IMG[n];if(!i){i=IMG[n]=new Image();i.onerror=()=>log('липсва картинка '+n);i.src='img/zalp/'+n+'.webp';}return i.complete&&i.naturalWidth?i:null;};
-const AT={heroidle:[0,0,264,240],herosmirk:[266,0,264,240],herowin:[532,0,264,240],herolose:[0,242,264,240],flame0:[266,242,200,216],flame1:[468,242,200,216],flame2:[670,242,200,216],ball0:[872,242,120,144],plus:[0,484,128,128],rayh:[130,484,128,128],rayv:[260,484,128,128],rayx:[390,484,128,128],two:[520,484,128,128],fan:[650,484,128,128],star:[780,484,128,128],bomb:[0,614,128,128],sprout:[130,614,128,128],shard1:[260,614,128,128],shard2:[390,614,128,128],shard3:[520,614,128,128],friend:[650,614,104,104],plate:[756,614,216,68],pupil:[974,614,48,52]};
 const wi=()=>theme().indexOf(worldNow(0));
-/* част от картинката с център (x, y) и ширина w */
-function put(n,x,y,w){const i=pic('p'),a=AT[n];if(i){const h=w*a[3]/a[2];ctx.drawImage(i,a[0],a[1],a[2],a[3],x-w/2,y-h/2,w,h);}}
-const dye=(col,f)=>{if(col!==HY){ctx.save();ctx.beginPath();f();ctx.clip();ctx.globalCompositeOperation='color';ctx.fillStyle=col;ctx.fillRect(-150,-150,300,300);ctx.restore();}};
-function ball(x,y,r,col){if(pic('p'))ctx.drawImage(sprite('v3'+r+col,r*3,r*3.6,()=>{ctx.translate(r*1.5,r*2.14);put('ball0',0,-r*.34,r*3);dye(col,()=>ctx.arc(0,0,r*.98,0,7));},2),x-r*1.5,y-r*2.14,r*3,r*3.6);}
-/* 3D Топчо: тялото е снимка, погледът и пламъкът се движат; дрехите от гардероба са отгоре */
-function hero(x,y,r,lx,ly,lean,sly){
-  const m=HM.t>0?HM.m:'idle',col=my('col'),tf=my('tuft'),lv=lvNow(),calm=LITE(),sway=calm?0:Math.sin(SCT*(m==='fire'?16:5))*7,po=tuftPose(m,sway,lean),jump=calm||m!=='win'?0:Math.abs(Math.sin(SCT*14))*.18,br=calm?0:Math.sin(SCT*2.4)*.025,bl=blinkAt(SCT),bd=heroBody(col,lv),sad=m==='lose';
-  ctx.save();ctx.translate(x,y-jump*r);ctx.scale(r/100,r/100);ctx.translate(0,100);ctx.scale(1-br,1+br);ctx.translate(0,-100);
-  if(lv>=4)shapes([bd.back.shift()]);
-  ctx.save();ctx.translate(0,-88);ctx.rotate(po.a*Math.PI/180);ctx.scale(po.k,po.k);ctx.translate(0,88);if(tf)shapes([[tf[0],tf[1],tf[2],9]]);else put('flame'+(m==='fire'?2:flameNow()),0,-166,290);ctx.restore();
-  put(sad?'herolose':m!=='idle'?'herowin':sly?'herosmirk':'heroidle',0,0,300);dye(col,()=>{ctx.arc(0,0,99,0,7);for(const k of [-1,1]){ctx.moveTo(k*110+26,36);ctx.arc(k*110,36,30,0,7);}});
-  for(const k of [-1,1])if(bl<.9)shapes([[oval(k*30,-16,28,34),col===HY?'#e09a12':col],[`M${k*30-20} -8q20 13 40 0`,'',INK,8]]);else put('pupil',k*28+lx*8,-13+ly*8,44);
-  if(lv>=1)shapes(bd.back);if(lv>=2)shapes(bd.front);shapes(my('face'));shapes(my('hat'));ctx.restore();
-}
 function brick(b,dy){
   const im=pic('t'+wi()),x=OX+b.x*CW,y=TOP()+b.y*CH+dy,z=LITE()?1:Math.min(1,back((SCT-bornAt-(b.x+b.y)*.025)/.3)),near=b.y===ROWS-2&&!LITE()?.5+.5*Math.sin(SCT*7):0;
   if(z<=0)return;
@@ -3695,13 +3595,13 @@ function brick(b,dy){
 const KIND={'+':['plus','#2fe07a'],s:['star','#ffc62e'],d:['two','#ff8a3d'],'~':['fan','#35c0ff'],'-':['rayh','#8f78ff'],'|':['rayv','#8f78ff'],'*':['rayx','#d070ff']};
 function item(k,dy){const x=bx(k.x),y=by(k.y)+dy+bob(k.x*3,2),[n,c]=KIND[k.k],q=LITE()?0:SCT;ctx.globalAlpha=k.use?.5:1;glow(x,y,24,c);
   if(k.k==='s')around(x,y,.35+.65*Math.abs(Math.cos(q*1.8+k.x)),1,()=>put(n,x,y,33));else if(k.k==='~'){ctx.save();ctx.translate(x,y);ctx.rotate(q*2.5);put(n,0,0,33);ctx.restore();}else put(n,x,y,33);ctx.globalAlpha=1;}
+/* топче от залпа: малък Топчо без ръчички */
+function small(x,y,r,col){ctx.drawImage(sprite('sm'+col,r*3,r*3.6,()=>{ctx.translate(r*1.5,r*2.14);if(col===HY)put('ball0',0,-r*.34,r*3);else{ctx.scale(r/100,r/100);PART('tuft0');ctx.beginPath();ctx.arc(0,0,101,0,7);ctx.save();ctx.clip();bodyArt(col);ctx.restore();PART('faceidle');for(const q of [-1,1])put('pupil',q*28,-13,50);}},2),x-r*1.5,y-r*2.14,r*3,r*3.6);}
 /* парчета и светкавица при счупена тухла */
 let DB=[],FL=[];
 function boom(x,y,c,n,sp){if(LITE())return;FL.push({x,y,a:1,R:n>10?80:34,c});for(let i=0;i<n&&DB.length<130;i++){const a=Math.random()*6.283,v=sp*(.35+Math.random());DB.push({x:x+Math.cos(a)*12,y:y+Math.sin(a)*9,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,r:a,vr:(Math.random()-.5)*14,s:5+Math.random()*9,n:1+i%3,c,a:1.2});}}
 function debris(){for(const f of FL){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=f.a;const R=f.R*(1.5-f.a*.6);ctx.drawImage(sprite('vfl'+f.c,48,48,()=>{const g=ctx.createRadialGradient(24,24,2,24,24,24);g.addColorStop(0,'#fff');g.addColorStop(.3,f.c);g.addColorStop(1,f.c+'00');ctx.fillStyle=g;ctx.fillRect(0,0,48,48);}),f.x-R,f.y-R,R*2,R*2);ctx.globalCompositeOperation='source-over';}
   for(const d of DB){ctx.globalAlpha=Math.min(1,d.a);ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.r);ctx.drawImage(sprite('vs'+d.n+d.c,16,16,()=>{put('shard'+d.n,8,8,16);ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.62;ctx.fillStyle=d.c;ctx.fillRect(0,0,16,16);},2),-d.s,-d.s,d.s*2,d.s*2);ctx.restore();}ctx.globalAlpha=1;}
-function scenery(){const i=pic('s'+wi());if(!i)return wscene(0,SK().bg);const W=400+V.ox*2,H=V.H,k=Math.max(W/i.naturalWidth,H/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;
-  ctx.drawImage(sprite('vsc'+wi(),W,H,()=>{ctx.drawImage(i,(W-w)/2,(H-h)*.5,w,h);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060418cc');g.addColorStop(.17,'#06041866');g.addColorStop(.3,'#06041800');g.addColorStop(1,'#06041840');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}),-V.ox,0,W,H);return worldNow(0);}
 /* пунктирът ползва същото движение като истинските топчета, затова не лъже */
 function aimLine(){
   const p={x:S.x,y:FY-BR,vx:Math.cos(aim.a),vy:-Math.max(MINY,Math.sin(aim.a))},k=Math.hypot(p.vx,p.vy);p.vx/=k;p.vy/=k;
@@ -3711,27 +3611,28 @@ function aimLine(){
   ctx.globalAlpha=1;if(hit){ctx.strokeStyle='#ffd23f';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(OX+hit.x,TOP()+hit.y,BR+1,0,7);ctx.stroke();}
 }
 function draw(){
-  const wo=scenery(),T=TOP(),dy=-shiftT*shiftT*CH;
+  const wo=wscene(0),T=TOP(),dy=-shiftT*shiftT*CH;
   rbox(OX-8,T-6,FW+16,FY+17,18,'#00000066');rbox(OX-8,T-9,FW+16,FY+17,18,wo.wd);rbox(OX-7,T-8,FW+14,FY+12,17,wo.wb);rbox(OX-3,T-4,FW+6,FY+7,13,'#0b0a1cf2');
   ctx.strokeStyle='#ff4d5e88';ctx.lineWidth=2;ctx.setLineDash([6,7]);ctx.beginPath();ctx.moveTo(OX,T+CH*(ROWS-1));ctx.lineTo(OX+FW,T+CH*(ROWS-1));ctx.stroke();ctx.setLineDash([]);
   ctx.save();ctx.beginPath();ctx.rect(OX-5,T-3,FW+10,FY+60);ctx.clip();
   for(const k of S.it)item(k,dy);for(const b of S.br)brick(b,dy);ctx.restore();
   for(const r of rays){ctx.globalAlpha=r.a;for(const [c,q] of [['#8f6bff55',26],['#c9b0ffaa',13],['#ffffff',5]]){ctx.fillStyle=c;const w=q*r.a;if(r.o.k!=='|')ctx.fillRect(OX,by(r.o.y)-w/2,FW,w);if(r.o.k!=='-')ctx.fillRect(bx(r.o.x)-w/2,T,w,FY);}}ctx.globalAlpha=1;
   if(aim&&aim.a!==null&&aim.far&&state==='play')aimLine();
-  debris();const hc=my('col');if(Z)for(const p of Z.b)ball(OX+p.x,T+p.y,9.5,hc);
+  debris();const hc=my('col');if(Z)for(const p of Z.b)small(OX+p.x,T+p.y,9.5,hc);
   const n=Z?Z.left:S.balls,hx=OX+heroX,hy=T+FY+10,l=aim&&aim.a!==null?aim.a:Math.PI/2;
   shadow3(hx,hy+27,23);
   /* поглед: при прицел - натам; във въздуха - след първото топче; иначе - към играча */
   const eye=aim&&aim.a!==null?{x:Math.cos(l),y:-Math.sin(l)}:Z&&Z.b.length?{x:Z.b[0].x+OX-hx,y:Z.b[0].y+T-hy}:{x:Math.sin(SCT*.7)*.3,y:0},el=Math.max(1,Math.hypot(eye.x,eye.y));
-  hero(hx,hy,22,eye.x/el,eye.y/el,aim?Math.cos(l)*25:0,!!aim);
+  drawHero(hx,hy,22,{lx:eye.x/el,ly:eye.y/el,lean:aim?Math.cos(l)*25:0,sly:!!aim});
   if(state==='play'){if(n){const s=hx>300?-1:1;ctx.font=ff(17);ctx.textAlign=s>0?'left':'right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('×'+n,hx+s*35,hy+8);ctx.textBaseline='alphabetic';}
     if(Z&&Z.t>70){const b=FBTN();btn3d(b.x,b.y,b.w,b.h,fast?(EN?'▶ Normal':'▶ Нормално'):(EN?'⏩ Speed up':'⏩ Ускори'),wo,fast);}}
 }
 /* peek: само за автоматичния тест */
-return {hero:(x,y,r)=>hero(x,y,r,0,0,0,false),tipY:()=>TOP()+FY-88,init,begin,onDown,onMove,onUp,update,draw,peek:()=>({S,Z,top:TOP()})};
+return {tipY:()=>TOP()+FY-88,init,begin,onDown,onMove,onUp,update,draw,peek:()=>({S,Z,top:TOP()})};
 })()}));
 GAMES.push({"ext": "path10.html", "id": "path10_", "name": "Пътека 10", "col": "#2d3163"},{"ext": "friends.html", "id": "friends_", "name": "Приятели", "col": "#1f5a52"});
-buildHub();
+function boot(){
+mkIcons();buildHub();
 /* първа игра -> без награди; от втората влизане нататък дневната награда се предлага сама */
 if((SAVE.st.games||0)>=1&&SAVE.lastDay!==today())setTimeout(()=>showDaily(true),400);
 requestAnimationFrame(frame);
@@ -3745,5 +3646,8 @@ if(!LITE()){const first=!SAVE.intro&&!matchMedia('(prefers-reduced-motion:reduce
     $('iskip').onclick=end;me.onclick=()=>{me.innerHTML=heroSvg(0,0,100,'',HY,'win');me.classList.add('giggle');sfx.buy();clearTimeout(t);t=setTimeout(end,900);};t=setTimeout(end,7000);}
   else t=setTimeout(end,1350);}
 try{if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+}
+/* първо се зарежда картинката с Топчо и предметите; ако не успее до 6 сек, играта тръгва и без нея */
+{let on=false;const go=()=>{if(!on){on=true;boot();}};pic('k');IMG.k.addEventListener('load',()=>on?(mkIcons(),state==='hub'&&buildHub()):go());IMG.k.addEventListener('error',go);setTimeout(go,6000);}
 </script>
 </body></html>
