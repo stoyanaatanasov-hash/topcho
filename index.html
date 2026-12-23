@@ -243,7 +243,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:4px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='6.0';
+const APPVER='6.1';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -538,7 +538,10 @@ function drawHat(n){const [a,k,x,y]=HATS[n],t=AT[n],z=440/616;ctx.save();ctx.tra
 /* слоеве: тялото е само топката с лицето; ръцете и краката са отделни и се движат сами */
 const HELD={wpairs:1,wwords:1,wlights:1,wnumbers:0};
 const LAYER={tuft:TUFT,back:(w,lv)=>{if(lv>=4)PART('cape');if(w==='path10_')PART('wpath10');},
-  mid:(w,lv,col,m)=>{ctx.save();ctx.beginPath();ctx.arc(0,-1,102,0,7);ctx.clip();bodyArt(col);if(!hatOf(w))SEAT();ctx.restore();PART(FACE[m]||'faceidle');},
+  mid:(w,lv,col,m)=>{ctx.save();ctx.beginPath();ctx.arc(0,-1,102,0,7);ctx.clip();bodyArt(col);
+    /* заличава следите от старите ръчички и крачета по топката */
+    for(const [x,y,d] of [[-101,28,30],[101,28,30],[-43,100,46],[43,100,46]]){const c=LIDC[col]||col,g=ctx.createRadialGradient(x,y,d*.45,x,y,d);g.addColorStop(0,c);g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.fillRect(x-d,y-d,d*2,d*2);}
+    if(!hatOf(w))SEAT();ctx.restore();PART(FACE[m]||'faceidle');},
   over:(w,lv)=>{if(lv>=3)PART('scarf');if(my('face'))PART(my('face'));const h=hatOf(w),n='w'+(w||'').slice(0,-1);if(AT[n]&&!HATS[n]&&HELD[n]===undefined&&w!=='path10_'&&!(h&&n==='warrows'))PART(n);if(h)drawHat(h);},
   hand:(q,lv,col)=>{ctx.scale(1.3,1.3);ctx.translate(-q*112,-30);ctx.beginPath();if(lv>=2){ctx.rect(q>0?60:-160,-20,100,100);ctx.clip();PART('gloves');}else{ctx.ellipse(q*112,30,25,27,0,0,7);ctx.arc(q*98,16,14,0,7);ctx.clip();bodyArt(col);}},
   foot:(q,lv)=>{ctx.scale(1.2,1.2);ctx.beginPath();if(lv>=1){ctx.translate(-q*42,-108);ctx.rect(q>0?0:-100,60,100,90);ctx.clip();PART('shoes');}else{ctx.translate(-q*43,-107);ctx.ellipse(q*43,107,33.5,22.5,0,0,7);ctx.clip();PART('body0');}}};
@@ -570,12 +573,14 @@ function moveAt(n,u){
   return P;}
 /* тичане на място: краката правят кръгове, ръцете се редуват */
 function runAt(t){const c=Math.cos(t),n=Math.sin(t);return {a:[-128-n*14,34-c*42,128-n*14,34+c*42],l:[-42+c*42,158-Math.max(0,n)*52,42-c*42,158-Math.max(0,-n)*52],x:0,y:-Math.abs(n)*8,r:0,sx:1,h:0};}
-/* мека ръка или крак: дъга, която се свива, когато краят е близо */
-function limb(x0,y0,x1,y1,len,q,w,col){const d=Math.hypot(x1-x0,y1-y0)||1,b=Math.sqrt(Math.max(0,len*len-d*d))*.8*q,cx=(x0+x1)/2+(y1-y0)/d*b,cy=(y0+y1)/2-(x1-x0)/d*b;
-  ctx.lineCap='round';for(const [lw,c,o] of [[w+7,'#00000038',0],[w,col,0],[w*.32,'#ffffff70',-w*.2]]){ctx.lineWidth=lw;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x0+o,y0+o);ctx.quadraticCurveTo(cx+o,cy+o,x1+o,y1+o);ctx.stroke();}}
+/* ръка или крак от две еднакви части с истинско коляно или лакът; изправени са съвсем прави, при клякане се сгъват меко; q = накъде сочи ставата */
+function limb(x0,y0,x1,y1,len,q,w,col,sock){const d=Math.hypot(x1-x0,y1-y0)||1,b=Math.max(0,len-d)*.55*q,cx=(x0+x1)/2+(y1-y0)/d*b,cy=(y0+y1)/2-(x1-x0)/d*b,
+    seg=(ax,ay,lw,c,o)=>{ctx.lineWidth=lw;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(ax-o,ay);ctx.lineTo(cx-o,cy);ctx.lineTo(x1-o,y1);ctx.stroke();};
+  ctx.lineCap=ctx.lineJoin='round';seg(x0,y0,w+7,'#00000040',0);seg(x0,y0,w,col,0);seg(x0,y0,w*.3,'#ffffff55',w*.2);
+  if(sock){const e=Math.hypot(x1-cx,y1-cy)||1,ux=(x1-cx)/e,uy=(y1-cy)/e;ctx.lineCap='butt';ctx.lineWidth=w+7;ctx.strokeStyle='#f4f0ff';ctx.beginPath();ctx.moveTo(x1-ux*20,y1-uy*20);ctx.lineTo(x1,y1);ctx.stroke();ctx.lineWidth=5;ctx.strokeStyle='#e8486b';ctx.beginPath();ctx.moveTo(x1-ux*14,y1-uy*14);ctx.lineTo(x1-ux*9,y1-uy*9);ctx.stroke();}}
 const RIG=.8; /* топката е малко по-малка, за да се виждат краката; стъпва на същото място */
-const legs=(P,c)=>{for(const q of [0,1])limb(q?40:-40,80,P.l[q*2],P.l[q*2+1]-14,78,q?-1:1,30,c);};
-const arms=(P,c,front)=>{for(const q of [0,1])if((Math.abs(P.a[q*2])<100)===front)limb(q?84:-84,22,P.a[q*2],P.a[q*2+1],78,q?1:-1,27,c);};
+const legs=(P,c,lv)=>{for(const q of [0,1])limb(q?45:-45,78,P.l[q*2],P.l[q*2+1]-12,76,q?1:-1,33,c,lv>=1);};
+const arms=(P,c,front)=>{for(const q of [0,1])if((Math.abs(P.a[q*2])<100)===front)limb(q?84:-84,22,P.a[q*2],P.a[q*2+1],78,q?1:-1,28,c);};
 const tips=(P,put2,wear)=>{for(const q of [0,1])put2('foot',q,P.l[q*2],P.l[q*2+1]);const n='w'+(wear||'').slice(0,-1),s=HELD[n];for(const q of [0,1]){put2('hand',q,P.a[q*2],P.a[q*2+1]);if(s===q){ctx.save();ctx.translate(P.a[q*2]-(q?112:-112),P.a[q*2+1]-30);PART(n);ctx.restore();}}};
 const LIDC={[HY]:'#eaa516','#6ee7b7':'#35b985','#ff9ad9':'#e066b0','#ff7a5c':'#e0563a'};
 /* рисуване на платното: o = {col, wear, mood, lx, ly, lean, sly, doze} */
@@ -589,7 +594,7 @@ function drawHero(x,y,r,o={}){
     tip=(n,q,a,b)=>ctx.drawImage(sprite('hl'+n+q+R+(n==='hand'&&lv<2?col:'')+(lv>=1)+(lv>=2),100/k,100/k,()=>{ctx.scale(1/k,1/k);ctx.translate(50,50);LAYER[n](q?1:-1,lv,col);}),a-50,b-50,100,100);
   ctx.save();ctx.translate(x,y);ctx.scale(r/100*RIG,r/100*RIG);ctx.translate(P.x,P.y-19);if(P.r)ctx.rotate(P.r*Math.PI/180);if(P.sx!==1)ctx.scale(P.sx||.01,1);
   if(lv>=4||o.wear==='path10_')lay('back',o.wear+lv,[o.wear,lv]);
-  legs(P,lc);arms(P,lc,false);
+  legs(P,lc,lv);arms(P,lc,false);
   ctx.save();ctx.translate(0,100);ctx.scale(1-br,1+br);ctx.translate(0,-100);
   lay('mid',col+m+!hatOf(o.wear),[o.wear,lv,col,m]);
   if(!hatOf(o.wear)){ctx.save();ctx.translate(0,-78);ctx.transform(1,0,-Math.tan(Math.max(-32,Math.min(32,po.a))*Math.PI/180),1,0,0);ctx.scale(po.k,po.k);ctx.translate(0,78);lay('tuft',tf,[tf]);ctx.restore();}
@@ -617,11 +622,12 @@ function liveTick(now){
 const ART=new Map();
 function art(key,fn){let u=ART.get(key);if(!u){const c=document.createElement('canvas');c.width=c.height=400;const q=ctx;ctx=c.getContext('2d');ctx.scale(400/440,400/440);ctx.translate(220,250);try{fn();}finally{ctx=q;}u=c.toDataURL('image/webp',.9);ART.set(key,u);}return '<image href="'+u+'" x="-220" y="-250" width="440" height="440"/>';}
 function heroSvg(x,y,r,wear,col=HY,mood='idle',fl=flameNow(),lv=lvNow()){if(!pic('k'))return '';if(col===HY)col=my('col');const tf=my('tuft')||'tuft'+fl,lid=LIDC[col]||col,hat=hatOf(wear),tip=(n,q,a,b)=>{ctx.save();ctx.translate(a,b);LAYER[n](q?1:-1,lv,col);ctx.restore();};
-  return `<g class="hero" transform="translate(${x} ${y-r*.152}) scale(${r/100*RIG})">`+art('m'+col+mood+wear+lv+hat,()=>{if(lv>=4||wear==='path10_')LAYER.back(wear,lv);legs(REST,lid);arms(REST,lid,false);LAYER.mid(wear,lv,col,mood);tips(REST,tip,wear);})+(hat?'':'<g class="tuft">'+art(tf,()=>TUFT(tf))+'</g>')+
+  return `<g class="hero" transform="translate(${x} ${y-r*.152}) scale(${r/100*RIG})">`+art('m'+col+mood+wear+lv+hat,()=>{if(lv>=4||wear==='path10_')LAYER.back(wear,lv);legs(REST,lid,lv);arms(REST,lid,false);LAYER.mid(wear,lv,col,mood);tips(REST,tip,wear);})+(hat?'':'<g class="tuft">'+art(tf,()=>TUFT(tf))+'</g>')+
     '<g class="pup">'+art('pp',()=>{for(const q of [-1,1])put('pupil',q*28,-13,44);})+'</g><g class="lid">'+[-30,30].map(q=>`<ellipse cx="${q}" cy="-16" rx="29" ry="34" fill="${lid}"/><path d="M${q-20} -10q20 16 40 0" fill="none" stroke="#1c1440" stroke-width="7" stroke-linecap="round"/>`).join('')+'</g>'+art('o'+wear+lv+hat+my('face'),()=>LAYER.over(wear,lv))+'</g>';}
 /* къде стои Топчо в игрите, в които не управляваш топче */
-const low=()=>V.H<720,PEEK=()=>[400+V.ox-6,112,24,1]; /* на нисък екран долу няма място: Топчо наднича от ръба */
-const BUDDY={pairs_:()=>low()?PEEK():[200,V.H-84,27],lights_:()=>low()?PEEK():[200,V.H-58,28],numbers_:()=>low()?PEEK():[200,V.H-50,28],words_:()=>G.world()>0?PEEK():[40,215,19],
+const low=()=>V.H<720,PEEK=()=>[400+V.ox-16,112,27,1]; /* няма ли място, Топчо наднича от ръба */
+const UNDER=(m,x)=>{const r=Math.min(28,(V.H-m-G.floor())/3.2);return r<14?PEEK():[x||200,V.H-m-r*1.42,r];}; /* застава под дъската, голям колкото се побира */
+const BUDDY={pairs_:()=>UNDER(38),lights_:()=>UNDER(8),numbers_:()=>UNDER(8),words_:()=>G.world()>0?PEEK():[40,215,19],
   blocks_:()=>[200,V.H-(low()?34:46),low()?17:24],arrows_:()=>[52,V.H-(low()?32:40),low()?17:23]};
 /* перспектива за игрите с движение: далечното (горе) е по-тясно; на височина base мащабът е 1, затова докосването съвпада */
 const PSC=(y,base)=>.5+.5*Math.max(0,Math.min(1.3,y/base));
@@ -1342,6 +1348,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['6.1','23.12.2026',['Топчо се вижда цял и на по-ниски екрани в „Сливане“, „Близнаци“ и „Искри“','Краката и ръцете му са по-здрави и прави'],['Topcho stands in full view on shorter screens in Merge, Pairs and Sparks','His arms and legs are firmer and straighter']],
 ['6.0','23.12.2026',['Топчо вече има истински ръце и крака: скача, прави салта, шпагат, колело и танцува','Докосни го в менютата и ще направи каскада','Шапките стоят в средата на главата, а пламъчето се скрива под тях'],['Topcho has real arms and legs now: he jumps, flips, does splits, cartwheels and dances','Tap him in the menus for a stunt','Hats sit in the middle of his head and the flame tucks away under them']],
 ['5.9','23.12.2026',['Избираш трудност: Лесна, Баланс или Трудна в Звезден скок, Пулс, Хамелеон, Наопаки и Мозъчна атака','Всяка трудност има свой рекорд; на Лесна монетите са наполовина, на Трудна са ×1,5'],['Pick a difficulty: Easy, Balanced or Hard in five games','Each difficulty keeps its own best; Easy pays half the coins, Hard pays ×1.5']],
 ['5.8','23.12.2026',['Нови фонове по темата на играта: Хамелеон, Наопаки, Близнаци, Сливане, Пъзелиум, Стрелки и Тайната дума','В края на играта Топчо е само един','С поне една ★ можеш да продължиш веднага: бутон „Напред“ до целта','Името на играта се вижда ясно горе','„Пъзелиум“: по-лесни цели „наведнъж“ и вярна серия до Топчо'],['New backgrounds that match each game: Chameleon, Upside Down, Twins, Merge, Blockium, Arrows and Secret Word','Only one Topcho on the end screen','With at least one ★ you can move on: a Next button by the goal','The game’s name is clear at the top','Blockium: easier “at once” goals and a correct streak next to Topcho']],
@@ -2192,7 +2199,7 @@ function draw(){
   ctx.textBaseline='alphabetic';
   if(state==='play'){const g=goal(pairs);ctx.fillStyle='#ffffffaa';ctx.font=ff(14);ctx.textAlign='center';ctx.fillText('★★★ до '+g.t3+' опита и '+clock(g.s3)+'   ·   ★★ до '+g.t2+' опита',200,V.H-16);}
 }
-return {peek:()=>cards.map(c=>c.v), /* за теста */
+return {floor:()=>{layout();return Math.max(...cards.map(c=>c.y))+chh;},peek:()=>cards.map(c=>c.v), /* за теста */
   init,begin,onDown,update,draw,unlocked:i=>i===0||lvStars(i-1)>0,world:()=>LEVEL};
 })()}));
 GAMES.push(Object.assign({"id":"lights_","name":"Искри","col":"#1f5f8a","rate":0.02,"cal":false,"levels":[{"n":"Спокойно"},{"n":"Нормално"}],"skins":[{"n":"Класик","c":["#ffd23f","#5dd67a","#ff6b6b"],"bg":"#141d38","p":0},{"n":"Море","c":["#6fe0ff","#4fe0a8","#ff8a7a"],"bg":"#0c2436","p":300},{"n":"Неон","c":["#ff4dc4","#2fffd0","#ff8a3d"],"bg":"#0a0a18","p":400}]},{api:(function(){
@@ -2273,7 +2280,7 @@ function draw(){
   }
   ctx.textBaseline='alphabetic';
 }
-return {init,begin,onDown,update,draw,world:()=>Math.min(2,Math.floor(((lvl||1)-1)/3))};
+return {floor:()=>geo().by+50,init,begin,onDown,update,draw,world:()=>Math.min(2,Math.floor(((lvl||1)-1)/3))};
 })()}));
 GAMES.push(Object.assign({"id": "numbers_", "name": "Сливане", "col": "#7a5416", "rate": 0, "cal": false, "levels": [{"n": "4×4 Класика"}, {"n": "5×5 Голяма"}], "skins": [{"n": "Класик", "c": ["#ffe14d", "#ff9500", "#ff3b30"], "p": 0}, {"n": "Неон", "c": ["#4dffd2", "#7a7dff", "#ff4dc4"], "t": ["#b6fff0","#4dffd2","#2fd8ff","#4da3ff","#7a7dff","#a45cff","#d24dff","#ff4dc4","#ff4d7a","#ff8a3d","#ffe600"], "bg": "#1d1b3a", "p": 350}, {"n": "Океан", "c": ["#cdefff", "#46b7e8", "#16407f"], "t": ["#e3f7ff","#bfeaff","#93daf7","#62c6ee","#3aa9e0","#278bd0","#1f6fbb","#1c57a0","#184285","#14306a","#0f9d8a"], "bg": "#123049", "p": 400}, {"n": "Гора", "c": ["#e8f5c8", "#7cc25a", "#8a5a2b"], "t": ["#f1f8dc","#dcefb4","#b9df8c","#93cd6c","#6cb553","#4c9a45","#36803f","#c9a24a","#ad7f35","#8a5a2b","#d9534f"], "bg": "#2c3b25", "p": 450}]},{api:(function(){
 /* <логика-numbers> (чиста, без екран - тества се от test_all.py) */
@@ -2446,7 +2453,7 @@ function draw(){
 }
 /* имаше ли вече материал за следващата плочка */
 const after=()=>PLV<0&&v.reduce((a,b)=>a+b,0)>=maxT*1.75?'<div class="rec">'+(EN?'You were close to the '+maxT*2+' tile':'Беше близо до плочка '+maxT*2)+'</div>':'';
-return {after,init,begin,onDown,onUp,onKey:k=>{const d=['arrowleft','arrowright','arrowup','arrowdown'].indexOf(k);if(d<0)return false;if(!stuck&&!anim&&endT<=0)play(d);return true;},update,draw,world:myWorld};
+return {floor:()=>geo().by+52,after,init,begin,onDown,onUp,onKey:k=>{const d=['arrowleft','arrowright','arrowup','arrowdown'].indexOf(k);if(d<0)return false;if(!stuck&&!anim&&endT<=0)play(d);return true;},update,draw,world:myWorld};
 })()}));
 GAMES.push(Object.assign({"id": "words_", "name": "Тайната дума", "col": "#2f6b3f", "rate": 0, "cal": false, "levels": [{"n": "4 букви"}, {"n": "5 букви"}, {"n": "6 букви"}], "skins": [{"n": "Класик", "c": ["#4f9d52", "#c9a227", "#3f4350"], "bg": "#1c2230", "p": 0}, {"n": "Море", "c": ["#1f8fd1", "#e0803a", "#2f4152"], "bg": "#0f2a40", "p": 350}, {"n": "Горски плод", "c": ["#8e44ad", "#e0567a", "#453a52"], "bg": "#2a1636", "p": 400}, {"n": "Контраст", "c": ["#e8590c", "#1c7ed6", "#343a40"], "bg": "#111111", "p": 450}]},{api:(function(){
 /* списък: само чести думи, без имена и грубости; делят се по дължина */
