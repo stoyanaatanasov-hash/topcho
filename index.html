@@ -165,7 +165,7 @@ body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .lid{animation:ilid 7.3s infinit
 .sw{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:2px}
 .btn{border:0;border-radius:14px;padding:8px 14px;min-height:44px;font-size:14px;background:#ffd23f;color:#222;font-weight:700}
 .btn.off{background:#ffffff22;color:#fff}
-#toast{position:fixed;left:0;right:0;top:56px;text-align:center;z-index:7;pointer-events:none}
+#toast{position:fixed;left:0;right:0;top:56px;text-align:center;z-index:18;pointer-events:none}
 #toast span{display:inline-block;background:#ffd23f;color:#222;font-weight:700;border-radius:20px;padding:8px 16px;font-size:15px;box-shadow:0 4px 16px #0008}
 #dayb,#share{border:0;border-radius:22px;padding:10px 18px;min-height:44px;font-size:15px;background:#ffffff22;color:#fff;font-weight:700}
 #finger{position:fixed;z-index:5;font-size:54px;pointer-events:none;filter:drop-shadow(0 4px 8px #000a);margin:-6px 0 0 -18px}
@@ -243,7 +243,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:4px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='6.1';
+const APPVER='6.2';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -714,7 +714,7 @@ ACH.forEach(a=>a.c=()=>a.v()>=a.n);
 function checkAch(){for(const a of ACH){if(!SAVE.ach[a.id]&&a.c()){SAVE.ach[a.id]=1;SAVE.coins+=a.r;toast('🏆 '+a.t+' +'+a.r+' 🪙');chime();burst(200,120,'#ffd23f',24,220);}}persist();updCoins();}
 /* ---- известия и прозорци ---- */
 const TQ=[];let tBusy=false;
-function toast(s){TQ.push(s);if(!tBusy)nextToast();}
+function toast(s){if(TQ.includes(s)||(tBusy&&$('toast').dataset.s===s))return;$('toast').dataset.s=s;TQ.push(s);if(!tBusy)nextToast();}
 function nextToast(){if(state==='play'){setTimeout(nextToast,400);return;} /* в игра чака, за да не закрива резултата */
   const s=TQ.shift();if(!s){tBusy=false;$('toast').innerHTML='';return;}tBusy=true;$('toast').innerHTML='<span>'+s+'</span>';setTimeout(nextToast,2300);}
 /* страница в стила на гардероба: заглавие, сцена, съдържание */
@@ -1348,6 +1348,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['6.2','23.12.2026',['Съобщенията (като „Нямаш достатъчно монети“) се виждат и в Гардероба'],['Messages such as “Not enough coins” now show on top of the Wardrobe']],
 ['6.1','23.12.2026',['Топчо се вижда цял и на по-ниски екрани в „Сливане“, „Близнаци“ и „Искри“','Краката и ръцете му са по-здрави и прави'],['Topcho stands in full view on shorter screens in Merge, Pairs and Sparks','His arms and legs are firmer and straighter']],
 ['6.0','23.12.2026',['Топчо вече има истински ръце и крака: скача, прави салта, шпагат, колело и танцува','Докосни го в менютата и ще направи каскада','Шапките стоят в средата на главата, а пламъчето се скрива под тях'],['Topcho has real arms and legs now: he jumps, flips, does splits, cartwheels and dances','Tap him in the menus for a stunt','Hats sit in the middle of his head and the flame tucks away under them']],
 ['5.9','23.12.2026',['Избираш трудност: Лесна, Баланс или Трудна в Звезден скок, Пулс, Хамелеон, Наопаки и Мозъчна атака','Всяка трудност има свой рекорд; на Лесна монетите са наполовина, на Трудна са ×1,5'],['Pick a difficulty: Easy, Balanced or Hard in five games','Each difficulty keeps its own best; Easy pays half the coins, Hard pays ×1.5']],
