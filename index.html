@@ -244,7 +244,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:4px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='7.0';
+const APPVER='7.1';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -371,10 +371,10 @@ function fit(){const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1
 addEventListener('resize',fit);fit();
 let SCT=0;
 /* ---- 3D картинки: снимани модели. k = Топчо, дрехи, предмети и плочки; w/ИГРА_N = светове; tN = тухли ---- */
-const IMG={},pic=n=>{let i=IMG[n];if(!i){i=IMG[n]=new Image();i.onerror=()=>log('липсва картинка '+n);i.src='img/'+n+'.webp';}return i.complete&&i.naturalWidth?i:null;};
-const AT={worbit:[0,0,400,400,108,133,616,616],body0:[402,0,382,322,117,211,616,616],body1:[786,0,382,322,117,211,616,616],body2:[1170,0,382,322,117,211,616,616],body3:[1554,0,382,322,117,211,616,616],body4:[0,402,382,322,117,211,616,616],wpath10:[384,402,324,299,146,164,616,616],cape:[710,402,434,257,91,287,616,616],wrhythm:[1146,402,354,228,131,172,616,616],hattop:[1502,402,233,211,122,105,616,616],hatparty:[1737,402,182,201,133,106,616,616],tuft2:[0,726,219,200,200,42,616,616],hatcrown:[221,726,216,200,111,108,616,616],tuftred:[439,726,208,197,202,63,616,616],tuft1:[649,726,161,193,228,42,616,616],tsoft:[812,726,192,192,0,0,192,192],tgem:[1006,726,192,192,0,0,192,192],ttoy:[1200,726,192,192,0,0,192,192],tbtn:[1394,726,192,192,0,0,192,192],tslot:[1588,726,192,192,0,0,192,192],hatcap:[1782,726,233,190,167,190,616,616],hatstar:[0,928,208,190,192,52,616,616],tuftgold:[210,928,169,178,251,85,616,616],facewin:[381,928,228,175,194,265,616,616],eyestar:[783,928,278,170,169,250,616,616],oorb:[1063,928,170,169,11,12,193,193],facefast:[1235,928,228,167,194,265,616,616],facesmirk:[1465,928,228,161,194,263,616,616],faceidle:[1695,928,228,153,194,273,616,616],facelose:[0,1120,228,152,194,277,616,616],tuftcloud:[230,1120,201,148,209,111,616,616],tuft0:[433,1120,150,147,234,85,616,616],wwords:[585,1120,140,146,374,351,616,616],oshield:[891,1120,116,137,17,9,150,150],oclock:[1009,1120,130,133,10,7,150,150],wpairs:[1141,1120,118,132,382,384,616,616],oplanet0:[1261,1120,132,132,9,9,150,150],oplanet1:[1395,1120,132,132,9,9,150,150],oplanet2:[1529,1120,132,132,9,9,150,150],ocrystal:[1663,1120,74,128,38,16,150,150],ocoin:[1739,1120,123,123,14,13,150,150],omagnet:[1864,1120,108,123,21,17,150,150],osaw:[0,1274,124,123,13,14,150,150],wquiz:[126,1274,66,122,435,129,616,616],wlights:[194,1274,120,119,405,334,616,616],wblocks:[316,1274,292,119,152,198,616,616],star:[697,1274,124,117,2,0,128,128],bomb:[823,1274,105,116,20,0,128,128],wnumbers:[930,1274,114,115,122,406,616,616],wfriends:[1046,1274,362,115,115,199,616,616],scarf:[1410,1274,262,113,177,424,616,616],plus:[1674,1274,112,110,8,10,128,128],rayh:[1788,1274,112,110,8,10,128,128],rayv:[1902,1274,112,110,8,10,128,128],rayx:[0,1399,112,110,8,10,128,128],two:[114,1399,112,110,8,10,128,128],fan:[228,1399,112,110,8,10,128,128],eyeround:[342,1399,190,102,213,292,616,616],gloves:[534,1399,396,96,110,348,616,616],sprout:[932,1399,102,91,13,23,128,128],friend:[1036,1399,82,85,11,6,104,104],shard2:[1120,1399,79,82,25,18,128,128],shoes:[1201,1399,224,81,196,461,616,616],warrows:[1427,1399,376,79,172,233,616,616],shard3:[1805,1399,73,79,28,30,128,128],eyesun:[0,1511,183,61,216,312,616,616],shard1:[185,1511,57,60,33,34,128,128],plate:[244,1511,202,58,7,5,216,68],pupil:[448,1511,48,55,7,3,61,61]};
+const IMG={},pic=n=>{let i=IMG[n];if(!i){i=IMG[n]=new Image();i.onerror=()=>log('липсва картинка '+n);if(n==='h')i.onload=()=>SPR.clear(); /* шапките: каквото е нарисувано преди тях, се прави наново */i.src='img/'+n+'.webp';}return i.complete&&i.naturalWidth?i:null;};
+const AT={hatchef:[0,0,230,199,193,208,616,616,'h'],hathelm:[234,0,230,121,193,247,616,616,'h'],worbit:[0,0,400,400,108,133,616,616],body0:[402,0,382,322,117,211,616,616],body1:[786,0,382,322,117,211,616,616],body2:[1170,0,382,322,117,211,616,616],body3:[1554,0,382,322,117,211,616,616],body4:[0,402,382,322,117,211,616,616],wpath10:[384,402,324,299,146,164,616,616],cape:[710,402,434,257,91,287,616,616],wrhythm:[1146,402,354,228,131,172,616,616],hattop:[1502,402,233,211,122,105,616,616],hatparty:[1737,402,182,201,133,106,616,616],tuft2:[0,726,219,200,200,42,616,616],hatcrown:[221,726,216,200,111,108,616,616],tuftred:[439,726,208,197,202,63,616,616],tuft1:[649,726,161,193,228,42,616,616],tsoft:[812,726,192,192,0,0,192,192],tgem:[1006,726,192,192,0,0,192,192],ttoy:[1200,726,192,192,0,0,192,192],tbtn:[1394,726,192,192,0,0,192,192],tslot:[1588,726,192,192,0,0,192,192],hatcap:[1782,726,233,190,167,190,616,616],hatstar:[0,928,208,190,192,52,616,616],tuftgold:[210,928,169,178,251,85,616,616],facewin:[381,928,228,175,194,265,616,616],eyestar:[783,928,278,170,169,250,616,616],oorb:[1063,928,170,169,11,12,193,193],facefast:[1235,928,228,167,194,265,616,616],facesmirk:[1465,928,228,161,194,263,616,616],faceidle:[1695,928,228,153,194,273,616,616],facelose:[0,1120,228,152,194,277,616,616],tuftcloud:[230,1120,201,148,209,111,616,616],tuft0:[433,1120,150,147,234,85,616,616],wwords:[585,1120,140,146,374,351,616,616],oshield:[891,1120,116,137,17,9,150,150],oclock:[1009,1120,130,133,10,7,150,150],wpairs:[1141,1120,118,132,382,384,616,616],oplanet0:[1261,1120,132,132,9,9,150,150],oplanet1:[1395,1120,132,132,9,9,150,150],oplanet2:[1529,1120,132,132,9,9,150,150],ocrystal:[1663,1120,74,128,38,16,150,150],ocoin:[1739,1120,123,123,14,13,150,150],omagnet:[1864,1120,108,123,21,17,150,150],osaw:[0,1274,124,123,13,14,150,150],wquiz:[126,1274,66,122,435,129,616,616],wlights:[194,1274,120,119,405,334,616,616],wblocks:[316,1274,292,119,152,198,616,616],star:[697,1274,124,117,2,0,128,128],bomb:[823,1274,105,116,20,0,128,128],wnumbers:[930,1274,114,115,122,406,616,616],wfriends:[1046,1274,362,115,115,199,616,616],scarf:[1410,1274,262,113,177,424,616,616],plus:[1674,1274,112,110,8,10,128,128],rayh:[1788,1274,112,110,8,10,128,128],rayv:[1902,1274,112,110,8,10,128,128],rayx:[0,1399,112,110,8,10,128,128],two:[114,1399,112,110,8,10,128,128],fan:[228,1399,112,110,8,10,128,128],eyeround:[342,1399,190,102,213,292,616,616],gloves:[534,1399,396,96,110,348,616,616],sprout:[932,1399,102,91,13,23,128,128],friend:[1036,1399,82,85,11,6,104,104],shard2:[1120,1399,79,82,25,18,128,128],shoes:[1201,1399,224,81,196,461,616,616],warrows:[1427,1399,376,79,172,233,616,616],shard3:[1805,1399,73,79,28,30,128,128],eyesun:[0,1511,183,61,216,312,616,616],shard1:[185,1511,57,60,33,34,128,128],plate:[244,1511,202,58,7,5,216,68],pupil:[448,1511,48,55,7,3,61,61]};
 /* рисува картинка n с център (x, y); w е ширината на цялата ѝ рамка */
-function put(n,x,y,w){const i=pic('k'),a=AT[n];if(!i)return;const k=w/a[6];ctx.drawImage(i,a[0],a[1],a[2],a[3],x-w/2+a[4]*k,y-a[7]*k/2+a[5]*k,a[2]*k,a[3]*k);}
+function put(n,x,y,w){const a=AT[n],i=pic(a[8]||'k');if(!i)return;const k=w/a[6];ctx.drawImage(i,a[0],a[1],a[2],a[3],x-w/2+a[4]*k,y-a[7]*k/2+a[5]*k,a[2]*k,a[3]*k);}
 /* сива картинка, оцветена в col; пази се готова */
 function dyed(n,x,y,w,col){const q=Math.max(8,Math.ceil(w/4)*4),h=q*AT[n][7]/AT[n][6];if(!pic('k'))return;
   ctx.drawImage(sprite('dy'+n+q+col,q,h,()=>{put(n,q/2,h/2,q);ctx.globalCompositeOperation='multiply';ctx.fillStyle=col;ctx.fillRect(0,0,q,h);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.25;ctx.fillRect(0,0,q,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in';put(n,q/2,h/2,q);}),x-w/2,y-h*w/q/2,w,h*w/q);}
@@ -497,7 +497,7 @@ const flameNow=()=>flameAt(stNow()),lvNow=()=>{try{return evoAt(stNow());}catch(
 const MY={
  col:{t:['Цвят','Color'],v:[[0,HY],[200,'#6ee7b7'],null,[400,'#ff9ad9'],null,[900,'#ff7a5c']]},
  tuft:{t:['Перчем','Quiff'],v:[[0,null],[250,'tuftred'],[500,'tuftcloud'],null,['gold','tuftgold']]},
- hat:{t:['Шапка','Hat'],v:[[0,''],[200,'hatparty'],null,[400,'hatcap'],[900,'hattop'],['crown','hatcrown'],['gift7','hatstar']]},
+ hat:{t:['Шапка','Hat'],v:[[0,''],[200,'hatparty'],null,[400,'hatcap'],[900,'hattop'],['crown','hatcrown'],['gift7','hatstar'],[600,'hatchef'],['home','hathelm']]},
  face:{t:['Очила','Glasses'],v:[[0,''],[300,'eyeround'],[600,'eyesun'],['star','eyestar']]},
  fx:{t:['Ефект при победа','Victory effect'],v:[[0,''],[300,'★'],null,[600,'✿'],['rain','💎'],['gift14','☄']]}
 };
@@ -505,9 +505,9 @@ let TRY={};
 const myIdx=k=>TRY[k]!==undefined?TRY[k]:((SAVE.top||{})[k]||0),my=k=>(MY[k].v[myIdx(k)]||MY[k].v[0])[1];
 /* трофеи: не се купуват, печелят се */
 const CUPS={gold:['Стани „Легенда“ (искри)','Become a Legend (sparks)',()=>allStars(),450],crown:['Посети местата на картата','Visit every place on the map',()=>GAMES.filter(g=>gStars(g)>0).length,13],
- star:['Събери искри','Collect sparks',()=>allStars(),100],gift7:['Отвори 7 дневни подаръка','Open 7 daily gifts',()=>SAVE.st.days||0,7],gift14:['Отвори 14 дневни подаръка','Open 14 daily gifts',()=>SAVE.st.days||0,14],rain:['Изиграй игри','Play games',()=>SAVE.st.games||0,100]};
+ star:['Събери искри','Collect sparks',()=>allStars(),100],gift7:['Отвори 7 дневни подаръка','Open 7 daily gifts',()=>SAVE.st.days||0,7],gift14:['Отвори 14 дневни подаръка','Open 14 daily gifts',()=>SAVE.st.days||0,14],home:['Спаси приятели в „Подреди“','Save friends in Topcho Sort',()=>homeN().reduce((a,b)=>a+b),16],rain:['Изиграй игри','Play games',()=>SAVE.st.games||0,100]};
 /* две съкровища на игра: цветове (skins 1 и 2) + елемент; първо се отключват с искри, после се купуват */
-const DECO={flow_:[''],volley_:['','💫','🌈'],orbit_:['','🌙','🛸'],rhythm_:['','♪','★'],colors_:['','★','♥'],gravity_:['','💎','🍓'],pairs_:['','♛','☾'],lights_:['','★','♥'],numbers_:['','★','♥'],words_:['','✦','♥'],
+const DECO={flow_:['','🐠','🧪'],volley_:['','💫','🌈'],orbit_:['','🌙','🛸'],rhythm_:['','♪','★'],colors_:['','★','♥'],gravity_:['','💎','🍓'],pairs_:['','♛','☾'],lights_:['','★','♥'],numbers_:['','★','♥'],words_:['','✦','♥'],
  quiz_:['','🦉','🐲'],blocks_:['','●','★'],arrows_:['','#ffd23f','🌈'],path10_:['','#ffd23f','#ff6fb5']};
 const TRS=[null,{price:250,need:3},{price:600,need:12}];
 const EL=id=>(SAVE.dec||{})[id]||0;
@@ -540,7 +540,7 @@ const SEAT=()=>{ctx.save();ctx.beginPath();ctx.arc(0,0,99,0,7);ctx.clip();ctx.tr
 const TUFT=n=>{ctx.save();if(n!=='tuftgold'){ctx.beginPath();ctx.moveTo(-95,-260);ctx.lineTo(-95,-128);ctx.bezierCurveTo(-84,-96,-52,-74,0,-74);ctx.bezierCurveTo(52,-74,84,-96,95,-128);ctx.lineTo(95,-260);ctx.clip();}
   ctx.translate(0,16);PART(n);ctx.translate(0,-16);ctx.globalCompositeOperation='source-atop';const g=ctx.createLinearGradient(0,-98,0,-72);g.addColorStop(0,'#a8280000');g.addColorStop(1,'#a8280080');ctx.fillStyle=g;ctx.fillRect(-95,-100,190,40);ctx.restore();};
 /* шапките стоят изправени в средата на главата: [завъртане, мащаб, x, y на центъра]; с шапка пламъчето се скрива */
-const HATS={hatparty:[29,1.15,0,-130],hatcap:[13,1.15,0,-88],hattop:[24,1.15,0,-132],hatcrown:[27,1.1,0,-114],hatstar:[0,.8,0,-122],wblocks:[6,1.15,0,-74],wfriends:[7,1.15,0,-80]};
+const HATS={hatparty:[29,1.15,0,-130],hatcap:[13,1.15,0,-88],hattop:[24,1.15,0,-132],hatcrown:[27,1.1,0,-114],hatstar:[0,.8,0,-122],hatchef:[0,1.12,0,-132],hathelm:[0,1.24,0,-96],wblocks:[6,1.15,0,-74],wfriends:[7,1.15,0,-80]};
 const hatOf=w=>my('hat')||(w==='blocks_'||w==='friends_'?'w'+w.slice(0,-1):'');
 function drawHat(n){const [a,k,x,y]=HATS[n],t=AT[n],z=440/616;ctx.save();ctx.translate(x,y);ctx.rotate(a*Math.PI/180);ctx.scale(k,k);ctx.translate(220-(t[4]+t[2]/2)*z,250-(t[5]+t[3]/2)*z);PART(n);ctx.restore();}
 /* слоеве: тялото е само топката с лицето; ръцете и краката са отделни и се движат сами */
@@ -1383,6 +1383,7 @@ function enterHow(g){
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['7.1','27.12.2026',['Гардероб за „Подреди Топчовците“: Аквариум и Вълшебна отвара','Две нови шапки: Сладкар и Строителна каска (за 16 спасени приятели)'],['Wardrobe for Topcho Sort: Aquarium and Magic potion','Two new hats: Chef and Hard hat (for 16 saved friends)']],
 ['7.0','27.12.2026',['Нова игра: „Подреди Топчовците“ с 200 нива в 5 свята','Домът на приятелите: спаси 40 приятели и освети световете им','Всеки кашон свири част от мелодия','Ниво на деня, еднакво за всички','По-чисти бутони без тънки черти'],['New game: Topcho Sort, 200 levels in 5 worlds','Friends’ home: save 40 friends and light up their worlds','Every crate plays part of a tune','A daily level, the same for everyone','Cleaner buttons without thin lines']],
 ['6.2','23.12.2026',['Съобщенията (като „Нямаш достатъчно монети“) се виждат и в Гардероба'],['Messages such as “Not enough coins” now show on top of the Wardrobe']],
 ['6.1','23.12.2026',['Топчо се вижда цял и на по-ниски екрани в „Сливане“, „Близнаци“ и „Искри“','Краката и ръцете му са по-здрави и прави'],['Topcho stands in full view on shorter screens in Merge, Pairs and Sparks','His arms and legs are firmer and straighter']],
@@ -3931,9 +3932,14 @@ function crate(m,wo){const v=vis[m],q=S.cr[m],c=q[v.n],x=cx(m),nx=q[v.n+1];let y
   rbox(x-BW/2+11,y-28,BW-22,53,10,'#0b0a1c66');SPOT[c.z].forEach(([a,b],i)=>{if(i<(v.on||0)||i<v.c&&!A.some(q=>q.st==='drop'&&q.m===m&&q.i===i))small(x+a,y-2+b,sr,col);else{rbox(x+a-8,y-10+b,16,16,8,'#ffffff24');sign(c.c,x+a,y-2+b,12);}});
   if(v.t){rbox(x-BW/2-3,y-38,BW+6,16,7,wo.wb);gl3(x-BW/2-3,y-38,BW+6,16,7);}
   ctx.globalAlpha=1;}
+/* съкровищата: 1 = аквариум, 2 = вълшебна отвара; течността е зад топчетата, за да личат цветовете */
+function liquid(k,j,l,t,w,h){const top=t+26+bob(j,2,1.6),c=k===1?'#8ae6ff':'#e39bff';ctx.save();ctx.beginPath();ctx.moveTo(l+1,top);ctx.quadraticCurveTo(l+w*.25,top-4,l+w/2,top);ctx.quadraticCurveTo(l+w*.75,top+4,l+w-1,top);ctx.lineTo(l+w-1,t+h-w/2);ctx.arc(l+w/2,t+h-w/2,w/2-1,0,Math.PI);ctx.closePath();
+  ctx.fillStyle=k===1?'#46c8ff2e':'#b04dff34';ctx.fill();ctx.strokeStyle=c+'90';ctx.lineWidth=1.5;ctx.stroke();ctx.clip();
+  for(let i=0;i<4;i++){const f=((LITE()?.2:SCT*(.12+i*.03))+i*.27+j*.19)%1,x=l+w*(.2+.6*((i*.37+j*.23)%1)),y=t+h-8-f*(h-34);ctx.globalAlpha=1-f*.6;if(k===2&&i%2){ctx.fillStyle='#fff3b0';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('✦',x,y);}else{ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,2+i*.7,0,7);ctx.stroke();}}
+  ctx.restore();}
 function loop(w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.roundRect(X0-BH/2,BY(),X1-X0+BH,BH,BH/2);ctx.stroke();}
 function draw(){
-  const wo=wscene(wOf(lvl())),y=BY(),n=S.belt.length,hot=n>=S.cap-2,W=jw();
+  const wo=wscene(wOf(lvl())),tr=EL('flow_'),y=BY(),n=S.belt.length,hot=n>=S.cap-2,W=jw();
   for(let m=0;m<3;m++)crate(m,wo);
   ctx.save();ctx.translate(0,6);loop(44,'#00000060');ctx.restore();loop(42,wo.wd);loop(36,hot?'#7a2436':'#2a2550');
   for(let k=0;k<NK;k++){const p=at(k);rbox(p[0]-3,p[1]-3,6,6,3,'#ffffff30');}
@@ -3945,11 +3951,13 @@ function draw(){
   ctx.font=ff(15);ctx.fillStyle=hot?'#ff9aa5':'#fff';ctx.fillText(n+' / '+S.cap,222,y+76);
   /* епруветките стоят в един статив: тъмна стойка отзад, рафт отдолу */
   const r0=R(),w=r0*2+10,jh=JH(),b=JB(),rw=W*S.jars.length+12,rx=200-rw/2;
-  rbox(rx,b-jh+18,rw,jh-12,18,'#120f33b8');
+  rbox(rx,b-jh+18,rw,jh-12,18,tr===1?'#0b3a5ac0':tr===2?'#2a0f45c8':'#120f33b8');
+  if(tr===1){const t=LITE()?.3:SCT*.05%1,q=t<.5?t*2:2-t*2;ctx.save();ctx.translate(rx+24+q*(rw-48),b-jh+34+bob(1,4));ctx.scale(t<.5?-1:1,1);ctx.font='20px system-ui';ctx.textAlign='center';ctx.fillText('🐠',0,0);ctx.restore();}
   S.jars.forEach((q,j)=>{const x=jx(j),on=HT>0&&HJ===j,l=x-w/2,t=b-jh;ctx.fillStyle='#ffffff16';ctx.strokeStyle=on?'#ffd23f':'#c9d4ffb0';ctx.lineWidth=on?5:2;
     ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,b-w/2);ctx.arc(x,b-w/2,w/2,Math.PI,0,true);ctx.lineTo(l+w,t);ctx.fill();ctx.stroke();
+    if(tr)liquid(tr,j,l,t,w,jh);
     q.forEach((o,i)=>ball(o,x,jy(i)-(i===q.length-1&&!full(S)&&!lock(S,j)&&!o.z&&!o.l?Math.max(0,bob(j*2,3,3)):0)));q.forEach((o,i)=>marks(o,x,jy(i)));
-    rbox(l+4,t+12,4,jh-w,2,'#ffffff38');rbox(l-4,t-4,w+8,8,4,on?'#ffd23f':'#dfe6ff');
+    rbox(l+4,t+12,4,jh-w,2,'#ffffff38');rbox(l-4,t-4,w+8,8,4,on?'#ffd23f':tr===1?'#7fe3ff':tr===2?'#ffcf5a':'#dfe6ff');
     const k=(S.L.l[j]||0)-vis.reduce((a,v)=>a+v.n,0);if(k>0){rbox(l,t,w,jh,w/2,'#0b0a1ca0');const y=b-jh/2;rbox(l-3,y-24,w+6,48,12,wo.wd);rbox(l-3,y-27,w+6,48,12,wo.wb);gl3(l-3,y-27,w+6,48,12);ctx.textAlign='center';ctx.font=ff(17);ctx.fillText('🔒',x,y-6);ctx.fillStyle='#fff';ctx.font=ff(18);ctx.fillText(k,x,y+15);}});
   rbox(rx-4,b+2,rw+8,20,8,'#00000050');rbox(rx-4,b,rw+8,18,8,wo.wd);rbox(rx-4,b-2,rw+8,14,7,wo.wb);gl3(rx-4,b-2,rw+8,14,7);
   /* спасените приятели от този свят живеят долу и подскачат при пълен кашон */
@@ -3984,7 +3992,7 @@ if(!LITE()){const first=!SAVE.intro&&!matchMedia('(prefers-reduced-motion:reduce
 try{if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 }
 /* първо се зарежда картинката с Топчо и предметите; ако не успее до 6 сек, играта тръгва и без нея */
-{let on=false;const go=()=>{if(!on){on=true;boot();}};if(pic('k'))go();else{IMG.k.addEventListener('load',()=>on?(mkIcons(),state==='hub'&&buildHub()):go());IMG.k.addEventListener('error',go);setTimeout(go,2500);}}
+{let on=false;const go=()=>{if(!on){on=true;boot();}};pic('h');if(pic('k'))go();else{IMG.k.addEventListener('load',()=>on?(mkIcons(),state==='hub'&&buildHub()):go());IMG.k.addEventListener('error',go);setTimeout(go,2500);}}
 /* после кротко се теглят и другите светове, за да работи играта без интернет; не при пестене на данни */
 setTimeout(()=>{if((navigator.connection||{}).saveData||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;const l=[];for(const g of GAMES)if(THEMES[g.id])THEMES[g.id].forEach((_,i)=>l.push('w/'+g.id+i));for(let i=0;i<5;i++)l.push('t'+i);(function nx(){const n=l.shift();if(n)fetch('img/'+n+'.webp').catch(()=>{}).then(()=>setTimeout(nx,300));})();},12000);
 </script>
