@@ -403,7 +403,54 @@ def words_2():
     for a in (-.8,0,.8):tube([(x,26,-3.6),(x+a,26-abs(a)*.3+.4,-6)],.12,'#c9901c',metal=.7)
     tube([(x-1.0,26,-3.9),(x+1.1,25.6,-2.5)],.42,'#f4f0ff');tube([(x+1.05,25.6,-2.53),(x+1.5,25.5,-2.23)],.55,'#3f7ab8')
     books(.5,23,3,['#7a52b5','#3f7ab8','#d050a0'],.8)
-ALL={f.__name__:f for f in [colors_0,colors_1,colors_2,gravity_0,gravity_1,gravity_2,pairs_0,pairs_1,pairs_2,numbers_0,numbers_1,numbers_2,blocks_0,blocks_1,blocks_2,arrows_0,arrows_1,arrows_2,words_0,words_1,words_2]}
+# ================= Поляната на Топчо =================
+def bloom(x,d,z,k,c):
+    tube([(x,d,z),(x+.05*k,d,z+1.0*k)],.07*k,'#3f9a4a');q=Vector((x+.05*k,d,z+1.15*k))
+    for a in range(6):ball(q+Vector((math.cos(a*math.tau/6)*.34*k,-.05,math.sin(a*math.tau/6)*.34*k)),.24*k,c,s=(1,.5,1))
+    ball(q+Vector((0,-.16*k,0)),.2*k,'#ffc02e' if c!='#ffd23f' else '#ff8a3c')
+def field(cols,n=60,gz=-6):
+    for i in range(n):
+        d=random.uniform(17,46);u=random.random()
+        if .3<u<.7 and d<26:continue
+        bloom(at(u,0,d).x,d,gz,random.uniform(.55,1.15),random.choice(cols))
+def rtree(u,d,k,c,trunk='#8a5a2e'):
+    x=at(u,0,d).x;cone((x,d,-6+1.2*k),.42*k,.3*k,2.6*k,trunk)
+    for a,b,r in ((0,3.6,1.7),(-1.1,2.9,1.15),(1.1,3,1.2),(.3,4.7,1.15)):ball((x+a*k,d,-6+b*k),r*k,c,rough=.8)
+def meadow_0():
+    scene('#3fa9f0','#d8f4d0','#5fc25a',seed=83)
+    cloud(.2,.13,62,1.6);cloud(.78,.2,60,1.3);cloud(.5,.07,66,1.1);hill(.05,58,8,'#6fd068');hill(.95,62,9,'#5fc05c');hill(.5,80,8,'#8adb84')
+    rtree(.08,34,1.25,'#4fb85a');rtree(.93,36,1.3,'#ff9ac0');field(['#ff86c8','#ffd23f','#ffffff','#a98af0'])
+def meadow_1():
+    scene('#2a9ad0','#c8f0f0','#4fb878',seed=89)
+    cloud(.7,.12,62,1.5);cloud(.2,.2,62,1.2);hill(.0,60,8,'#5cc48a');hill(1,64,9,'#4fb47c');rtree(.06,36,1.2,'#3fae7a');rtree(.95,33,1.1,'#5cc48a')
+    ball((0,34,-5.95),6.5,'#3fb0ee',s=(1,.9,.02),rough=.1)
+    for i in range(7):x=random.uniform(-4,4);d=random.uniform(30,38);ball((x,d,-5.8),.7,'#3f9a54',s=(1,.8,.12));(i%2) or ball((x,d-.1,-5.55),.26,'#ff9ac8')
+    field(['#7fd8ff','#ffffff','#ffd23f','#ff86c8'],46)
+def meadow_2():
+    scene('#f0a83a','#fff0c0','#9ac24a',seed=97)
+    ball(at(.72,.14,75),3,'#fff6d0',emit=1.6);hill(.02,56,8,'#b0d058');hill(.98,60,9,'#a4c84e')
+    for u,d,k in ((.13,30,1.3),(.88,32,1.35)):
+        x=at(u,0,d).x
+        for i in range(5):cone((x,d,-5.6+i*.75*k),(1.35-abs(i-1.3)*.22)*k,(1.35-abs(i-1.3)*.22)*k,.78*k,'#f0b040' if i%2 else '#ffc860',bev=.3)
+        ball((x,d-1.3*k,-5.0),.42*k,'#4a2f18',s=(1,.4,1.2))
+    field(['#ffd23f','#ff8a3c','#ffffff','#ffd23f'],64)
+def meadow_3():
+    scene('#5f9ad8','#eaf6ff','#dcecf8',seed=101)
+    cloud(.25,.14,62,1.5,'#f4faff');cloud(.8,.22,62,1.3,'#f4faff')
+    for u,d,h in ((.05,72,14),(.95,76,15),(.42,95,12)):
+        x=at(u,0,d).x;cone((x,d,-6+h/2),h*.7,.02,h,'#8ab0d8',seg=7,bev=0);cone((x,d,-6+h*.8),h*.7*.21,.02,h*.41,'#ffffff',seg=7,bev=0)
+    for u,d,k in ((.1,30,1.3),(.9,31,1.35),(.24,42,1.2),(.77,43,1.2)):
+        x=at(u,0,d).x
+        for i in range(4):cone((x,d,-5+i*1.15*k),(1.7-i*.36)*k,.05,1.7*k,'#4f9ab0');cone((x,d-.03,-4.65+i*1.15*k),(1.25-i*.28)*k,.05,1.15*k,'#ffffff')
+    for i in range(60):ball(at(random.random(),random.random()*.5,random.uniform(25,50)),random.uniform(.05,.13),'#ffffff')
+    field(['#b8dcff','#ffffff','#c8b0ff'],22)
+def meadow_4():
+    scene('#0a0d30','#3f3a80','#1a3a3a',night=True,stars=150,seed=103)
+    ball(at(.74,.13,75),2.6,'#fff4d0',emit=1.3);hill(.03,56,8,'#1f4a48');hill(.97,60,9,'#1c4442');rtree(.08,34,1.25,'#24605a','#3a2a3a');rtree(.93,36,1.3,'#2a5078','#3a2a3a')
+    for i in range(40):ball(at(random.random(),random.uniform(.2,.8),random.uniform(22,45)),random.uniform(.06,.14),'#e8ff80',emit=4)
+    for i in range(30):
+        d=random.uniform(18,42);u=random.random();x=at(u,0,d).x;c=random.choice(['#4affd2','#ff7ae0','#8ab0ff']);k=random.uniform(.5,1);tube([(x,d,-6),(x,d,-6+.8*k)],.12*k,'#cfe0ff');ball((x,d,-6+.95*k),.5*k,c,s=(1,1,.6),emit=1.2)
+ALL={f.__name__:f for f in [colors_0,colors_1,colors_2,gravity_0,gravity_1,gravity_2,pairs_0,pairs_1,pairs_2,numbers_0,numbers_1,numbers_2,blocks_0,blocks_1,blocks_2,arrows_0,arrows_1,arrows_2,words_0,words_1,words_2,meadow_0,meadow_1,meadow_2,meadow_3,meadow_4]}
 for n,f in ALL.items():
     if ONLY and n not in ONLY:continue
     f();render(n);print('OK',n,flush=True)
