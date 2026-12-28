@@ -106,8 +106,8 @@ button.main{box-shadow:0 3px 0 #b88a00,0 6px 0 #6d5200,0 10px 12px rgba(0,0,0,.3
 @keyframes mpop{from{opacity:0;transform:translateY(40px) scale(.85)}60%{transform:translateY(-6px) scale(1.02)}}@keyframes msl{from{opacity:0;transform:translateX(-24px)}}.pane:not([hidden]){animation:mpop .42s cubic-bezier(.2,.9,.3,1.2)}.pane .li,.pane .row{animation:msl .35s both}#winp #wm{animation:idle10 1.8s ease-in-out infinite}@keyframes idle10{50%{transform:translateY(-6px) rotate(-3deg)}}.calm .pane,.calm .pane *{animation:none!important}
 </style></head><body><div id="deco" aria-hidden="true"></div><div id="vig" aria-hidden="true"></div><main>
 <div class="row"><button id="prev" aria-label="Предишно ниво">◀</button><button id="lv"></button><button id="next" aria-label="Следващо ниво">▶</button></div>
-<div class="row" id="nav"><button id="wmapb"></button><button id="galb"></button><button id="legq"></button><button id="vib" class="tg"></button><button id="snd" class="tg"></button></div>
-<div class="row" id="bar"><button id="undo"><span>↶</span>Назад</button><button id="reset"><span>⟲</span>Отначало</button><button id="rep" aria-label="Копирай доклад"><span>🐞</span>Доклад</button></div>
+<div class="row" id="nav"><button id="wmapb"></button><button id="vib" class="tg"></button><button id="snd" class="tg"></button></div>
+<div class="row" id="bar"><button id="undo"><span>↶</span>Назад</button><button id="reset"><span>⟲</span>Отначало</button></div>
 <div class="row" id="bon"><button id="bnext"><span>➡️ 1</span>x</button><button id="bend"><span>🏁 1</span>x</button><button id="bten"><span>🔟 1</span>x</button></div>
 <div id="tip"></div><div id="msg"></div><div id="meter"><i id="fill"></i></div>
 <div id="wrap"><svg id="rib" aria-hidden="true"></svg><div id="board"></div>
@@ -119,7 +119,7 @@ button.main{box-shadow:0 3px 0 #b88a00,0 6px 0 #6d5200,0 10px 12px rgba(0,0,0,.3
 <div class="pane" id="wintro" hidden><div id="wiE"></div><h2 id="wiN"></h2><p id="wiD"></p><p id="wiP"></p><div class="row"><button id="wstart" class="main"></button></div></div>
 <div class="pane" id="wmap" hidden><div id="wlist"></div><div class="row"><button id="wmclose"></button></div></div>
 <div class="pane" id="ed" hidden><p id="edt"></p><div class="row" id="eds"></div><div id="edg"></div><div class="row"><button id="edplay" class="main"></button><button id="edcopy"></button></div><div class="row"><button id="edload"></button><button id="edx"></button></div><input id="edin" hidden></div>
-<div class="pane" id="map" hidden><div class="row"><button id="rlx"></button><button id="achb"></button><button id="edb"></button></div><div id="grid"></div><div class="row"><button id="close">Затвори</button></div></div>
+<div class="pane" id="map" hidden><div class="row"><button id="galb"></button><button id="legq"></button><button id="rep" aria-label="Копирай доклад"><span>🐞</span>Доклад</button></div><div class="row"><button id="rlx"></button><button id="achb"></button><button id="edb"></button></div><div id="grid"></div><div class="row"><button id="close">Затвори</button></div></div>
 </div>
 <textarea id="out" readonly></textarea>
 </main>
@@ -239,6 +239,7 @@ function draw(msg,popped){const{s,g,seg}=state(),l=L();const open=l.d!==undefine
   for(const[j,c]of[[i-l.n,"wu"],[i+l.n,"wd"],[i-1,"wl"],[i+1,"wr"]])if(j>=0&&j<l.v.length&&near(i,j)&&wall(i,j)){const b=document.createElement("b");b.className=c;d.appendChild(b)}});
  for(const k in BID){const b=$(BID[k]);b.firstChild.textContent=BI[k]+" "+(relax?"∞":bon[k]);b.classList.toggle("dim",!relax&&!bon[k])}
  ribbon();$("fill").style.width=(solved()?100:s*10)+"%";$("fill").style.background=COL[g%COL.length];
+ $("bon").style.display=!custom&&li<10&&!stars[10]?"none":"";/* трите помощи идват от ниво 11, за да е чист първият екран */
  $("lv").textContent=custom?"☰ ✏️ "+ed("mine"):`☰ ${WORLDS[worldOf(li)].e} ${t("lvl")} ${li+1}${L().h?" ✨":""} ${"★".repeat(stars[li]||0)}${relax?" 😌":""}`;
  $("msg").textContent=msg||(solved()?t("solved"):path.length===TOT()?t("lastSeg"):s?t("sum",s,10-s):t("newSeg"));
  $("undo").disabled=$("reset").disabled=path.length<2;$("prev").disabled=li===0;$("next").disabled=li===LEVELS.length-1}
@@ -337,6 +338,7 @@ for(const k in BID)$(BID[k]).onclick=()=>useBon(k);
 const vtxt=()=>{$("rlx").textContent=t("rlx",relax);$("achb").textContent=t("achb");for(const[id,on,e,o]of[["vib",vib,"📳","📴"],["snd",snd,"🔊","🔇"]]){const b=$(id);b.textContent=on?e:o;b.classList.toggle("off",!on);b.setAttribute("aria-label",t(id,on))}};
 $("vib").onclick=()=>{vib=!vib;save();shareSet();vtxt();buzz(20);note("вибрация "+(vib?"вкл":"изкл"));draw(t("vib",vib))};
 $("snd").onclick=()=>{snd=!snd;save();shareSet();vtxt();note("звук "+(snd?"вкл":"изкл"));if(snd)sfx("seg");draw(t("snd",snd))};
+for(const id of["galb","legq"])$(id).addEventListener("click",()=>{$("map").hidden=true});
 $("lv").onclick=()=>{const g=$("grid");g.innerHTML="";LEVELS.forEach((_,i)=>{const b=document.createElement("button");b.innerHTML=`<span class="ge">${nm(i).e}</span>${i+1}<small>${"★".repeat(stars[i]||0)}</small>`;if(i===li)b.className="main";b.onclick=()=>load(i);g.appendChild(b)});vtxt();$("winp").hidden=$("pick").hidden=true;$("map").hidden=false};
 $("wmapb").onclick=worldMap;$("wmclose").onclick=()=>$("wmap").hidden=true;$("wstart").onclick=()=>$("wintro").hidden=true;
 $("galb").onclick=()=>gallery(true);$("gclose").onclick=()=>$("gal").hidden=true;$("gback").onclick=()=>gallery(false);$("share").onclick=sharePic;
