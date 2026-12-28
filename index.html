@@ -316,7 +316,10 @@ sndIcon();
 function musIcon(){$('mus').classList.toggle('off',SAVE.set.music===false);}
 $('mus').onclick=()=>{SAVE.set.music=SAVE.set.music===false;persist();musIcon();if(SAVE.set.music!==false)tone(HZ(12),.15,'triangle',.08,undefined,1);};
 const vSnd=()=>SAVE.set.vs??1,vMus=()=>SAVE.set.vm??1; /* отделна сила: звуци и музика */
+/* в игра с музика ефектът се закръгля до най-близкия тон от до мажор, за да не фалшивее */
+const inKey=f=>{const n=12*Math.log2(f/261.6);let b=0,e=99;for(let o=-1;o<4;o++)for(const k of [0,2,4,5,7,9,11]){const q=Math.abs(o*12+k-n);if(q<e){e=q;b=o*12+k;}}return 261.6*2**(b/12);};
 function tone(f,d=.1,type='sine',vol=.15,slide,ch){
+  if(ch!==1&&f>180&&f<2500&&state==='play'&&GM&&MUS[GM.id])f=inKey(f);
   if(!sndOn)return;
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
     const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
@@ -1226,18 +1229,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='play'){setPause(!pa
 /* ---- тиха музика по време на игра: b удар, d дължина, r основен тон, m мелодия, l бас, k = с тупкане (бързите игри) ---- */
 let MUSG=null;
 const MUS={
-orbit_:{b:.3,d:1.8,ty:'sine',v:.03,r:220,k:1,m:[0,7,12,14,16,14,12,7,-3,4,9,12,14,12,9,4],l:[0,-3,5,7]},
-colors_:{b:.27,d:1.2,ty:'triangle',v:.024,r:196,k:1,m:[0,4,7,12,7,4,9,7,5,9,12,9,2,5,7,11],l:[0,9,5,7]},
+orbit_:{b:.3,d:1.8,ty:'sine',v:.03,r:261.6,k:1,m:[0,7,12,14,16,14,12,7,-3,4,9,12,14,12,9,4],l:[0,-3,5,7]},
+colors_:{b:.27,d:1.2,ty:'triangle',v:.024,r:261.6,k:1,m:[0,4,7,12,7,4,9,7,5,9,12,9,2,5,7,11],l:[0,9,5,7]},
 gravity_:{b:.235,d:1,ty:'triangle',v:.026,r:220,k:1,m:[0,0,7,3,10,7,3,7,-4,0,8,3,-2,2,10,5],l:[0,0,-4,-2]},
-pairs_:{b:.46,d:2,ty:'sine',v:.026,r:262,m:[7,4,0,4,7,9,7,4,5,9,12,9,7,5,4,2],l:[0,0,5,-5]},
-lights_:{b:.6,d:2.4,ty:'sine',v:.018,r:220,m:[0,7,12,7,4,9,12,9,5,9,14,9,2,7,11,7],l:[0,-3,5,7]},
-numbers_:{b:.44,d:2,ty:'sine',v:.026,r:247,m:[0,4,7,11,9,7,4,2,5,9,12,9,7,4,2,-1],l:[0,-3,5,-5]},
-words_:{b:.6,d:2.4,ty:'sine',v:.024,r:233,m:[0,4,9,7,4,0,-3,0,5,9,12,9,7,4,2,4],l:[0,-3,5,-5]},
-quiz_:{b:.4,d:1.4,ty:'sine',v:.024,r:262,m:[0,7,4,7,0,7,4,7,2,9,5,9,-1,7,2,7],l:[0,0,2,-5]},
-blocks_:{b:.48,d:2,ty:'sine',v:.026,r:233,m:[0,7,9,12,14,12,9,7,5,9,12,16,14,11,7,2],l:[0,-3,5,-5]},
-arrows_:{b:.46,d:1.8,ty:'sine',v:.026,r:247,m:[0,2,4,7,9,7,4,2,0,4,7,12,11,7,4,2],l:[0,-3,-7,-5]},
-volley_:{b:.4,d:1.6,ty:'triangle',v:.02,r:220,m:[0,4,7,4,9,7,4,0,5,9,12,9,7,11,14,11],l:[0,9,5,7]},
-flow_:{b:.42,d:1.8,ty:'sine',v:.024,r:262,m:[0,4,7,12,11,7,4,7,5,9,12,14,12,9,7,2],l:[0,-3,5,-5]}
+pairs_:{b:.46,d:2,ty:'sine',v:.026,r:261.6,m:[7,4,0,4,7,9,7,4,5,9,12,9,7,5,4,2],l:[0,0,5,-5]},
+lights_:{b:.6,d:2.4,ty:'sine',v:.018,r:261.6,m:[0,7,12,7,4,9,12,9,5,9,14,9,2,7,11,7],l:[0,-3,5,7]},
+numbers_:{b:.44,d:2,ty:'sine',v:.026,r:261.6,m:[0,4,7,11,9,7,4,2,5,9,12,9,7,4,2,-1],l:[0,-3,5,-5]},
+words_:{b:.6,d:2.4,ty:'sine',v:.024,r:261.6,m:[0,4,9,7,4,0,-3,0,5,9,12,9,7,4,2,4],l:[0,-3,5,-5]},
+quiz_:{b:.4,d:1.4,ty:'sine',v:.024,r:261.6,m:[0,7,4,7,0,7,4,7,2,9,5,9,-1,7,2,7],l:[0,0,2,-5]},
+blocks_:{b:.48,d:2,ty:'sine',v:.026,r:261.6,m:[0,7,9,12,14,12,9,7,5,9,12,16,14,11,7,2],l:[0,-3,5,-5]},
+arrows_:{b:.46,d:1.8,ty:'sine',v:.026,r:261.6,m:[0,2,4,7,9,7,4,2,0,4,7,12,11,7,4,2],l:[0,-3,-7,-5]},
+volley_:{b:.4,d:1.6,ty:'triangle',v:.02,r:261.6,m:[0,4,7,4,9,7,4,0,5,9,12,9,7,11,14,11],l:[0,9,5,7]},
+flow_:{b:.42,d:1.8,ty:'sine',v:.024,r:261.6,m:[0,4,7,12,11,7,4,7,5,9,12,14,12,9,7,2],l:[0,-3,5,-5]}
 };
 /* ---- бързите игри: след край едно докосване извън бутоните = нов опит ---- */
 const QUICK=['orbit_','rhythm_','colors_','gravity_'];let OVERAT=0;
@@ -1434,7 +1437,7 @@ guard_:['Не пускай Мрачковците до трите къщички
 flow_:['Напълни всички кашони, преди лентата да се напълни.','Докосни епруветка: най-горното топче скача на лентата и само влиза в кашон от своя цвят. Кашонът се пълни с 4, а големият с 6.','Топче без свой кашон остава на лентата и заема място. Над кашона обикновено се вижда кой цвят идва след него. „Върни“ и „+3 места“ помагат, но всяко от двете струва по една звезда. Дъгата влиза във всеки кашон; ако вземе чуждо място, едно топче от този цвят само става дъга. Хванатите за ръце тръгват заедно, а заспалото топче се буди от пълен кашон. Новите неща се обясняват, когато се появят.'],
 volley_:['Изпълни целта на нивото, преди стената да стигне до Топчо.','Влачи пръст нагоре: пунктирът показва накъде ще полетят топчетата. Пусни за залп. Върнеш ли пръста под Топчо, залпът се отказва.','Числото е колко удара издържа тухлата. След всеки залп стената слиза с един ред. Зеленото + дава още топче, лилавото стреля по цял ред или колона. Новите тухли се обясняват, когато се появят.'],
 arrows_:['Изведи всички стрелки от дъската.','Докосни стрелка и тя тръгва натам, накъдето гледа главата ѝ.','Ако друга стрелка ѝ пречи, губиш живот. Имаш 3; дъска без грешка връща един. Веднъж на игра има подсказка 💡.'],
-orbit_:['Прескачай от планета на планета колкото можеш по-далеч.','Докосни, когато линията стане зелена.','Попадение близо до центъра дава повече точки. По пътя има щит 🛡 и забавяне ⏱.'],
+orbit_:['Прескачай от планета на планета колкото можеш по-далеч.','Докосни, когато линията стане дебела и пише „СЕГА!“.','Попадение близо до центъра дава повече точки. По пътя има щит 🛡 и забавяне ⏱.'],
 rhythm_:['Уцелвай плочките в ритъм и пази животите си.','Докосни колоната, когато плочката стигне линията. Дългите плочки задръж.','Поредни попадения качват множителя. „Тренировка“ е без загуба на животи.'],
 colors_:['Мини през колкото можеш повече врати.','Плъзгай, за да се движиш. Избери цвета от бутоните долу или с кратко докосване.','На всеки 10 врати получаваш помощник горе: магнит, щит или забавяне. Докосни го, за да го ползваш.'],
 gravity_:['Бягай колкото можеш по-далеч и стигай нови светове.','Докосни, за да обърнеш гравитацията и да избегнеш пречките.','Монетите се събират по пътя. „Тренировка“ е за упражнение.'],
@@ -1455,7 +1458,7 @@ guard_:['Keep the gloomies away from the three houses.','Topcho fires by himself
 flow_:['Fill every crate before the belt fills up.','Tap a tube: the top ball hops onto the belt and enters a crate of its color by itself. A crate takes 4, a big one 6.','A ball with no crate stays on the belt and takes up room. The color above a crate shows what comes next. “Undo” and “+3 room” help, but each of the two costs one star. A rainbow ball fits any crate; if it takes a spot, one ball of that color turns into a rainbow. Balls holding hands go together, and a full crate wakes a sleeping one. New things are explained when they first appear.'],
 volley_:['Meet the level goal before the wall reaches Topcho.','Drag up: the dots show where the balls will fly. Let go to fire. Move back below Topcho to cancel.','The number is how many hits a brick takes. After every volley the wall moves down a row. Green + gives one more ball, purple hits a whole row or column. New bricks are explained when they first appear.'],
 arrows_:['Get every arrow off the board.','Tap an arrow and it leaves the way its head is facing.','If another arrow is in the way you lose a life. You have 3; a flawless board gives one back. One hint 💡 per run.'],
-orbit_:['Hop from planet to planet and get as far as you can.','Tap when the line turns thick.','Landing near the centre gives more points. Grab the shield 🛡 and slow-down ⏱ on the way.'],
+orbit_:['Hop from planet to planet and get as far as you can.','Tap when the line turns thick and says “NOW!”.','Landing near the centre gives more points. Grab the shield 🛡 and slow-down ⏱ on the way.'],
 rhythm_:['Hit the tiles in rhythm and keep your lives.','Tap the lane when a tile reaches the line. Hold the long tiles.','Hits in a row raise the multiplier. “Practice” costs no lives.'],
 colors_:['Pass through as many gates as you can.','Swipe to move. Pick a color with the buttons below or with a quick tap.','Every 10 gates you get a helper at the top: magnet, shield or slow-down. Tap it to use it.'],
 gravity_:['Run as far as you can and reach new worlds.','Tap to flip gravity and dodge the obstacles.','Pick up coins on the way. Use “Practice” to train.'],
@@ -1760,10 +1763,10 @@ const TUNES=[
  ['Блатното петле','Frère Jacques','0:1 2:1 4:1 0:1 0:1 2:1 4:1 0:1 4:1 5:1 7:2 4:1 5:1 7:2 7:.5 9:.5 7:.5 5:.5 4:1 0:1 7:.5 9:.5 7:.5 5:.5 4:1 0:1 0:1 -5:1 0:2 0:1 -5:1 0:2','C:8 C:8 C:8 G:2 C:2 G:2 C:2'],
  ['Канкан','Can-Can','0:2 2:.5 5:.5 4:.5 2:.5 7:1 7:1 7:.5 9:.5 4:.5 5:.5 2:1 2:1 2:.5 5:.5 4:.5 2:.5 0:.5 12:.5 11:.5 9:.5 7:.5 5:.5 4:.5 2:.5','C:4 C:4 G:4 C:2 G:2'],
  ['Дзън, дзън','Jingle Bells','4:1 4:1 4:2 4:1 4:1 4:2 4:1 7:1 0:1.5 2:.5 4:4 5:1 5:1 5:1.5 5:.5 5:1 4:1 4:1 4:.5 4:.5 7:1 7:1 5:1 2:1 0:4','C:12 C:4 F:4 C:4 G:4 C:4'],
- ['Приспивна песен','Brahms’ Lullaby','4:.5 4:.5 7:1.5 4:.5 4:1 7:2 4:.5 7:.5 12:1 11:1 9:1 9:1 7:1 2:.5 4:.5 5:1 2:1 2:.5 4:.5 5:2 2:.5 5:.5 11:.5 9:.5 7:1 11:1 12:2','C:7 C:3 F:3 G:6 G:3 C:2'],
+ ['Приспивна песен','Brahms’ Lullaby','4:.5 4:.5 7:1.5 4:.5 4:1 7:2 4:.5 7:.5 12:1 11:1 9:1 9:1 7:1 2:.5 4:.5 5:1 2:1 2:.5 4:.5 5:2 2:.5 5:.5 11:.5 9:.5 7:1 11:1 12:2','C:7 C:3 F:3 G:6 G:3 C:2',1,3,1],
  ['Малка нощна музика','A Little Night Music','7:1.5 2:.5 7:1.5 2:.5 7:.5 2:.5 7:.5 11:.5 14:2 12:1.5 9:.5 12:1.5 9:.5 12:.5 9:.5 6:.5 9:.5 2:2','G:8 D:8'],
- ['За Елиза','Für Elise','16:.5 15:.5 16:.5 15:.5 16:.5 11:.5 14:.5 12:.5 9:1.5 0:.5 4:.5 9:.5 11:1.5 4:.5 8:.5 11:.5 12:1.5 4:.5 16:.5 15:.5 16:.5 15:.5 16:.5 11:.5 14:.5 12:.5 9:1.5 0:.5 4:.5 9:.5 11:1.5 4:.5 12:.5 11:.5 9:2','Am:4 Am:3 E:3 Am:6 Am:3 E:3 Am:2']
-].map(([bg,en,n,c])=>({n:[bg,en],m:n.split(' ').map(q=>q.split(':').map(Number)),c:c.split(' ').map(q=>{const [k,d]=q.split(':');return [({C:0,F:5,G:-5,D:2,E:-8,Am:-3})[k],k==='Am'?3:4,+d];})}));
+ ['За Елиза','Für Elise','16:.5 15:.5 16:.5 15:.5 16:.5 11:.5 14:.5 12:.5 9:1.5 0:.5 4:.5 9:.5 11:1.5 4:.5 8:.5 11:.5 12:1.5 4:.5 16:.5 15:.5 16:.5 15:.5 16:.5 11:.5 14:.5 12:.5 9:1.5 0:.5 4:.5 9:.5 11:1.5 4:.5 12:.5 11:.5 9:2','Am:4 Am:1.5 E:1.5 Am:4.5 Am:1.5 E:1.5 Am:2',.5,3,1]
+].map(([bg,en,n,c,u=1,bar=2,up=0])=>({u,bar,up,n:[bg,en],m:n.split(' ').map(q=>q.split(':').map(Number)),c:c.split(' ').map(q=>{const [k,d]=q.split(':');return [({C:0,F:5,G:-5,D:2,E:-8,Am:-3})[k],k==='Am'?3:4,+d];})}));
 const hz=n=>261.6*2**(n/12);
 let tune=TUNES[0],band=[],bandI=0;
 const SONGS=[
@@ -1788,8 +1791,8 @@ function gen(){
         const hold=d>=2&&rnd()<song.hold*5?(d-.75)*BEAT:0;arr.push({lane:L,t,hold,st:0,f:hz(n)});last=hold?b+d-.75:b;
         if(!hold&&d>=1&&rnd()<song.dbl)arr.push({lane:(L+1+Math.floor(rnd()*2))%3,t,hold:0,st:0,f:hz(n+4)});}
       else band.push([t,hz(n),d*BEAT*.9,'triangle',.1]);
-      band.push([t,hz(n),d*BEAT*.8,'sine',.035]);b+=d;}
-    for(const [r0,th,d] of tune.c){for(let q=0;q<d;q++){const t=LEAD+(cb+q)*BEAT;if(q%2===0)band.push([t,hz(r0-12),BEAT*1.5,'sine',.16]);else for(const k of [0,th,7])band.push([t,hz(r0+k),BEAT*.6,'sine',.035]);}cb+=d;}
+      band.push([t,hz(n),d*BEAT*.8,'sine',.022]);b+=d;}
+    for(const [r0,th,d] of tune.c){for(let q=0;q<d;q+=tune.u){const t=LEAD+(cb+q)*BEAT,at=Math.round((cb-b0+q-tune.up)/tune.u);if(at<0)continue;if(at%tune.bar===0)band.push([t,hz(r0-12),BEAT*1.5,'sine',.16]);else for(const k of [0,th,7])band.push([t,hz(r0+k),BEAT*.6,'sine',.035]);}cb+=d;}
   }
   band.sort((p,q)=>p[0]-q[0]);return arr;
 }
@@ -1818,7 +1821,7 @@ function onDown(x){
   stat('hits',1);
   const f=b.f;tone(f,Math.min(.45,BEAT*.7),SK().w,.22);if(perfect)tone(f*2,.22,'sine',.09);buzz(perfect?18:10);
   /* по-дълга поредица = по-богат звук: бас, после квинта, после октава */
-  if(combo>=10)tone(f/2,.32,'sine',.11);if(combo>=20)tone(f*1.5,.22,'triangle',.06);if(combo>=30)setTimeout(()=>tone(f*2,.16,'sine',.06),70);
+  if(combo>=10)tone(f/2,.32,'sine',.11);if(combo>=20)tone(f*2,.22,'triangle',.05);if(combo>=30)setTimeout(()=>tone(f*2,.16,'sine',.06),70);
   beam[lane]=perfect?1:.7;comboPop=1;
   ring(laneX(lane),HITY(),perfect?'#ffd23f':c_(lane),24,perfect?78:54);
   if(perfect)burst(laneX(lane),HITY(),'#ffffff',6,220);
@@ -2021,7 +2024,7 @@ function update(dt){
       const pts=mult()*(w.type==='g'?2:1);score+=pts;
       if(w.type==='g'){stat('gold',1);addCoin(1);popText(px,py-30,'+'+pts+' ★','#ffd23f',24);burst(px,py,'#ffd23f',14,170);}
       else if(streak%5===0){popText(px,py-30,'Серия ×'+mult(),'#fff',22);ring(px,py,'#fff',10,80);}
-      tone(392*2**([0,2,4,7,9,12,14,16,19,21,24][Math.min(streak,10)]/12),.16,'triangle',.13);
+      tone(392*2**([0,4,7,12,9,7,4,2][streak%8]/12),.16,'triangle',.13);
       if(wn%10===0&&inv.length<3){const k='mst'[Math.floor(Math.random()*3)];inv.push(k);popText(200,V.H*.3,'Нов помощник!','#5dff9a',24);tone(700,.15,'triangle',.18,1100);}
     }
   }
@@ -2100,7 +2103,7 @@ const WP=450,worldOf=s=>Math.min(3,Math.floor(s/WP));
 function unlocked(i){return i===4||i<=store.get('maxWorld',0);}
 function init(){
   practice=(LEVEL===4);const start=(LEVEL>=0&&LEVEL<4)?LEVEL:0;
-  g=1;ry=FL()-RS;vy=0;obs=[];items=[];dist=start*WP*20;speed=210;gap=260;hearts=PLV<0||DAYRUN?0:PLV<34?3:2;score=Math.floor(dist/20);ang=0;ptr=[];
+  g=1;ry=FL()-RS;vy=0;obs=[];items=[];dist=start*WP*20;speed=210;gap=260;hearts=PLV<0||DAYRUN?0:PLV<34?2:1;score=Math.floor(dist/20);ang=0;ptr=[];
   world=worldOf(score);ghostRec=[];ghostBest=(LEVEL===0&&!DAYRUN)?store.get('ghost'+byDif('0','','2'),null):null;
   rnd=DAYRUN?dayRnd():Math.random;laid=gap;route=[];runT=0;sq=0;invT=0;grounded=true;recShown=false;flash=0;dead=0;side=-1;
 }
@@ -2151,7 +2154,7 @@ function update(dt){
   /* падане: героят отскача и се премята, после идва краят */
   if(dead){dead-=dt;vy+=g*1600*dt;ry+=vy*dt;ang+=dt*9;if(dead<=0){dead=0;log('край бегач '+score);gameOver(score);}return;}
   runT+=dt;if(invT>0)invT-=dt;if(sq>0)sq-=dt;
-  speed=(225+Math.min(score*0.14,180)+(DAYRUN?0:Math.max(0,PLV)*.4))*byDif(.8,1,1.2);
+  speed=(225+Math.min(score*0.14,180)+(DAYRUN?0:Math.max(0,PLV)*.8))*byDif(.8,1,1.2);
   vy+=g*GR*dt;ry+=vy*dt;
   const was=grounded;grounded=false;
   if(g>0&&ry+RS>=FL()){ry=FL()-RS;vy=0;grounded=true;}
