@@ -72,7 +72,7 @@ textarea{width:100%;height:110px;font-size:11px;border-radius:10px;border:0;padd
 
 /* прозорците изскачат живо */
 @keyframes mpop{from{opacity:0;transform:translateY(40px) scale(.85)}60%{transform:translateY(-6px) scale(1.02)}}@keyframes msl{from{opacity:0;transform:translateX(-24px)}}.modal.on{animation:mfade .2s}@keyframes mfade{from{opacity:0}}.modal.on .box{animation:mpop .42s cubic-bezier(.2,.9,.3,1.2);border:2px solid #ffffff33;box-shadow:0 18px 50px #0007}.calm .modal,.calm .modal .box{animation:none!important}
-</style></head><body>
+#more summary{list-style:none;text-align:center;font-size:26px;line-height:34px;cursor:pointer;opacity:.8}</style></head><body>
 
 <div id="app">
  <section class="screen on" id="home">
@@ -82,10 +82,10 @@ textarea{width:100%;height:110px;font-size:11px;border-radius:10px;border:0;padd
   <button class="big" id="play"></button>
   <button class="prize" id="homePrize"></button>
   <button id="daily"></button>
-  <button id="bWorlds" data-t="newWorlds"></button>
   <div class="row"><button class="grow" id="bLevels" data-t="levels"></button><button class="grow" id="bHow" data-t="how"></button></div>
+  <details id="more"><summary>⋯</summary><button id="bWorlds" data-t="newWorlds" style="width:100%"></button>
   <div class="row"><button class="grow" id="bSkins"></button><button class="grow" id="bCal" data-t="cal"></button></div>
-  <div class="row"><button class="grow" id="bLang"></button><button class="grow" id="bSound"></button><button class="grow" id="bSet" data-t="diag"></button></div>
+  <div class="row"><button class="grow" id="bLang"></button><button class="grow" id="bSound"></button><button class="grow" id="bSet" data-t="diag"></button></div></details>
  </section>
  <section class="screen" id="list"><div class="row"><button class="back">‹</button><h2 class="grow" id="world"></h2><button id="prevP">◀</button><button id="nextP">▶</button></div><div id="levels"></div></section>
  <section class="screen" id="packs"><div class="row"><button class="back">‹</button><h2 class="grow" data-t="newWorlds"></h2></div><div id="packList"></div></section>
@@ -182,7 +182,7 @@ let curW=-1;function theme(w){if(w===curW)return;curW=w;const c=WORLDS[w],s=docu
  document.body.classList.toggle('night',w===3);s.setProperty('--pic','url(img/w/'+['friends_0','numbers_0','volley_1','lights_1'][w]+'.webp)');
  document.querySelectorAll('.amb').forEach(e=>e.remove());for(let k=0;k<12;k++){const e=document.createElement('i');e.className='amb';e.style.cssText='left:'+(k*8.3+3)+'vw;background:'+c[5]+';animation-duration:'+(9+k%5*2)+'s;animation-delay:-'+k*1.7+'s';document.body.appendChild(e)}}
 const totalStars=()=>Object.values(SAVE.done).reduce((a,b)=>a+b,0)+Object.keys(SAVE.days).length;
-const app=()=>{try{return JSON.parse(localStorage.getItem('mg_save'))||{}}catch(e){return {}}},points=()=>app().coins||0;
+const app=()=>{try{return JSON.parse(localStorage.getItem('mg_save'))||{}}catch(e){return {}}},won=()=>{const m=app(),v=Object.values(SAVE.done).reduce((a,b)=>a+(+b||0),0)+Object.keys(SAVE.days||{}).length;return Math.max(0,v-((m.st||{}).frpaid||0))*2;},points=()=>(app().coins||0)+won();
 const pay=p=>{const m=app();m.coins=(m.coins||0)-p;m.st=m.st||{};m.st.bought=(m.st.bought||0)+1;localStorage.setItem('mg_save',JSON.stringify(m));if(parent!==window)parent.postMessage({mgPaid:p},'*')};
 // стар запис: каквото е било отключено със звезди, остава купено
 if(!SAVE.own){SAVE.own=[0]}
