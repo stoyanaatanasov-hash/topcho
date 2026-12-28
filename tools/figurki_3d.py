@@ -1,7 +1,6 @@
-# Фигурки за „Поляната“, „Тълпата“ и „Пази пътя“ (img/a.webp) и трите шапки (H1-H3). Ползване: python3 figurki_3d.py ИЗХОДНА_ПАПКА [имена...]
 import bpy,bmesh,math,sys
-OUT_=sys.argv[1];SEL=sys.argv[2:]
-exec(open(__file__.replace('figurki','fonove')).read().split('# ---- камера')[0].replace('OUT=sys.argv[1];ONLY=sys.argv[2:]',''))
+SEL=sys.argv[1:]
+exec(open('/home/claude/topcho/tools/fonove_3d.py').read().split('# ---- камера')[0].replace('OUT=sys.argv[1];ONLY=sys.argv[2:]',''))
 R=math.radians
 def scene(k=3.2,cz=1.3,px=360,night=0):
     bpy.ops.wm.read_factory_settings(use_empty=True);MATS.clear();random.seed(4)
@@ -165,12 +164,37 @@ def knight():
     mesh(dome,mat('#c3cee2',.25,0,.55),(0,0,.1),(1.04,1.04,.92));cone((0,0,.1),1.12,1.1,.2,'#ffcf3a',bev=.06,metal=.4)
     mesh(dome,mat('#aab6cf',.25,0,.55),(0,-.02,.1),(.12,1.07,.98));ball((0,-1.06,.2),.13,'#ff4d6a')
     tube([(.0,-.1,1.0),(.05,0,1.3),(-.2,.1,1.52),(-.6,.2,1.5),(-.95,.25,1.2)],.24,'#ff4d6a',taper=True)
+def sheep(w,sk):
+    for q in((-.6,-.25),(-.25,-.4),(.35,-.4),(.65,-.25)):cone((q[0],q[1],.3),.13,.11,.6,sk)
+    random.seed(3);ball((0,0,1.15),.8,w,(1.25,.9,.9),rough=.9)
+    for i in range(34):
+        a=random.random()*math.tau;b=random.uniform(-.7,1.4);ball((math.cos(a)*math.cos(b)*.95,math.sin(a)*math.cos(b)*.66,1.15+math.sin(b)*.68),random.uniform(.27,.36),w,rough=.9)
+    ball((1.05,-.45,1.45),.46,sk,(1,.9,1.05));[ball((1.05+x,-.42,1.88+z),.2,w,rough=.9) for x,z in((-.2,0),(.08,.08),(.3,-.02))]
+    for q in(-1,1):
+        ball((1.05+q*.5,-.35,1.55),.17,sk,(1.5,.6,.7));ball((1.08+q*.18,-.83,1.5),.12,'#ffffff',(1,.5,1.1));ball((1.1+q*.18,-.9,1.49),.065,'#1c1236',(1,.5,1.1))
+    ball((1.1,-.9,1.3),.06,'#ff9ab8')
+def duck(c,c2):
+    ball((-.1,0,.62),.82,c,(1.3,.95,.75));ball((-1.0,0,.95),.36,c,(1.2,.8,.8));ball((.72,-.1,1.35),.56,c);ball((-.15,-.62,.72),.5,c2,(1.25,.35,.7));ball((1.3,-.25,1.25),.24,'#ff9a2e',(1.35,.9,.45))
+    for q in(-.05,.36):ball((.72+q,-.58,1.48),.13,'#ffffff',(1,.5,1.1));ball((.75+q,-.65,1.47),.07,'#1c1236',(1,.5,1.1))
+    tube([(.6,0,1.85),(.5,0,2.1),(.7,0,2.15)],.09,c,taper=True)
+def bucket():
+    cone((0,0,.62),1.02,.78,1.05,'#ff6b6b',bev=.05);cone((0,0,.12),1.14,1.1,.18,'#ffd23f',bev=.06);cone((0,0,1.16),.8,.8,.1,'#ffd23f',bev=.04)
+    for a in range(5):
+        t=a*math.tau/5+math.pi/2;ball((math.cos(t)*.2,-.93,.62+math.sin(t)*.2),.15,'#ffffff',(1,.4,1))
+    ball((0,-.96,.62),.14,'#ffffff',(1,.4,1))
+def nightcap():
+    cone((0,0,.12),1.1,1.06,.3,'#ffffff',bev=.12,rough=.9);P=[(0,0,.3),(.02,0,.75),(.15,0,1.12),(.38,0,1.34),(.68,0,1.28),(.86,0,.98)]
+    for i in range(len(P)-1):
+        for u in range(6):
+            t=u/6;q=(i+t)/(len(P)-1);x=P[i][0]+(P[i+1][0]-P[i][0])*t;z=P[i][2]+(P[i+1][2]-P[i][2])*t;ball((x,0,z),.98*(1-q)**.8+.1,'#5a6ad8' if int(q*9)%2 else '#8fa0ff',(1,1,.6 if q<.3 else .9),rough=.8)
+    ball((.92,0,.8),.25,'#ffffff',rough=.9)
 N='#3a2468'
 J={'sn':(snail,4.7,1.25,260,0),'be':(bee,3.2,1.4,200,0),
 'm2':(lambda:imp2('#f0713a','#ffd0a0','#7a2a10',2),3.3,1.4,240,1),'m3':(twins,3.1,1.1,260,1),'m4':(lambda:imp2('#4a6ad0','#a9c0f5','#1f2f70',4),3.3,1.35,280,1),'m5':(lambda:imp2('#1f9aa8','#a0f0ea','#0d4a55',5),3.5,1.5,280,1),
 'b2':(lambda:imp('#1f7a8a','#8fe0d8',0,5,feet='#0d3a48'),3.5,1.45,380,1),'b3':(lambda:imp('#c2702a','#ffd59a',0,5,feet='#5a2a10'),3.5,1.45,380,1),'b4':(lambda:imp('#4a78d8','#d0e6ff',0,5,feet='#1f3a80'),3.5,1.45,380,1),'b5':(lambda:imp('#6a2ac0','#e0a0ff',0,5,feet='#2a0f5a'),3.5,1.45,380,1),
 'pa':(palmt,3.4,1.5,280,1),'ka':(lambda:cactus('#3f8f5a'),3.2,1.35,240,1),'ts':(snowtree,3.4,1.55,280,1),'cy':(lambda:crystal('#5fd8ff'),2.9,1.15,220,1),'cp':(lambda:crystal('#d070ff'),2.9,1.15,220,1),
 'lo':(lambda:lolly('#ff6fa8','#ffffff'),3.1,1.4,220,0),'do':(donut,2.9,1.2,220,0),'tg':(lambda:gtree('#4cbf5a','#6fdc6a'),3.2,1.45,260,0),'pl':(lambda:planet('#ff8a5c','#ffc39a'),3.4,1.3,240,0),'pq':(lambda:planet('#6a8bff','#b9c8ff'),3.4,1.3,240,0),'ro':(rocket,3.2,1.5,220,0),'H1':(wreath,3,.55,480,0),'H2':(propel,3,.55,480,0),'H3':(knight,3,.55,480,0)}
+J.update({'o1':(lambda:sheep('#ffffff','#4a4258'),3.6,1.15,220,0),'o2':(lambda:sheep('#5a5078','#2a2440'),3.6,1.15,220,0),'d1':(lambda:duck('#ffd84a','#ffc02e'),3.6,1.1,220,0),'d2':(lambda:duck('#7ac8f0','#4fa8dc'),3.6,1.1,220,0),'H4':(bucket,3,.55,480,0),'H5':(nightcap,3,.55,480,0)})
 for n,(f,k,cz,px,ni) in J.items():
     if SEL and n not in SEL:continue
-    scene(k,cz,px,ni);f();bpy.context.scene.render.filepath=f'{OUT_}/{n}.png';bpy.ops.render.render(write_still=True)
+    scene(k,cz,px,ni);f();bpy.context.scene.render.filepath=f'/home/claude/build/art/{n}.png';bpy.ops.render.render(write_still=True)

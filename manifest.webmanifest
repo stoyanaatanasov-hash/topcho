@@ -1,7 +1,7 @@
 {
   "name": "Topcho's Quest",
   "short_name": "Topcho",
-  "description": "18 кратки игри с Топчо – 18 short games with Topcho",
+  "description": "20 кратки игри с Топчо – 20 short games with Topcho",
   "lang": "bg",
   "start_url": "./index.html",
   "scope": "./",
