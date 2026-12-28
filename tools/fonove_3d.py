@@ -450,7 +450,51 @@ def meadow_4():
     for i in range(40):ball(at(random.random(),random.uniform(.2,.8),random.uniform(22,45)),random.uniform(.06,.14),'#e8ff80',emit=4)
     for i in range(30):
         d=random.uniform(18,42);u=random.random();x=at(u,0,d).x;c=random.choice(['#4affd2','#ff7ae0','#8ab0ff']);k=random.uniform(.5,1);tube([(x,d,-6),(x,d,-6+.8*k)],.12*k,'#cfe0ff');ball((x,d,-6+.95*k),.5*k,c,s=(1,1,.6),emit=1.2)
-ALL={f.__name__:f for f in [colors_0,colors_1,colors_2,gravity_0,gravity_1,gravity_2,pairs_0,pairs_1,pairs_2,numbers_0,numbers_1,numbers_2,blocks_0,blocks_1,blocks_2,arrows_0,arrows_1,arrows_2,words_0,words_1,words_2,meadow_0,meadow_1,meadow_2,meadow_3,meadow_4]}
+def cactus(x,y,z,k,c='#3fa864'):
+    tube([(x,y,z),(x,y,z+3.4*k)],.52*k,c);ball((x,y,z+3.4*k),.52*k,c)
+    for sx,h in ((-1,1.3),(1,1.8)):tube([(x,y,z+h*k),(x+sx*.7*k,y,z+h*k),(x+sx*1.05*k,y,z+(h+.25)*k),(x+sx*1.1*k,y,z+(h+1.1)*k)],.32*k,c);ball((x+sx*1.1*k,y,z+(h+1.1)*k),.32*k,c)
+    ball((x,y-.1,z+3.95*k),.3*k,'#ff86b8')
+def crystal(x,y,z,k,c):
+    for a,h in ((-.35,1.6),(0,2.5),(.4,1.8)):
+        o=cone((x+a*1.6*k,y,z+h*.45*k),.38*k,.3*k,h*k,c,rot=(0,a,0),seg=6,bev=.03,emit=.35,rough=.15);cone((x+a*1.6*k+math.sin(a)*h*.68*k,y,z+h*.45*k+math.cos(a)*h*.68*k),.3*k,.01,h*.36*k,c,rot=(0,a,0),seg=6,bev=.02,emit=.35,rough=.15)
+def sand_0():
+    global HOR;HOR=0.33;scene('#2f9fe0','#d8f4ff','#ffce7a',seed=111)
+    ball(at(.76,.17,75),2.7,'#fff0a0',emit=1.5);cloud(.2,.16,62,1.5);cloud(.6,.22,64,1.0);box((0,96,-5.9),(170,62,.2),'#2fa8d8',bev=0,rough=.15);box((0,64.6,-5.85),(170,1.2,.2),'#f4fcff',bev=0)
+    palm(at(.08,0,34).x,34,-6,8.5);palm(at(.95,0,44).x,44,-6,8)
+    x=at(.7,0,40).x
+    for dx,h,r in ((-2.2,2.6,.95),(0,3.8,1.15),(2.2,2.6,.95)):cone((x+dx,40,-6+h/2),r*1.08,r,h,'#e8b45c',rough=.8);cone((x+dx,40,-6+h+.75),r*1.25,.02,1.5,'#ff6b6b' if dx else '#ffcf4a')
+    box((x,39.6,-5.2),(4.4,1.2,1.6),'#e0a850',rough=.8);ball((x,38.95,-5.4),.5,'#8a5a2a',s=(1,.2,1.2))
+    for u,d,c in ((.06,17,'#ff8a5c'),(.93,16,'#ff86c8')):
+        q=at(u,0,d)
+        for a in range(5):an=a*math.tau/5+.3;tube([(q.x,d,-5.75),(q.x+math.cos(an)*.62,d+math.sin(an)*.62,-5.8)],.2,c,taper=True)
+def sand_1():
+    global HOR;HOR=0.33;scene('#ff9a4a','#fff0c8','#eebc72',seed=113)
+    ball(at(.3,.19,78),3.4,'#fff4c8',emit=1.5);hill(.05,60,13,'#e8a860');hill(.95,64,15,'#dc9850');hill(.45,80,14,'#f0b870')
+    for u,d,h in ((.68,72,9),(.86,82,7)):cone((at(u,0,d).x,d,-6+h/2),h*.78,.02,h,'#e8b060',rot=(0,0,.6),seg=4,bev=.05,rough=.8)
+    cactus(at(.12,0,34).x,34,-6,1.5);cactus(at(.92,0,38).x,38,-6,1.25)
+    for u,d,r in ((.3,40,.8),(.05,17,.6),(.95,18,.75)):ball((at(u,0,d).x,d,-5.8),r,'#b8794a',s=(1.3,1,.8),rough=.8)
+def sand_2():
+    global HOR;HOR=0.33;scene('#241850','#7a5ac0','#5a4a90',night=True,seed=117)
+    for i in range(11):
+        u=i/10;d=random.uniform(34,44);h=random.uniform(4,8)*(1.25-abs(u-.5)*-.6);p=at(u,.04,d);cone((p.x,d,p.z-h/2+3),1.5,.05,h,'#4c3c86',rot=(math.pi,0,0),rough=.7)
+    for u in (-.02,1.02):cone((at(u,0,36).x,36,1),3.4,2.4,16,'#46387c',rough=.7)
+    for u,d,k,c in ((.13,30,1.25,'#5fe0ff'),(.88,32,1.3,'#ff8ad8'),(.33,46,1.1,'#a88aff'),(.68,48,1.2,'#5fffc8'),(.06,17,.5,'#ffcf4a'),(.95,17,.5,'#5fe0ff')):crystal(at(u,0,d).x,d,-6,k,c)
+    for i in range(22):ball(at(random.random(),random.uniform(.12,.45),random.uniform(25,33)),random.uniform(.04,.09),'#ffe8a0',emit=4)
+def sand_3():
+    global HOR;HOR=0.39;scene('#4a1838','#ff9a4a','#6a3a3a',seed=119)
+    d=66;cone((at(.5,0,d).x,d,.6),12,4,14,'#7a4038',seg=48,rough=.8);cone((at(.5,0,d).x,d,7.4),4.05,3.7,.7,'#ffb03a',emit=2,seg=48)
+    for x0,l in ((-2.6,7),(.4,10),(2.9,5.5)):tube([(x0+math.sin(i*.9)*.35+(x0*.55)*(i*l/10/7),d-3.9-(i*l/10)*.62,7.2-i*l/10) for i in range(11)],.42,'#ff8a2a',emit=1.8)
+    for dx,dz,r in ((0,10,2),(1.8,12,2.4),(-.8,13.6,2.2),(1.2,15.6,1.9)):ball((dx,d,dz),r,'#8a6a80',rough=.9)
+    for i in range(16):a=random.uniform(.4,2.7);r=random.uniform(3,7);ball((math.cos(a)*r,d-3,8+math.sin(a)*r*.8),random.uniform(.12,.3),'#ffc84a',emit=3)
+    for u,dd,r in ((.06,34,1.9),(.95,36,2.2),(.17,42,1.4),(.05,17,.6),(.95,17,.7)):ball((at(u,0,dd).x,dd,-5.7),r,'#54303a',s=(1.2,1,.9),rough=.8)
+def sand_4():
+    global HOR;HOR=0.33;scene('#0c0a34','#5a3aa8','#8f98cc',night=True,stars=170,seed=123)
+    p=at(.76,.2,70);ball(p,3.2,'#ff9a6a');o=mesh(lambda b:bmesh.ops.create_cone(b,cap_ends=False,segments=64,radius1=5.4,radius2=4.2,depth=.02),mat('#ffd890'),p,rot=(math.radians(70),math.radians(18),0),smooth=False)
+    ball(at(.2,.15,75),1.9,'#5fd0e8');ball(at(.42,.3,80),1.1,'#d08aff')
+    x=at(.12,0,36).x;cone((x,36,-3),.95,.95,3.6,'#f4f6ff');cone((x,36,-.4),.97,.02,1.7,'#ff6b6b');ball((x,35.1,-2.5),.42,'#5fd0ff',s=(1,.4,1),rough=.1)
+    for s in (-1,1):box((x+s*1.05,36,-4.5),(.5,.9,1.4),'#ff6b6b')
+    for u,d,r in ((.9,40,2),(.72,52,2.4),(.33,50,1.6),(.05,17,.55),(.95,17,.65)):q=at(u,0,d);cone((q.x,d,-5.95),r,r*.72,.7,'#a8b0e0',rough=.8);ball((q.x,d,-5.62),r*.66,'#6a72ac',s=(1,1,.1),rough=.8)
+ALL={f.__name__:f for f in [colors_0,colors_1,colors_2,gravity_0,gravity_1,gravity_2,pairs_0,pairs_1,pairs_2,numbers_0,numbers_1,numbers_2,blocks_0,blocks_1,blocks_2,arrows_0,arrows_1,arrows_2,words_0,words_1,words_2,meadow_0,meadow_1,meadow_2,meadow_3,meadow_4,sand_0,sand_1,sand_2,sand_3,sand_4]}
 for n,f in ALL.items():
     if ONLY and n not in ONLY:continue
     f();render(n);print('OK',n,flush=True)
