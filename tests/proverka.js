@@ -47,8 +47,8 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
       if(g.ext){const f=p.frames().find(f=>f!==p.mainFrame());ok(f&&await f.evaluate(()=>document.body.innerText.length>40),g.id+' не се отвори');
         if(lang==='en'&&f)ok(!/[а-я]/i.test((await f.evaluate(()=>document.body.innerText))),g.id+' има български текст');
         await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});
-        ok(await p.isVisible('#gname')&&await p.isVisible('#pz')===(g.id==='path10_'),g.id+' няма общата горна лента');
-        await p.click('#back');if(g.id==='path10_'){ok(await p.isVisible('#pause'),g.id+' „← Игри“ не пита с пауза');await p.click('#pout');}}
+        ok(await p.isVisible('#gname')&&await p.isVisible('#pz'),g.id+' няма общата горна лента');
+        await p.click('#back');ok(await p.isVisible('#pause'),g.id+' „← Игри“ не пита с пауза');await p.click('#pout');}
       else{ok(await p.evaluate(()=>state)==='play',g.id+' не тръгва');
         ok(await p.evaluate(()=>{const d=ctx.getImageData(0,0,cv.width,cv.height).data,s=new Set();for(let i=0;i<d.length;i+=4004)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);return s.size;})>12,g.id+' празен екран');
         await play(p,2600);await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});
@@ -92,6 +92,17 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     ok(await p.evaluate(()=>$('hud').getBoundingClientRect().bottom<=EXT.getBoundingClientRect().top),'долният ред на лентата се крие зад играта');
     await p.click('#pz');await p.click('#pmenu');await wait(200);ok(await fr().isVisible('#home')&&!await p.isVisible('#pz')&&!(await hud()).trim(),'Приятели: „Нива и режими“ не връща в менюто');
     await clean(p,'грешка в общата лента');await p.context().close();}
+
+  console.log('ПЪРВИТЕ 30 СЕКУНДИ');{const p=await phone({set:{lang:'bg',snd:false}}),E=q=>p.evaluate(q=>G.__e(q),q),fr=()=>p.frames().find(f=>f!==p.mainFrame());await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
+    await p.evaluate(()=>playGame('rhythm_'));await wait(7000);ok(await E('lives')===10&&await E('!!ask'),'Пулс: не чака първото докосване');await E('onDown(laneX(ask.lane))');await wait(300);ok(await E('hits')===1&&!await E('!!ask'),'Пулс: не тръгва след докосване');await p.evaluate(()=>leave());await wait(300);
+    await p.evaluate(()=>playGame('gravity_'));await wait(6000);ok(await E('hearts')===2&&await E('held'),'Наопаки: не чака първото докосване');await E('onDown()');await wait(500);ok(await E('hearts')===2&&!await E('held'),'Наопаки: не тръгва след докосване');await p.evaluate(()=>leave());await wait(300);
+    await p.evaluate(()=>playGame('colors_'));const w=await E('(()=>{const o=[];for(let i=0;i<3;i++){addWall();o.push(walls[walls.length-1].seg.filter(v=>v!==9)[0]);}return o})()');ok(w.length===3&&await E('walls.slice(0,2).every(w=>w.seg.includes(0))&&walls[2].seg.includes(1)'),'Хамелеон: първите врати не са с твоя цвят',w);await E('walls[0].passed=walls[1].passed=true');await wait(200);ok(await E('cue')&&await p.evaluate(()=>!!TIP),'Хамелеон: няма съвет при първата смяна на цвят');await p.evaluate(()=>leave());await wait(300);
+    await p.evaluate(()=>playGame('lights_'));await E('lvl=3,next()');ok(await E('ord&&want.length===3'),'Искри: трети кръг не е по ред');await E('show=0');await E('judge(want[1])');ok(await E('lives===2&&got.length===0&&!wrong.length'),'Искри: сбъркан ред не се брои правилно');await E('judge(want[0]),judge(want[1]),judge(want[2])');ok(await E('lvl')===4,'Искри: верният ред не минава кръга');await p.evaluate(()=>leave());await wait(300);
+    await p.evaluate(()=>playGame('path10_'));await wait(900);ok(await fr().evaluate(()=>$('wintro').hidden&&document.querySelectorAll('.c.next').length===1&&+document.querySelector('.c.next').dataset.i===L().s[1]),'Пътека 10: ниво 1 не води');await p.evaluate(()=>leave());await wait(300);
+    await p.evaluate(()=>playGame('friends_'));await wait(900);ok(await fr().evaluate(()=>!!G&&G.tut),'Приятели: новият играч не влиза в урока');await p.evaluate(()=>leave());await wait(400);
+    await p.click('#bSet');await p.evaluate(()=>closeModal());await wait(400);ok(await p.evaluate(()=>!(history.state&&history.state.mg)),'след затворен прозорец „назад“ не прави нищо първия път');
+    await p.click('#bSet');await p.evaluate(()=>{closeModal();playGame('sheep_');});await wait(500);await p.goBack();ok(await p.isVisible('#pause'),'„назад“ в игра не прави пауза');
+    await clean(p,'грешка в първите 30 секунди');await p.context().close();}
 
   console.log('РОБОТИ В ИГРАТА: стигат ли се целите на най-трудните нива');
   for(const id in BOTS){const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
