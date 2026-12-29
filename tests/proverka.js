@@ -85,13 +85,13 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     await p.click('#pgo');await fr().waitForFunction(()=>li===5,null,{timeout:6000}).catch(()=>ok(false,'Пътека 10: след пауза не продължава нататък'));ok(/Ниво 6/.test(await hud()),'Пътека 10: лентата не се обновява',await hud());
     await p.click('#pz');await p.click('#pmenu');ok(await fr().isVisible('#map'),'Пътека 10: „Нива и режими“ не отваря нивата');
     await p.goBack();ok(await p.isVisible('#pause'),'Пътека 10: „назад“ на телефона не прави пауза');await p.click('#pout');ok(await p.isVisible('#hub'),'Пътека 10: не излиза от паузата');await wait(400);
-    await p.evaluate(()=>playGame('friends_'));await wait(900);ok(!await p.isVisible('#pz'),'Приятели: пауза в менюто, където няма ниво');
+    await p.evaluate(()=>playGame('friends_'));await wait(900);await p.click('#pz');ok(await p.isVisible('#pause')&&!await p.isVisible('#prst')&&!await p.isVisible('#pmenu'),'Приятели: паузата в менюто не е наред');await p.click('#pgo');ok(!await p.isVisible('#pause')&&await fr().evaluate(()=>!!document.querySelector('#hero .hero')),'Приятели: в менюто не е истинският Топчо');
     await fr().click('#play');await wait(300);ok(/Ниво 2/.test(await hud())&&await p.isVisible('#pz'),'Приятели: лентата не показва нивото',await hud());
     await fr().evaluate(()=>set(G.sol[0],2));const sec=()=>fr().evaluate(()=>Date.now()-G.t0),t0=await sec();await p.click('#pz');await wait(2500);await p.click('#pgo');ok(await sec()-t0<1500,'Приятели: времето тече на пауза');
     await p.click('#pz');await p.click('#pout');await wait(400);await p.evaluate(()=>playGame('friends_'));await wait(900);await fr().click('#play');ok(await fr().evaluate(()=>G.m[G.sol[0]])===2,'Приятели: нивото не се пази след излизане от паузата');
     await p.click('#pz');await p.click('#prst');ok(await fr().evaluate(()=>foxes().length)===0,'Приятели: „Отначало“ не чисти дъската');
     ok(await p.evaluate(()=>$('hud').getBoundingClientRect().bottom<=EXT.getBoundingClientRect().top),'долният ред на лентата се крие зад играта');
-    await p.click('#pz');await p.click('#pmenu');await wait(200);ok(await fr().isVisible('#home')&&!await p.isVisible('#pz')&&!(await hud()).trim(),'Приятели: „Нива и режими“ не връща в менюто');
+    await p.click('#pz');await p.click('#pmenu');await wait(200);ok(await fr().isVisible('#home')&&!(await hud()).trim(),'Приятели: „Нива и режими“ не връща в менюто');
     await clean(p,'грешка в общата лента');await p.context().close();}
 
   console.log('ПЪРВИТЕ 30 СЕКУНДИ');{const p=await phone({set:{lang:'bg',snd:false}}),E=q=>p.evaluate(q=>G.__e(q),q),fr=()=>p.frames().find(f=>f!==p.mainFrame());await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
@@ -129,6 +129,11 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     await p.context().close();}
 
   console.log('ПОПРАВЕНИ ГРЕШКИ (да не се върнат)');{
+    {const c=await phone({set:{lang:'bg',snd:false},st:{games:5}});// видеокарта, която прескача multiply
+    const v=await c.evaluate(()=>{const G=HTMLCanvasElement.prototype.getContext,F=CanvasRenderingContext2D.prototype.fill;HTMLCanvasElement.prototype.getContext=function(t,o){const x=G.call(this,t,o);x.cpu=!!(o&&o.willReadFrequently);return x;};
+      CanvasRenderingContext2D.prototype.fill=function(...a){if(!this.cpu&&this.globalCompositeOperation==='multiply')return;F.apply(this,a);};
+      SPR.clear();return ['#ff6a4d','#ffcf33'].map(q=>{small(100,100,16,q);const k=[...SPR.keys()].find(k=>k.startsWith('sm'+q)),s=SPR.get(k),d=G.call(s,'2d').getImageData(s.width*.68|0,s.height*.62|0,1,1).data;return d[0]-d[2];});});
+    ok(v.every(x=>x>50),'„Подреди“: жълтите и червените топчета са сиви на някои телефони',v);await c.context().close();}
     let p=await phone({set:{lang:'bg'},st:{games:5},path:{rhythm_:Array(34).fill(1)}});await p.evaluate(()=>playGame('rhythm_'));await wait(12000);await p.click('#wok');await wait(1500);
     ok(await p.evaluate(()=>state)==='play','„Пулс“, нов свят: песента тече зад картичката и нивото се губи');await p.context().close();
     broken='/friends.html';p=await phone({set:{lang:'bg'}},{sw:'allow'});await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:20000}).catch(()=>{});broken=null;await p.goto(url.replace('index','friends'));
