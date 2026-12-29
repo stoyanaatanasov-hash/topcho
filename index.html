@@ -1300,7 +1300,7 @@ function copyText(text){
 $('share').onclick=()=>copyText(SHARE);
 /* ---- моят напредък ---- */
 /* ---- пръст-подсказка при първото влизане: [движение, x, y] в координати на полето ---- */
-const FINGER={meadow_:['swipe',200,.6],crowd_:['swipe',200,.75],guard_:['swipe',200,.75],sheep_:['swipe',200,.8],flow_:['tap',84,.62],volley_:['swipe',200,.6],arrows_:['tap',200,.5],orbit_:['tap',200,.6],rhythm_:['tap',150,.82],colors_:['swipe',200,.7],gravity_:['tap',200,.6],pairs_:['tap',200,.5],lights_:['tap',200,.5],numbers_:['swipe',200,.5],blocks_:['drag',200,.87],words_:['tap',200,.75],quiz_:['tap',200,.72]};
+const FINGER={meadow_:['swipe',200,.6],crowd_:['swipe',200,.75],guard_:['swipe',200,.75],sheep_:['swipe',200,.8],flow_:['tap',84,.62],volley_:['swipe',200,.6],arrows_:['tap',200,.5],orbit_:['tap',200,.6],rhythm_:['tap',150,.82],colors_:['swipe',200,.7],gravity_:['tap',200,.6],pairs_:['tap',200,.5],numbers_:['swipe',200,.5],blocks_:['drag',200,.87],quiz_:['tap',200,.72]};
 let fingerT=0;
 function hideFinger(){clearTimeout(fingerT);const f=$('finger');if(f)f.remove();}
 function showFinger(id){
@@ -1469,18 +1469,18 @@ quiz_:['Answer correctly before time runs out.','Tap one of the 4 answers.','You
 blocks_:['Fit the shapes and clear rows and columns.','Drag a shape from below onto the board. A full row or column disappears.','No timer. Several lines at once and clears in a row score more.'],
 friends_:['Find Topcho’s hidden friends on every board.','Tap once for ✕, twice for a friend. One in each colored meadow, row and column, and they never touch.','The hint explains why. Each new star is worth 2 coins.'],
 path10_:['Go through ALL the squares, each exactly once. Every segment of your path adds up to exactly 10.','Start at the white outline and move through neighbouring squares.','“Undo” takes back a step, and boosters help when you are stuck. Each new star is worth 2 coins.']};
-let HOWG=null,tip1T=0;const tip1End=()=>{$('tip1').style.display='none';};
+let HOWG=null,tip1T=0;const tip1End=()=>{$('tip1').style.display='none';},tipOn=()=>$('tip1').style.display==='block'; /* докато балонът го казва, играта не го пише втори път */
 function showHow(g){
   const h=(EN?HOW_EN:HOW)[g.id];
   openModal('<h2>'+ico(g.id)+g.name+'</h2><div class="stage how-s" style="--g:'+g.col+'">'+onStage(liveHtml('me big',{wear:g.id},'wave'))+'</div>'+storyLine(g.id)+['🎯 Целта','👆 Как се играе','💡 Какво помага'].map((t,i)=>'<div class="how"><b>'+t+'</b>'+h[i]+'</div>').join('')+'<button class="btn" id="howok">Разбрах</button>');
   $('howok').onclick=closeModal;
 }
 function enterHow(g){
-  HOWG=g;$('help').style.display=g.ext?'block':'none';
+  HOWG=g;$('help').style.display=g.ext?'block':'none';if(g.ext)return; /* външните две си обясняват сами на дъската */
   /* първия път: едно изречение върху играта, без прозорец; игрите с обяснения по нива си ги казват сами */
   try{if(localStorage.getItem(g.id+'how'))return;localStorage.setItem(g.id+'how','1');}catch(e){return;}
-  if(!g.ext&&WHOLE.includes(PATH[g.id][0][1])&&g.id!=='arrows_')return;
-  const t=$('tip1');let q='';for(const x of (EN?HOW_EN:HOW)[g.id][1].match(/[^.]+[.]?/g))if(!q||(q+x).length<88)q+=x;else break;t.textContent='👆 '+q;t.style.display='block';clearTimeout(tip1T);tip1T=setTimeout(tip1End,7000);
+  if(WHOLE.includes(PATH[g.id][0][1])&&g.id!=='arrows_')return;
+  const t=$('tip1');let q='';for(const x of (EN?HOW_EN:HOW)[g.id][1].match(/[^.]+[.]?/g))if(!q||(q+x).length<88)q+=x;else break;t.textContent='👆 '+q;t.style.top=g.id==='words_'?'34%':'';t.style.display='block';clearTimeout(tip1T);tip1T=setTimeout(tip1End,7000);
 }
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
@@ -1750,7 +1750,7 @@ function draw(){
   glow(bx,by,26,c[0]);
   drawHero(bx,by-4,18,{col:SAVE.sel[GM.id]?c[1]:0,wear:'orbit_',lx:dx/l,ly:dy/l,lean:l>4?-dx/l*55:0,fly:fly?(dx/l||.01):0});
   if(shield>0){ctx.strokeStyle='#7fd0ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pos.x,SY(pos.y),23,0,7);ctx.stroke();}
-  if(state==='play'&&!fly&&score===0){ctx.fillStyle='#fff';ctx.globalAlpha=.8;ctx.font=ff(16);ctx.textAlign='center';ctx.fillText(EN?'Tap when the line turns thick':'Докосни, когато линията стане дебела',200,V.H*0.92);ctx.globalAlpha=1;}
+  if(state==='play'&&!fly&&score===0&&!tipOn()){ctx.fillStyle='#fff';ctx.globalAlpha=.8;ctx.font=ff(16);ctx.textAlign='center';ctx.fillText(EN?'Tap when the line turns thick':'Докосни, когато линията стане дебела',200,V.H*0.92);ctx.globalAlpha=1;}
 }
 
 return {init,begin,onDown,update,draw,peek:()=>P.map(p=>[Math.round(p.x0),Math.round(p.y)]),world:()=>Math.min(2,Math.floor((hops||0)/10))};
@@ -1937,7 +1937,7 @@ function draw(){
   shadow3(bx,hy+94,19-hop*6);
   around(bx,by+19,1+dance*.22-hop*.14,1-dance*.2+hop*.2,()=>{glow(bx,by,38,cs[ballLane]);
     drawHero(bx,by,19,{wear:'rhythm_',mood:bad[ballLane]>0?'lose':'',lx:(laneX(ballLane)-bx)/60,ly:hop?-1:0,lean:(bx-laneX(ballLane))*.8,pose:LITE()||bad[ballLane]>0?0:hop?pose('vee','low'):moveAt('dance',(SCT/2.4)%1)});});
-  if(state==='play'&&now<LEAD&&score===0){const c=Math.ceil((LEAD-now)/(LEAD/3));ctx.fillStyle='#ffd23f';ctx.font=ff(64);ctx.textAlign='center';ctx.fillText(c,200,V.H*.36);ctx.fillStyle='#fff';ctx.globalAlpha=.85;ctx.font=ff(16);ctx.textAlign='center';ctx.fillText('Докосни колоната, когато плочката стигне линията',200,V.H*0.45,384);ctx.fillText('Дългата плочка се държи натисната',200,V.H*0.45+22);ctx.globalAlpha=1;}
+  if(state==='play'&&now<LEAD&&score===0){const c=Math.ceil((LEAD-now)/(LEAD/3));ctx.fillStyle='#ffd23f';ctx.font=ff(64);ctx.textAlign='center';ctx.fillText(c,200,V.H*.36);ctx.fillStyle='#fff';ctx.globalAlpha=tipOn()?0:.85;ctx.font=ff(16);ctx.textAlign='center';ctx.fillText('Докосни колоната, когато плочката стигне линията',200,V.H*0.45,384);ctx.fillText('Дългата плочка се държи натисната',200,V.H*0.45+22);ctx.globalAlpha=1;}
 }
 
 return {init,begin,onDown,onUp,onKey:(k,e)=>{const l={arrowleft:0,arrowdown:1,arrowright:2}[k];if(l===undefined)return false;if(!e.repeat)onDown(laneX(l));return true;},update,draw,unlocked,resume:ms=>{t0+=ms;},world:()=>[0,0,1,2][LEVEL]};
@@ -2087,7 +2087,7 @@ function draw(){
     ctx.globalAlpha=1;
     inv.forEach((k,i)=>{ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.arc(43+i*46,130,19+Math.sin(age*5+i)*1.2,0,7);ctx.fill();ctx.font=ff(20);ctx.textAlign='center';put({s:'oshield',m:'omagnet'}[k]||'oclock',43+i*46,130,34);});
   }
-  if(state==='play'&&wn<2){rbox(26,V.H-104,348,26,13,'#000000b0');ctx.fillStyle='#fff';ctx.font=ff(15);ctx.textAlign='center';ctx.fillText(EN?'Slide to move · tap anywhere to change colour':'Плъзгай за посока · докосни екрана за друг цвят',200,V.H-86,336);}
+  if(state==='play'&&wn<2&&!tipOn()){rbox(26,V.H-104,348,26,13,'#000000b0');ctx.fillStyle='#fff';ctx.font=ff(15);ctx.textAlign='center';ctx.fillText(EN?'Slide to move · tap anywhere to change colour':'Плъзгай за посока · докосни екрана за друг цвят',200,V.H-86,336);}
 }
 
 return {init,begin,onDown,onMove,onUp,onKey,update,draw,world:()=>Math.min(2,Math.floor((wn||0)/15))};
@@ -2257,7 +2257,7 @@ function draw(){
     const y=g>0?ry-34:ry+RS+34,p=1+.08*Math.sin(SCT*14);ctx.save();ctx.translate(RX+RS/2+6,y);ctx.scale(p,p);
     ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.roundRect(-52,-17,104,34,17);ctx.fill();ctx.fillStyle='#1a1030';ctx.font=ff(17);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(EN?'TAP!':'ДОКОСНИ!',0,1);ctx.restore();}
   if(flash>0){ctx.fillStyle='rgba(255,60,60,'+flash+')';ctx.fillRect(0,0,400,V.H);}
-  if(state==='play'&&runT<3&&!practice){ctx.fillStyle='#fff';ctx.globalAlpha=.9;ctx.font=ff(17);ctx.textAlign='center';ctx.fillText('Докосни, за да обърнеш гравитацията',200,c+64);ctx.globalAlpha=1;}
+  if(state==='play'&&runT<3&&!practice&&!tipOn()){ctx.fillStyle='#fff';ctx.globalAlpha=.9;ctx.font=ff(17);ctx.textAlign='center';ctx.fillText('Докосни, за да обърнеш гравитацията',200,c+64);ctx.globalAlpha=1;}
 }
 
 return {init,begin,onDown,update,draw,unlocked,peek:()=>route,world:()=>Math.min(2,world||0)};
