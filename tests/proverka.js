@@ -106,6 +106,14 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
       ok(await w.waitForFunction(r=>new RegExp(r).test(document.getElementById('toast').textContent),want.source,{timeout:12000}).then(()=>true,()=>false),'няма предупреждение за запис: '+kind);
       if(kind==='bad')ok(await w.evaluate(()=>localStorage.getItem('topcho_bad'))==='{счупен','повреденият запис не е запазен настрана');await c.close();}}
 
+  {const p=await phone({set:{lang:'bg',snd:false},st:{games:5}});
+    for(const id of ['numbers_','words_','blocks_']){const snap=()=>p.evaluate(()=>{const {run,...s}=store.get('psave',{});return PLV+JSON.stringify(s);});
+      await p.evaluate(id=>playGame(id),id);await wait(600);if(id==='numbers_')for(const k of ['ArrowLeft','ArrowDown','ArrowRight','ArrowUp']){await p.keyboard.press(k);await wait(300);}
+      if(id==='blocks_')await p.evaluate(()=>{G.onDown(0,V.H-30);});
+      const a=await snap();await p.evaluate(()=>leave());await p.reload();await p.waitForSelector('.card');await p.evaluate(id=>playGame(id),id);await wait(600);
+      ok(a.length>5&&a===await snap(),id+' нивото не се пази след излизане',a.slice(0,80));await p.evaluate(()=>{gameOver(0,'');});ok(await p.evaluate(()=>!store.get('psave',null)),id+' свършено ниво остава запазено');await p.evaluate(()=>leave());await wait(400);}
+    await clean(p,'грешка при записа на ниво');await p.context().close();}
+
   await browser.close();server.close();
   console.log('\n'+(bad?'ИМА ПРОБЛЕМИ: '+bad:'ВСИЧКО Е НАРЕД')+' · '+Math.round((Date.now()-T0)/1000)+' сек');process.exit(bad?1:0);
 })().catch(e=>{console.log('ПРОВЕРКАТА СПРЯ: '+e.stack);process.exit(1);});

@@ -967,6 +967,9 @@ $('bSet').onclick=settings;applySet();
 /* ---- пауза и бутон „назад“ ---- */
 let paused=false,pausedAt=0;
 const KEEPS=['numbers_','words_','blocks_'];
+/* запазената игра на тези три: свободната е отделна за всеки режим, нивото - в psave заедно с броячите му; дневната не се пази */
+const sGet=()=>{if(DAYRUN)return null;if(PLV<0)return store.get('save'+LEVEL,null);const s=store.get('psave',null);return s&&s.plv===PLV?s:null;};
+const sPut=o=>{if(DAYRUN)return;if(PLV<0)store.set('save'+LEVEL,o);else if(o)store.set('psave',{...o,plv:PLV,run:RUN});else if(sGet())store.set('psave',null);};
 function setPause(v){
   if(v===paused||cardOpen())return;paused=v;$('pause').style.display=v?'flex':'none';log(v?'пауза':'продължи');
   if(v){hideFinger();tip1End();persist();pausedAt=performance.now();FX.sh=0;const a=$('pause').querySelector('.actor');if(a)a.remove();$('pause').insertAdjacentHTML('afterbegin',onStage(liveHtml('me big',{wear:GM.id},'wave')));$('pinfo').textContent=GM.name+(KEEPS.includes(GM.id)&&!DAYRUN?' · играта се пази':' · ако излезеш, този опит се губи');$('prst').style.display=KEEPS.includes(GM.id)&&!DAYRUN?'none':'';$('pgo').focus();}
@@ -1063,6 +1066,7 @@ $('goal').onclick=pathNext;
 function pathFlow(k=3){
   const done=PLV+1,w=wOf(PLV);PLV++;RUN.pfrom=RUN.pfrom||done;RUN.pgot=RUN.pcoins=RUN.pbase=0;const st=PATH[GM.id][PLV][1];if(!MAXST.includes(st))RUN.pbase=pVal(st);
   const n=wOf(PLV),T=theme();if(n!==w&&T){SAVE.seenW=SAVE.seenW||{};SAVE.seenW[GM.id]=n;persist();}
+  const sv=KEEPS.includes(GM.id)&&store.get('psave',null);if(sv)store.set('psave',{...sv,plv:PLV,run:RUN});
   celebrate(lvDone(done,k),(n!==w&&T?T[n].e+' '+T[n].n[EN?1:0]+' · ':'')+pGoal(PLV));
 }
 function pathCheck(end){
@@ -1203,6 +1207,7 @@ function gameOver(score,title,stars,win){
   const rec=score>best;if(rec){best=score;store.set(bKey(),best);}
   const earned=Math.min(30,Math.round((Math.floor(score*GM.rate)+(RUN.coins|0)+(RUN.bonus|0))*byDif(.5,1,1.5))),dn=dif()===1?'':' ('+DIFN[dif()]+')';
   SAVE.coins+=earned;SAVE.st.games=(SAVE.st.games||0)+1;SAVE.st.totalCoins=(SAVE.st.totalCoins||0)+earned;
+  if(KEEPS.includes(GM.id)&&PLV>=0)sPut(null);
   const mt=pathCheck(true)+dayFinish(score);
   SHARE=['Приключенията на Топчо · '+GM.name,title||'','Резултат: '+score,shareExtra].filter(Boolean).map(tr).join('\n');shareExtra='';
   if(rec&&score>0){burst(200,V.H*.4,'#ffd23f',30,240);chime();}
@@ -2469,7 +2474,7 @@ function init(){
 }
 function begin(){
   init();
-  const s=(DAYRUN||PLV>=0)?null:store.get('save'+LEVEL,null);
+  const s=sGet();if(s&&s.run)RUN={...s.run,pgo:0};
   if(DAYRUN)popText(200,V.H*.5,'Днес: стигни 256','#ffd23f',26);
   if(s&&Array.isArray(s.v)&&s.v.length===n*n){
     ({v,score,undoLeft,shufLeft,prev,paid,merges,multi,won,moves}=s);maxT=Math.max(...v,s.maxT||0);born={};
@@ -2479,7 +2484,7 @@ function begin(){
   }
   log('старт числа '+n+'x'+n+' точки '+score);
 }
-function save(){if(DAYRUN||PLV>=0)return;store.set('save'+LEVEL,{v,score,undoLeft,shufLeft,prev,paid,merges,multi,won,moves,maxT});}
+function save(){sPut({v,score,undoLeft,shufLeft,prev,paid,merges,multi,won,moves,maxT});}
 function spawn(){
   const free=[];v.forEach((x,i)=>{if(!x)free.push(i);});if(!free.length)return;
   const i=free[Math.floor(rnd()*free.length)];v[i]=rnd()<.9?2:4;born[i]=1;
@@ -2544,7 +2549,7 @@ function shuffle(){
   if(!canMove(v,n))noMoves();
 }
 function finish(){
-  if(!DAYRUN&&PLV<0)store.set('save'+LEVEL,null);log('край числа: точки '+score+' най-голяма '+maxT+' ходове '+moves);
+  sPut(null);log('край числа: точки '+score+' най-голяма '+maxT+' ходове '+moves);
   gameOver(score,won||(DAYRUN&&maxT>=DAYGOAL)?'🎉 Стигна '+maxT+'!':'Край · най-голяма плочка '+maxT);
 }
 function onDown(x,y){
@@ -2660,18 +2665,18 @@ function nextDay(p,t){
 /* </логика-days> */
 const after=()=>'<div class="rec">📆 '+(EN?'Days in a row: ':'Поредни дни: ')+(store.get('days',null)||{n:1}).n+'</div>';
 function init(){
-  n=LEN[LEVEL]||4;tries=n===4?8:6;const s=(DAYRUN||PLV>=0)?null:store.get('save'+LEVEL,null);streak=store.get('streak',0);
+  n=LEN[LEVEL]||4;tries=n===4?8:6;const s=sGet();streak=store.get('streak',0);
   const ok=s&&typeof s.word==='string'&&s.word.length===n&&[...s.word].every(c=>ABC.includes(c))&&Array.isArray(s.rows);
   word=ok?s.word:'';rows=ok?s.rows:[];hint=ok?s.hint:-1;hint2=ok&&s.hint2>=0?s.hint2:-1;cur='';anim=0;hold=0;endT=0;wait=0;sh=0;hit=null;dupe=-1;badT=0;colorKeys();
 }
-function save(){if(!DAYRUN&&PLV<0)store.set('save'+LEVEL,word?{word,rows,hint,hint2}:null);}
+function save(){sPut(word?{word,rows,hint,hint2}:null);}
 function pickWord(){
   const all=wordsOfLen(LIST,n);let used=store.get('used'+LEVEL,[]),free=all.filter(w=>!used.includes(w));
   if(!free.length){used=[];free=all;}
   const w=free[Math.floor(Math.random()*free.length)];used.push(w);store.set('used'+LEVEL,used);return w;
 }
 function begin(){
-  init();
+  init();const s=sGet();if(s&&s.run&&word)RUN={...s.run,pgo:0};
   if(!word){word=DAYRUN?((l,r)=>l[Math.floor(r()*l.length)])(wordsOfLen(LIST,n),dayRnd()):pickWord();save();}
   else{popText(200,V.H*.4,'Продължаваш думата','#fff',22);if(done())endT=.6;}
   log('старт думи '+n+' букви, опит '+(rows.length+1));
@@ -3505,15 +3510,15 @@ const slotX=i=>400/6+i*400/3;
 const myWorld=()=>Math.min(2,Math.floor((lines||0)/10));
 const colOf=c=>(own()?SK().f:worldNow(myWorld()).f)[c-1];
 function init(){
-  const s=PLV>=0?null:store.get('save'+LEVEL,null);
+  const s=sGet();
   swaps=1;noRoom=false;
   if(s&&s.board&&s.board.length===N*N&&s.hand){({board,hand,score,streak,miss,lines}=s);swaps=s.swaps===0?0:1;}
   else{board=Array(N*N).fill(0);hand=deal(board,LEVEL,Math.random);score=streak=miss=lines=0;}
   drag=back=null;fade=[];endT=0;sure=0;deals=0;pay=null;payT=0;nextW=0;
 }
-function save(){if(PLV>=0)return;store.set('save'+LEVEL,{board,hand,score,streak,miss,lines,swaps,run:RUN});}
+function save(){sPut({board,hand,score,streak,miss,lines,swaps,run:RUN});}
 function begin(){
-  init();const s=PLV>=0?null:store.get('save'+LEVEL,null);if(s&&s.run)RUN=Object.assign({coins:0,bonus:0},s.run);
+  init();const s=sGet();if(s&&s.run)RUN={coins:0,bonus:0,...s.run,pgo:0};
   log('старт блокчета, режим '+LEVEL+(s?' (продължение)':''));if(noMove(board,hand))stuck();
 }
 function swap(){
@@ -3523,7 +3528,7 @@ function swap(){
 function stuck(){
   if(swaps){noRoom=true;drag=null;popText(200,Y0+N*CS/2,'Няма място: размени фигурите','#ffd23f',20);return;}
   noRoom=false;endT=1.5;drag=null;popText(200,Y0+N*CS/2,'Няма повече място','#ffd23f',30);tone(300,.5,'sine',.09,180);log('край блокчета: точки '+score+' редове '+lines);}
-function finish(){if(PLV<0)store.set('save'+LEVEL,null);gameOver(score,'Край');}
+function finish(){sPut(null);gameOver(score,'Край');}
 /* мястото на полето под влачената фигура (тя стои над пръста) */
 function target(){
   const sh=SHAPES[hand[drag.i].s],px=drag.x-sh.w*CS/2,py=drag.y-60-sh.h*CS;
