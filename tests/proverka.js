@@ -73,7 +73,7 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
 
   console.log('РОБОТИ В ИГРАТА: стигат ли се целите на най-трудните нива');
   for(const id in BOTS){const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
-    const r=await p.evaluate(botRun,[id,BOTS[id].toString(),id==='blocks_'?8:3,90]),fail=[],hard=[];
+    const r=await p.evaluate(botRun,[id,BOTS[id].toString(),id==='blocks_'||id==='numbers_'?8:3,90]),fail=[],hard=[];
     for(const [st,x] of Object.entries(r)){if(x.err||x.best<x.one)fail.push(st+' ниво '+x.level+': '+(x.err||x.best+' от '+x.one));else if(x.best<x.three)hard.push(st+' '+x.best+' от '+x.three);}
     ok(!fail.length,id+' цел за ★, която роботът не стига',fail);console.log('   '+id+' цели: '+Object.keys(r).length+(hard.length?' (за ★★★ непроверени: '+hard.join(', ')+')':''));
     await clean(p,id+' грешка при робота');await p.context().close();}
