@@ -1480,7 +1480,7 @@ function enterHow(g){
   /* първия път: едно изречение върху играта, без прозорец; игрите с обяснения по нива си ги казват сами */
   try{if(localStorage.getItem(g.id+'how'))return;localStorage.setItem(g.id+'how','1');}catch(e){return;}
   if(WHOLE.includes(PATH[g.id][0][1])&&g.id!=='arrows_')return;
-  const t=$('tip1');let q='';for(const x of (EN?HOW_EN:HOW)[g.id][1].match(/[^.]+[.]?/g))if(!q||(q+x).length<88)q+=x;else break;t.textContent='👆 '+q;t.style.top={words_:'34%',lights_:'76%'}[g.id]||''; /* да не крие реда с първата буква и светналите квадратчета */t.style.display='block';clearTimeout(tip1T);tip1T=setTimeout(tip1End,7000);
+  const t=$('tip1');let q='';for(const x of (EN?HOW_EN:HOW)[g.id][1].match(/[^.]+[.]?/g))if(!q||(q+x).length<88)q+=x;else break;t.textContent='👆 '+q;t.style.top={words_:'34%',lights_:'82%'}[g.id]||''; /* да не крие реда с първата буква и светналите квадратчета */t.style.display='block';clearTimeout(tip1T);tip1T=setTimeout(tip1End,7000);
 }
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
@@ -1562,7 +1562,7 @@ function pick(g,day){
 let EXT=null,extId='';
 function extStars(id){try{const o=JSON.parse(localStorage.getItem(id==='path10_'?'p10':'mg_friends')||'{}')[id==='path10_'?'stars':'done']||{};return Object.values(o).reduce((a,b)=>a+(+b||0),0)+(id==='friends_'?Object.keys(JSON.parse(localStorage.getItem('mg_friends')||'{}').days||{}).length:0)}catch(e){return 0}}
 function openExt(g){
-  swap(g.col);
+  swap(g.col);document.body.classList.add('wt');document.body.style.setProperty('--wb',g.col);document.body.style.setProperty('--wd','#00000080'); /* „← Игри“ като в другите игри */
   const f=document.createElement('iframe');f.id='ext';f.src=g.ext;f.title=g.name;
   f.style.cssText='position:fixed;left:0;right:0;bottom:0;top:56px;width:100%;height:calc(100% - 56px);border:0;z-index:4;background:#0f1020';
   document.body.appendChild(f);EXT=f;state='ext';
@@ -1571,7 +1571,7 @@ function openExt(g){
   f.onload=()=>{try{f.contentWindow.addEventListener('pointerdown',hideFinger)}catch(e){log('пръст: '+e.message)}};
   $('hub').style.display='none';$('back').style.display='block';log('игра: '+g.name);enterHow(g);showFinger(g.id);
 }
-function closeExt(){const m=$('mascot');if(m)m.remove();
+function closeExt(){const m=$('mascot');if(m)m.remove();document.body.classList.remove('wt');
   if(EXT){EXT.remove();EXT=null}
   
   if(!extId)return;const key=extId==='path10_'?'p10paid':'frpaid',tot=extStars(extId),n=tot-(SAVE.st[key]||0);extId='';
