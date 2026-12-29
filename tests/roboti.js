@@ -80,4 +80,45 @@ R.friends_=h=>{const data=new Function('return '+/const DATA=(\{.*\});?\n/.exec(
     const st=Array(P.n*P.n).fill(0);(r.f||[]).forEach(c=>st[c]=2);const e=Eng(P).solve(st);if(!e.solved||sol.some(c=>e.st[c]!==2))bad.push(name);}
   return {n:L.length,bad};};
 
-module.exports={R,cut};
+
+// Роботи в самата игра (10-те без отделна <логика>): тестовият сървър добавя __e, с което роботът „вижда“ вътрешните променливи.
+// Всеки е функция на един кадър и натиска като играч.
+const BOTS={
+orbit_:()=>{const h=G.__e('!fly&&deadT<=0&&aim(ang).p?(a=>{const q=a.p;return Math.abs((q.x-cur.x-Math.cos(ang)*cur.R)*a.vy-(q.y-cur.y-Math.sin(ang)*cur.R)*a.vx)/Math.hypot(a.vx,a.vy)/q.R})(aim(ang)):9');if(h<.38)G.onDown(200,400);},
+rhythm_:()=>{G.__e('t0-=1000/60');G.__e(`{const j=judgeNow();for(let l=0;l<3;l++){const h=held[l];if(h&&now>=h.t+h.hold)onUp(laneX(l));}for(const t of tiles)if(t.st===0&&t.t-j<.012)onDown(laneX(t.lane));}`);},
+colors_:()=>G.__e(`{const w=walls.filter(w=>!w.passed).sort((a,b)=>b.y-a.y)[0];if(w){let n=-1,bd=9e9;for(let i=0;i<4;i++){const v=segVal(w,i);if(v===9||v>=ncol())continue;const d=Math.abs(i*SEGW+50-px);if(d<bd){bd=d;n=i;}}if(n>=0){tx=n*SEGW+50;ci=segVal(w,n);}}if(inv.length)useItem(0);}`),
+gravity_:()=>{if(G.__e(`(()=>{if(dead||!grounded)return false;const dt=1/30,f=FL(),c=CE(),k=byDif(.8,1,1.2);
+    const free=(y,t)=>obs.every(o=>{const b=boxOf({...o,age:o.age===undefined?o.age:o.age+t*k});if(!b)return true;const x=b.x-speed*t;return RX+9+RS-18<=x||RX+9>=x+b.w||y+9+RS-18<=b.y||y+9>=b.y+b.h;});
+    const seen=new Set();let left=4000;
+    const live=(y,vy,gg,t)=>{if(t>1.6)return true;if(--left<0)return false;const key=Math.round(t/dt)+':'+Math.round(y/6)+':'+gg;if(seen.has(key))return false;seen.add(key);
+      const on=gg>0?y+RS>=f:y<=c;for(const flip of on?[false,true]:[false]){let g2=gg,v=vy;if(flip){g2=-gg;v*=.2;}v+=g2*GR*dt;let y2=y+v*dt;if(g2>0&&y2+RS>=f){y2=f-RS;v=0;}if(g2<0&&y2<=c){y2=c;v=0;}if(free(y2,t+dt)&&live(y2,v,g2,t+dt))return true;}return false;};
+    const step=(flip)=>{let g2=g,v=vy;if(flip){g2=-g;v*=.2;}v+=g2*GR*dt;let y2=ry+v*dt;if(g2>0&&y2+RS>=f){y2=f-RS;v=0;}if(g2<0&&y2<=c){y2=c;v=0;}return free(y2,dt)&&live(y2,v,g2,dt);};
+    if(step(false))return false;seen.clear();left=4000;return step(true);})()`))G.onDown(200,400);},
+pairs_:()=>{const c=G.__e(`(()=>{if(endT>0||wrongT>0||peek>0||slow)return null;layout();const a=open[0],q=cards.find(c=>!c.done&&!c.up&&(!a||c.v===a.v));return q&&[q.x+cw/2,q.y+chh/2]})()`);if(c)G.onDown(...c);},
+lights_:()=>{const c=G.__e(`(()=>{if(show>0||hold>0||wait>0||over)return null;const g=geo(),p=at(g,want[got.length]);return [p.x+g.c/2,p.y+g.c/2]})()`);if(c)G.onDown(...c);},
+numbers_:()=>{const d=G.__e(`(()=>{if(anim||endT>0||stuck)return -1;
+  const val=b=>{let e=0,m=0,s=0,max=Math.max(...b);for(let i=0;i<b.length;i++){if(!b[i])e++;}for(let r=0;r<n;r++)for(let c=0;c<n;c++){const x=b[r*n+c];if(x)s+=Math.log2(x)*Math.pow(4,(r%2?c:n-1-c)/(n-1)*2+(n-1-r)*1.6);}return e*60+s+(b[(n-1)*n]===max?0:0);};
+  const go=(b,depth)=>{let best=-1e9,bd=-1;for(let d=0;d<4;d++){const m=moveBoard(b,n,d);if(!m.changed)continue;let x;const free=m.v.map((q,i)=>q?-1:i).filter(i=>i>=0);
+    if(depth&&free.length){x=0;const pick=free.filter((_,k)=>k%Math.ceil(free.length/4)===0);for(const i of pick){const q=m.v.slice();q[i]=2;x+=go(q,depth-1)[0];}x/=pick.length;}else x=val(m.v);
+    x+=m.gained*.5;if(x>best){best=x;bd=d;}}return bd<0?[-1e6,-1]:[best,bd];};
+  return go(v,2)[1];})()`);if(d>=0)G.onKey(['arrowleft','arrowright','arrowup','arrowdown'][d]);},
+words_:()=>{const k=G.__e(`(()=>{if(anim||endT>0||hold)return null;const cand=wordsOfLen(LIST,n).filter(w=>rows.every(r=>mark(r,w).join()===mark(r,word).join())&&!rows.includes(w));if(!cand.length)return null;const g=cand[Math.floor(Math.random()*cand.length)],k=kn();return [...g].filter((c,i)=>!k[i])})()`);
+  if(k){for(const c of k)G.__e('press('+JSON.stringify(c)+')');G.__e("press('ok')");}},
+quiz_:()=>{if(G.__e('chosen===null&&appear>.3'))G.__e('answer(list[idx].ok)');},
+blocks_:()=>G.__e(`{if(!drag&&!(endT>0)){if(pay)pay();let best=null;
+  const val=b=>{let e=0,edge=0,iso=0;for(let r=0;r<N;r++)for(let c=0;c<N;c++){const f=(y,x)=>y<0||x<0||y>=N||x>=N||b[y*N+x];if(!b[r*N+c]){e++;const k=!!f(r-1,c)+!!f(r+1,c)+!!f(r,c-1)+!!f(r,c+1);if(k>=3)iso+=k-2;}else edge+=!f(r-1,c)+!f(r+1,c)+!f(r,c-1)+!f(r,c+1);}return e*3-edge-iso*8;};
+  for(let i=0;i<3;i++){const p=hand[i];if(!p)continue;for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!fits(board,p.s,r,c))continue;const q=board.slice(),res=place(q,p.s,r,c,p.col),v=val(q)+res.lines*30;if(!best||v>best.v)best={v,i,r,c};}}
+  if(best){const sh=SHAPES[hand[best.i].s],x=X0+best.c*CS+sh.w*CS/2,y=Y0+best.r*CS+60+sh.h*CS;onDown(slotX(best.i),trayY());onMove(x,y);onUp(x,y);}else if(swaps)swap();}}`)
+};
+// играе най-трудното ниво за всяка цел и казва стигнати ли са целта за 1★ и за 3★
+async function botRun([id,src,tries,secs]){
+  const bot=eval('('+src+')'),g=GAMES.find(g=>g.id===id),out={};pick(g);
+  const goals={};PATH[id].forEach((q,i)=>{goals[q[1]]=i;});
+  for(const [st,i] of Object.entries(goals)){const [,,one,,three]=PATH[id][i];let best=0,err='';
+    for(let a=0;a<tries&&best<three&&!err;a++){closeCard();closeModal();playLevel(i);closeCard();
+      try{for(let f=0;f<secs*60&&state==='play'&&best<three;f++){bot();G.update(1/60);if(f%30===0){G.draw();}best=Math.max(best,st==='score'?Math.max(RUN.live||0,RUN.score||0,G.__e('typeof score==="number"?score:0')):RUN[st]||0);}}catch(e){err=e.message;}
+      best=Math.max(best,st==='score'?RUN.score||0:RUN[st]||0);if(state==='play')gameOver(best,'');await new Promise(requestAnimationFrame);}
+    out[st]={level:i+1,best,one,three,err};}
+  goHub();return out;}
+
+module.exports={R,cut,BOTS,botRun};

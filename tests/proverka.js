@@ -1,7 +1,7 @@
 // Автоматична проверка на „Топчо“: 20-те игри, двата езика, всички нива, запис, работа без интернет.
-// Пускане: npm i --no-save playwright-core@1.66.1 && node tests/proverka.js        (около 6 минути; трябва Chrome)
+// Пускане: npm i --no-save playwright-core@1.66.1 && node tests/proverka.js        (около 8 минути; трябва Chrome)
 // GitHub я пуска сам при всяко качване. Докладът се копира цял от екрана или от раздел Actions.
-const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright-core'),{R,cut}=require('./roboti.js');
+const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright-core'),{R,cut,BOTS,botRun}=require('./roboti.js');
 const ROOT=path.join(__dirname,'..'),SHOTS=path.join(__dirname,'snimki'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),html=read('index.html');
 let bad=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ok=(good,what,why='')=>{if(!good){bad++;console.log('   ✗ '+what+(why?': '+(typeof why==='string'?why:JSON.stringify(why)).slice(0,300):''));}return good;};
@@ -22,7 +22,11 @@ function robots(){console.log('РОБОТИ: може ли да се мине в
 
 const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/json','.woff2':'font/woff2'};
 let broken=null; // адрес, който сървърът нарочно връща с грешка
-const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(ROOT,u==='/'?'index.html':u);
+// същата игра, но всяка от мини игрите дава __e за роботите (само в теста)
+const forRobot=()=>html.replace(/return \{(?=(init|floor|tipY):)|return \{(?=init,)/g,'return {__e:s=>eval(s),');
+const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?')[0]);
+  if(u==='/robot.html'){a.writeHead(200,{'content-type':TYPE['.html']});return a.end(forRobot());}
+  const f=path.join(ROOT,u==='/'?'index.html':u);
   if(u===broken){a.writeHead(503);return a.end('временна грешка');}
   fs.readFile(f,(e,b)=>{a.writeHead(e?404:200,{'content-type':TYPE[path.extname(f)]||'text/plain'});a.end(e?'няма':b);});});
 
@@ -66,6 +70,13 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     await p.evaluate(()=>playGame('path10_'));await wait(900);const f=p.frames().find(f=>f!==p.mainFrame());
     const b=await f.evaluate(()=>{const o=[];LEVELS.forEach((l,i)=>{load(i);$('wintro').hidden=true;for(const c of l.s.slice(1)){go(c,true);if(!$('pick').hidden)$('nums').children[l.q[c]-1].click();}if(!solved())o.push(i+1);});return {n:LEVELS.length,o,errors};});
     ok(b.n===100&&!b.o.length&&!b.errors.length,'Пътека 10: нива без решение',b);await p.context().close();}
+
+  console.log('РОБОТИ В ИГРАТА: стигат ли се целите на най-трудните нива');
+  for(const id in BOTS){const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
+    const r=await p.evaluate(botRun,[id,BOTS[id].toString(),id==='blocks_'?8:3,90]),fail=[],hard=[];
+    for(const [st,x] of Object.entries(r)){if(x.err||x.best<x.one)fail.push(st+' ниво '+x.level+': '+(x.err||x.best+' от '+x.one));else if(x.best<x.three)hard.push(st+' '+x.best+' от '+x.three);}
+    ok(!fail.length,id+' цел за ★, която роботът не стига',fail);console.log('   '+id+' цели: '+Object.keys(r).length+(hard.length?' (за ★★★ непроверени: '+hard.join(', ')+')':''));
+    await clean(p,id+' грешка при робота');await p.context().close();}
 
   console.log('ЗАПИС');{const p=await phone({coins:777,set:{lang:'bg'},st:{games:5},path:{orbit_:[3,2,1]},top:{hat:1}},{more:{p10:{li:4,stars:{0:3,1:2}},mg_friends:{done:{0:3},own:[0]}}});
     const st=()=>p.evaluate(()=>[SAVE.coins,SAVE.path.orbit_,JSON.parse(localStorage.getItem('p10')).stars[1],JSON.parse(localStorage.getItem('mg_friends')).done[0]]),want=JSON.stringify([777,[3,2,1],2,3]);
