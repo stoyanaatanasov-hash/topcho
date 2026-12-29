@@ -1,0 +1,100 @@
+// Автоматична проверка на „Топчо“: 20-те игри, двата езика, всички нива, запис, работа без интернет.
+// Пускане: npm i --no-save playwright-core@1.66.1 && node tests/proverka.js        (около 6 минути; трябва Chrome)
+// GitHub я пуска сам при всяко качване. Докладът се копира цял от екрана или от раздел Actions.
+const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright-core'),{R,cut}=require('./roboti.js');
+const ROOT=path.join(__dirname,'..'),SHOTS=path.join(__dirname,'snimki'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),html=read('index.html');
+let bad=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ok=(good,what,why='')=>{if(!good){bad++;console.log('   ✗ '+what+(why?': '+(typeof why==='string'?why:JSON.stringify(why)).slice(0,300):''));}return good;};
+function files(){console.log('ФАЙЛОВЕ');
+  const v=/APPVER='([\d.]+)'/.exec(html)[1];
+  ok(new RegExp("const VERS=\\[\\s*\\['"+v.replace('.','\\.')+"'").test(html),'„Какво ново“ няма версия '+v);
+  ok(read('friends.html').includes("VER='"+v+"'"),'друга версия в friends.html');ok(read('sw.js').includes("'topcho-"+v+"'"),'друга версия в sw.js: играчите остават на старата');
+  for(const f of /FILES=\[(.*?)\]/.exec(read('sw.js'))[1].match(/[^',]+/g))if(f!=='./')ok(fs.existsSync(path.join(ROOT,f)),'липсва файл за работа без интернет',f);
+  for(const en of [false,true]){const {ALL,HARDQ}=cut(html,'quiz','ALL,HARDQ',en),L=[...ALL,...HARDQ];
+    const wrong=L.filter(q=>!q.q||q.a.length!==4||new Set(q.a).size!==4||q.a.some(x=>!x)||en&&/[а-я]/i.test(q.q+q.a));ok(L.length>200&&!wrong.length,'въпроси с грешка',wrong.slice(0,3));}
+  console.log('   версия '+v);}
+
+// нива, за които роботът не е достатъчно сръчен; не значи, че нивото е невъзможно
+const HARD={sand_:[99,100,101,110,113,114,118]};
+function robots(){console.log('РОБОТИ: може ли да се мине всяко ниво');
+  for(const id in R){const t=Date.now(),{n,bad:b}=R[id](id==='friends_'?read('friends.html'):html),skip=HARD[id]||[],fail=b.filter(x=>!skip.includes(x));
+    ok(!fail.length,id+' нива, които роботът не минава',fail);console.log('   '+id+' '+(n-b.length)+' от '+n+(b.length?' (непроверени: '+b.join(', ')+')':'')+' · '+Math.round((Date.now()-t)/1000)+' сек');}}
+
+const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/json','.woff2':'font/woff2'};
+let broken=null; // адрес, който сървърът нарочно връща с грешка
+const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(ROOT,u==='/'?'index.html':u);
+  if(u===broken){a.writeHead(503);return a.end('временна грешка');}
+  fs.readFile(f,(e,b)=>{a.writeHead(e?404:200,{'content-type':TYPE[path.extname(f)]||'text/plain'});a.end(e?'няма':b);});});
+
+(async()=>{const T0=Date.now();fs.mkdirSync(SHOTS,{recursive:true});files();robots();
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
+  const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  // нов чист телефон със запис save (null = нов играч)
+  const phone=async(save,{sw='block',more={}}={})=>{const c=await browser.newContext({viewport:{width:390,height:780},hasTouch:true,locale:'bg-BG',serviceWorkers:sw}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
+    await p.addInitScript(([s,m])=>{if(localStorage.getItem('test'))return;localStorage.setItem('test','1');const d=new Date();if(s)localStorage.setItem('mg_save',JSON.stringify({intro:1,ward:1,plv:99,lastDay:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),...s}));for(const k in m)localStorage.setItem(k,JSON.stringify(m[k]));},[save,more]);
+    await p.goto(url);await p.waitForFunction(()=>document.querySelectorAll('.card').length>0);await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:9000});return p;};
+  const clean=async(p,what)=>{const l=await p.evaluate(()=>LOG.filter(x=>/ГРЕШКА|липсва/.test(x)));ok(!p.errs.length&&!l.length,what,[...p.errs,...l]);p.errs.length=0;await p.evaluate(()=>{LOG.length=0;$('errbtn').style.display='none';});};
+  const play=async(p,ms)=>{for(let t=0;t<ms;t+=260){if(await p.isVisible('#wok'))await p.click('#wok');const x=30+Math.random()*330,y=170+Math.random()*540;await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+Math.random()*120-60,y+Math.random()*120-60,{steps:3});await p.mouse.up();await wait(200);}};
+
+  for(const lang of ['bg','en']){console.log('ИГРИ · '+lang.toUpperCase());
+    const p=await phone({set:{lang},st:{games:5},coins:500}),games=await p.evaluate(()=>GAMES.map(g=>({id:g.id,name:g.name,ext:!!g.ext})));
+    ok(games.length===20&&await p.locator('.card').count()===20,'игрите не са 20',games.length);
+    for(const g of games){const b0=bad;await p.click(`.card[data-id=${g.id}]`);await wait(700);
+      if(g.ext){const f=p.frames().find(f=>f!==p.mainFrame());ok(f&&await f.evaluate(()=>document.body.innerText.length>40),g.id+' не се отвори');
+        if(lang==='en'&&f)ok(!/[а-я]/i.test((await f.evaluate(()=>document.body.innerText)).replace('Български','')),g.id+' има български текст');
+        await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});await p.click('#back');}
+      else{ok(await p.evaluate(()=>state)==='play',g.id+' не тръгва');
+        ok(await p.evaluate(()=>{const d=ctx.getImageData(0,0,cv.width,cv.height).data,s=new Set();for(let i=0;i<d.length;i+=4004)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);return s.size;})>12,g.id+' празен екран');
+        await play(p,2600);await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});
+        if(await p.evaluate(()=>state)==='play'){if(await p.isVisible('#wok'))await p.click('#wok');await p.click('#pz');ok(await p.isVisible('#pause'),g.id+' няма пауза');
+          const shot=()=>p.evaluate(()=>cv.toDataURL());await wait(900);const a=await shot();await wait(350);ok(a===await shot(),g.id+' не спира на пауза');
+          await p.click('#pgo');await p.waitForFunction(()=>!paused,null,{timeout:5000}).catch(()=>ok(false,g.id+' не продължава след пауза'));}
+        if(lang==='en'){const cy=await p.evaluate(()=>document.body.innerText.split('\n').filter(x=>CYR.test(x)));ok(!cy.length,g.id+' има български текст',cy);}
+        await p.evaluate(()=>leave());}
+      await wait(250);ok(await p.isVisible('#hub'),g.id+' не се връща в менюто');await clean(p,g.id+' грешка в играта');if(bad===b0)console.log('   ✓ '+g.name);}
+    if(lang==='en'){const m=await p.evaluate(()=>[...MISS]);ok(!m.length,'непреведени надписи',m);}
+    for(const s of ['#bShop','#bAch','#bDay','#bSet','#bMe']){await p.click(s);await wait(150);ok(await p.isVisible('#modal'),'не се отваря '+s);await p.evaluate(()=>closeModal());}
+    await clean(p,'грешка в екраните');await p.context().close();}
+
+  console.log('НИВА: всяко се отваря и победата се записва');{const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});
+    for(const id of await p.evaluate(()=>GAMES.filter(g=>!g.ext).map(g=>g.id))){const r=await p.evaluate(async id=>{const g=GAMES.find(g=>g.id===id),n=PATH[id].length,o=[];pick(g);
+        for(let i=0;i<n;i++){closeCard();playLevel(i);closeCard();if(state!=='play'||PLV!==i)o.push(i+1);try{G.update(.016);G.draw();}catch(e){o.push(i+1+' '+e.message);}if(i%20===0)await new Promise(requestAnimationFrame);}
+        playLevel(0);const [,st,a]=PATH[id][0];RUN[st]=a;gameOver(st==='score'?a:1,'',1,true);const star=SAVE.path[id][0],next=PLV;goHub();return {n,o,star,next};},id);
+      ok(!r.o.length,id+' нива с грешка',r.o);ok(r.star>=1&&r.next===1,id+' победата не дава звезда и следващо ниво',r);}
+    await clean(p,'грешка при нивата');
+    // „Пътека 10“: пътят от всяко ниво се минава по истинските правила
+    await p.evaluate(()=>playGame('path10_'));await wait(900);const f=p.frames().find(f=>f!==p.mainFrame());
+    const b=await f.evaluate(()=>{const o=[];LEVELS.forEach((l,i)=>{load(i);$('wintro').hidden=true;for(const c of l.s.slice(1)){go(c,true);if(!$('pick').hidden)$('nums').children[l.q[c]-1].click();}if(!solved())o.push(i+1);});return {n:LEVELS.length,o,errors};});
+    ok(b.n===100&&!b.o.length&&!b.errors.length,'Пътека 10: нива без решение',b);await p.context().close();}
+
+  console.log('ЗАПИС');{const p=await phone({coins:777,set:{lang:'bg'},st:{games:5},path:{orbit_:[3,2,1]},top:{hat:1}},{more:{p10:{li:4,stars:{0:3,1:2}},mg_friends:{done:{0:3},own:[0]}}});
+    const st=()=>p.evaluate(()=>[SAVE.coins,SAVE.path.orbit_,JSON.parse(localStorage.getItem('p10')).stars[1],JSON.parse(localStorage.getItem('mg_friends')).done[0]]),want=JSON.stringify([777,[3,2,1],2,3]);
+    await p.reload();await p.waitForSelector('.card');ok(JSON.stringify(await st())===want,'старият напредък се губи',await st());
+    const code=await p.evaluate(()=>bkEnc());await p.evaluate(()=>{for(const k of bkKeys())localStorage.removeItem(k);localStorage.setItem('mg_save','{"coins":1,"set":{"lang":"bg"},"ward":1}');location.reload();});await wait(400);await p.waitForSelector('.card');
+    await p.evaluate(()=>backupOpen());await p.fill('#bkIn',code);await p.evaluate(()=>{$('bkGo').onclick();$('bkGo').onclick();});await wait(400);await p.waitForSelector('.card');
+    ok(JSON.stringify(await st())===want,'„Копие на прогреса“ не връща всичко',await st());await clean(p,'грешка при записа');await p.context().close();
+    const n=await phone(null);await n.click('#bCont');await wait(500);ok(await n.evaluate(()=>GM.id==='sand_'&&PLV===0&&state==='play'),'новият играч не влиза в ниво 1 на Пясъчко');await clean(n,'грешка при нов играч');await n.context().close();}
+
+  console.log('БЕЗ ИНТЕРНЕТ');{const p=await phone({set:{lang:'bg'}},{sw:'allow'});await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:20000});await p.context().setOffline(true);await p.reload();await p.waitForSelector('.card');
+    ok(await p.locator('.card').count()===20,'менюто не се отваря');for(const id of ['sand_','path10_','friends_']){await p.evaluate(id=>playGame(id),id);await wait(900);const f=p.frames().find(f=>f!==p.mainFrame());ok(id==='sand_'?await p.evaluate(()=>state)==='play':f&&await f.evaluate(()=>typeof DATA==='object'||typeof LEVELS==='object'),id+' не тръгва');await p.evaluate(()=>leave());await wait(200);}
+    await p.context().close();}
+
+  console.log('ПОПРАВЕНИ ГРЕШКИ (да не се върнат)');{
+    let p=await phone({set:{lang:'bg'},st:{games:5},path:{rhythm_:Array(34).fill(1)}});await p.evaluate(()=>playGame('rhythm_'));await wait(12000);await p.click('#wok');await wait(1500);
+    ok(await p.evaluate(()=>state)==='play','„Пулс“, нов свят: песента тече зад картичката и нивото се губи');await p.context().close();
+    broken='/friends.html';p=await phone({set:{lang:'bg'}},{sw:'allow'});await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:20000}).catch(()=>{});broken=null;await p.goto(url.replace('index','friends'));
+    ok(await p.evaluate(()=>typeof DATA==='object'),'временна грешка при качване остава запомнена на телефона до следващата версия');await p.context().close();
+    p=await phone({set:{lang:'bg'},st:{games:5}});await p.evaluate(()=>{playGame('sheep_');toast('едно');toast('две');leave();window.seen=new Set();setInterval(()=>seen.add($('toast').textContent),20);});await wait(5500);
+    ok(await p.evaluate(()=>seen.has('едно')&&seen.has('две')),'две съобщения след игра: вижда се само последното');
+    await p.evaluate(()=>{SAVE.coins=100;SAVE.ach=Object.fromEntries(ACH.map(a=>[a.id,1]));persist();localStorage.setItem('mg_friends',JSON.stringify({done:Object.fromEntries(Array.from({length:50},(_,i)=>[i,3])),own:[0]}));playGame('friends_');});await wait(1200);
+    await p.frames().find(f=>f!==p.mainFrame()).evaluate(()=>pay(250));await wait(300);await p.evaluate(()=>leave());ok(await p.evaluate(()=>SAVE.coins===150&&JSON.parse(localStorage.getItem('mg_save')).coins===150),'покупка в „Приятели“ с още неполучени монети излиза по-евтино');
+    const q=await p.context().newPage();await q.goto(url);await q.waitForSelector('.card');await p.evaluate(()=>{SAVE.coins=900;persist();});await wait(300);await q.evaluate(()=>persist());await p.reload();await p.waitForSelector('.card');
+    ok(await p.evaluate(()=>SAVE.coins)===900,'играта, отворена на две места: старият екран изтрива новия напредък');await p.context().close();
+    for(const [kind,init,want] of [['blocked',()=>{Storage.prototype.setItem=()=>{throw new Error('забранено')}},/не позволява запис/],['bad',()=>{if(!sessionStorage.getItem('t')){sessionStorage.setItem('t','1');localStorage.setItem('mg_save','{счупен')}},/не се чете/]]){
+      const c=await browser.newContext({serviceWorkers:'block',locale:'bg-BG'}),w=await c.newPage();await w.addInitScript(init);await w.goto(url);
+      ok(await w.waitForFunction(r=>new RegExp(r).test(document.getElementById('toast').textContent),want.source,{timeout:12000}).then(()=>true,()=>false),'няма предупреждение за запис: '+kind);
+      if(kind==='bad')ok(await w.evaluate(()=>localStorage.getItem('topcho_bad'))==='{счупен','повреденият запис не е запазен настрана');await c.close();}}
+
+  await browser.close();server.close();
+  console.log('\n'+(bad?'ИМА ПРОБЛЕМИ: '+bad:'ВСИЧКО Е НАРЕД')+' · '+Math.round((Date.now()-T0)/1000)+' сек');process.exit(bad?1:0);
+})().catch(e=>{console.log('ПРОВЕРКАТА СПРЯ: '+e.stack);process.exit(1);});
