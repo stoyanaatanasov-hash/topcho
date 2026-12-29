@@ -1480,7 +1480,7 @@ function enterHow(g){
   /* първия път: едно изречение върху играта, без прозорец; игрите с обяснения по нива си ги казват сами */
   try{if(localStorage.getItem(g.id+'how'))return;localStorage.setItem(g.id+'how','1');}catch(e){return;}
   if(WHOLE.includes(PATH[g.id][0][1])&&g.id!=='arrows_')return;
-  const t=$('tip1');let q='';for(const x of (EN?HOW_EN:HOW)[g.id][1].match(/[^.]+[.]?/g))if(!q||(q+x).length<88)q+=x;else break;t.textContent='👆 '+q;t.style.top=g.id==='words_'?'34%':'';t.style.display='block';clearTimeout(tip1T);tip1T=setTimeout(tip1End,7000);
+  const t=$('tip1');let q='';for(const x of (EN?HOW_EN:HOW)[g.id][1].match(/[^.]+[.]?/g))if(!q||(q+x).length<88)q+=x;else break;t.textContent='👆 '+q;t.style.top={words_:'34%',lights_:'76%'}[g.id]||''; /* да не крие реда с първата буква и светналите квадратчета */t.style.display='block';clearTimeout(tip1T);tip1T=setTimeout(tip1End,7000);
 }
 $('help').onclick=()=>{if(state==='play')setPause(true);showHow(HOWG);};
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
