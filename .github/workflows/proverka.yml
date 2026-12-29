@@ -1,0 +1,21 @@
+name: Проверка на Топчо
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  proverka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright-core@1.66.1
+      - run: node tests/proverka.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snimki
+          path: tests/snimki
+          retention-days: 7
