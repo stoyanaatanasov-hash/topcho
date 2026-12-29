@@ -45,8 +45,10 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     ok(games.length===20&&await p.locator('.card').count()===20,'игрите не са 20',games.length);
     for(const g of games){const b0=bad;await p.click(`.card[data-id=${g.id}]`);await wait(700);
       if(g.ext){const f=p.frames().find(f=>f!==p.mainFrame());ok(f&&await f.evaluate(()=>document.body.innerText.length>40),g.id+' не се отвори');
-        if(lang==='en'&&f)ok(!/[а-я]/i.test((await f.evaluate(()=>document.body.innerText)).replace('Български','')),g.id+' има български текст');
-        await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});await p.click('#back');}
+        if(lang==='en'&&f)ok(!/[а-я]/i.test((await f.evaluate(()=>document.body.innerText))),g.id+' има български текст');
+        await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});
+        ok(await p.isVisible('#gname')&&await p.isVisible('#pz')===(g.id==='path10_'),g.id+' няма общата горна лента');
+        await p.click('#back');if(g.id==='path10_'){ok(await p.isVisible('#pause'),g.id+' „← Игри“ не пита с пауза');await p.click('#pout');}}
       else{ok(await p.evaluate(()=>state)==='play',g.id+' не тръгва');
         ok(await p.evaluate(()=>{const d=ctx.getImageData(0,0,cv.width,cv.height).data,s=new Set();for(let i=0;i<d.length;i+=4004)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);return s.size;})>12,g.id+' празен екран');
         await play(p,2600);await p.screenshot({path:path.join(SHOTS,lang+'-'+g.id+'.png')});
@@ -70,6 +72,26 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     await p.evaluate(()=>playGame('path10_'));await wait(900);const f=p.frames().find(f=>f!==p.mainFrame());
     const b=await f.evaluate(()=>{const o=[];LEVELS.forEach((l,i)=>{load(i);$('wintro').hidden=true;for(const c of l.s.slice(1)){go(c,true);if(!$('pick').hidden)$('nums').children[l.q[c]-1].click();}if(!solved())o.push(i+1);});return {n:LEVELS.length,o,errors};});
     ok(b.n===100&&!b.o.length&&!b.errors.length,'Пътека 10: нива без решение',b);await p.context().close();}
+
+  console.log('ОБЩА ЛЕНТА И ПАУЗА: „Пътека 10“ и „Приятели“');{const p=await phone({set:{lang:'bg',snd:true},st:{games:5}},{more:{p10:{li:4,stars:{0:3},sw:{0:1}},mg_friends:{done:{0:3},own:[0],seen:true}}});
+    const fr=()=>p.frames().find(f=>f!==p.mainFrame()),hud=()=>p.textContent('#hud');
+    await p.evaluate(()=>playGame('path10_'));await wait(900);ok(/Ниво 5/.test(await hud()),'Пътека 10: лентата не показва нивото',await hud());
+    await fr().evaluate(()=>go(L().s[1],true));await p.click('#pz');ok(await p.isVisible('#pause'),'Пътека 10 няма пауза');
+    await p.click('#snd');ok(await fr().evaluate(()=>snd)===false,'звукът от паузата не стига до Пътека 10');await p.click('#snd');
+    await p.click('#prst');ok(await fr().evaluate(()=>path.length)===1&&!await p.isVisible('#pause'),'Пътека 10: „Отначало“ не връща нивото');
+    await fr().evaluate(()=>{for(const c of L().s.slice(1)){go(c,true);if(!$('pick').hidden)$('nums').children[L().q[c]-1].click();}});await fr().waitForFunction(()=>!$('winp').hidden);
+    await p.click('#pz');await wait(4500);ok(await fr().evaluate(()=>li)===4,'Пътека 10: на пауза минава само на следващото ниво');
+    await p.click('#pgo');await fr().waitForFunction(()=>li===5,null,{timeout:6000}).catch(()=>ok(false,'Пътека 10: след пауза не продължава нататък'));ok(/Ниво 6/.test(await hud()),'Пътека 10: лентата не се обновява',await hud());
+    await p.click('#pz');await p.click('#pmenu');ok(await fr().isVisible('#map'),'Пътека 10: „Нива и режими“ не отваря нивата');
+    await p.goBack();ok(await p.isVisible('#pause'),'Пътека 10: „назад“ на телефона не прави пауза');await p.click('#pout');ok(await p.isVisible('#hub'),'Пътека 10: не излиза от паузата');await wait(400);
+    await p.evaluate(()=>playGame('friends_'));await wait(900);ok(!await p.isVisible('#pz'),'Приятели: пауза в менюто, където няма ниво');
+    await fr().click('#play');await wait(300);ok(/Ниво 2/.test(await hud())&&await p.isVisible('#pz'),'Приятели: лентата не показва нивото',await hud());
+    await fr().evaluate(()=>set(G.sol[0],2));const sec=()=>fr().evaluate(()=>Date.now()-G.t0),t0=await sec();await p.click('#pz');await wait(2500);await p.click('#pgo');ok(await sec()-t0<1500,'Приятели: времето тече на пауза');
+    await p.click('#pz');await p.click('#pout');await wait(400);await p.evaluate(()=>playGame('friends_'));await wait(900);await fr().click('#play');ok(await fr().evaluate(()=>G.m[G.sol[0]])===2,'Приятели: нивото не се пази след излизане от паузата');
+    await p.click('#pz');await p.click('#prst');ok(await fr().evaluate(()=>foxes().length)===0,'Приятели: „Отначало“ не чисти дъската');
+    ok(await p.evaluate(()=>$('hud').getBoundingClientRect().bottom<=EXT.getBoundingClientRect().top),'долният ред на лентата се крие зад играта');
+    await p.click('#pz');await p.click('#pmenu');await wait(200);ok(await fr().isVisible('#home')&&!await p.isVisible('#pz')&&!(await hud()).trim(),'Приятели: „Нива и режими“ не връща в менюто');
+    await clean(p,'грешка в общата лента');await p.context().close();}
 
   console.log('РОБОТИ В ИГРАТА: стигат ли се целите на най-трудните нива');
   for(const id in BOTS){const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
