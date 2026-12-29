@@ -3,11 +3,8 @@
 // GitHub я пуска сам при всяко качване. Докладът се копира цял от екрана или от раздел Actions.
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright-core'),{R,cut}=require('./roboti.js');
 const ROOT=path.join(__dirname,'..'),SHOTS=path.join(__dirname,'snimki'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),html=read('index.html');
-let bad=0,known=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let bad=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ok=(good,what,why='')=>{if(!good){bad++;console.log('   ✗ '+what+(why?': '+(typeof why==='string'?why:JSON.stringify(why)).slice(0,300):''));}return good;};
-// вече намерен проблем, който чака решение: казва се, но не проваля проверката. Поправен ли е, редът става ok(...)
-const waiting=(good,what)=>{if(!good)known++;console.log('   '+(good?'✓ вече е поправен, направи го задължителен: ':'• известен проблем: ')+what);};
-
 function files(){console.log('ФАЙЛОВЕ');
   const v=/APPVER='([\d.]+)'/.exec(html)[1];
   ok(new RegExp("const VERS=\\[\\s*\\['"+v.replace('.','\\.')+"'").test(html),'„Какво ново“ няма версия '+v);
@@ -55,7 +52,7 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
         if(lang==='en'){const cy=await p.evaluate(()=>document.body.innerText.split('\n').filter(x=>CYR.test(x)));ok(!cy.length,g.id+' има български текст',cy);}
         await p.evaluate(()=>leave());}
       await wait(250);ok(await p.isVisible('#hub'),g.id+' не се връща в менюто');await clean(p,g.id+' грешка в играта');if(bad===b0)console.log('   ✓ '+g.name);}
-    if(lang==='en'){const m=await p.evaluate(()=>[...MISS]),old=['Топчо','🔒 5×6 Майстор'],now=m.filter(x=>!old.includes(x));ok(!now.length,'непреведени надписи',now);waiting(m.length===now.length,'на английски остават на български: '+old.join(', '));}
+    if(lang==='en'){const m=await p.evaluate(()=>[...MISS]);ok(!m.length,'непреведени надписи',m);}
     for(const s of ['#bShop','#bAch','#bDay','#bSet','#bMe']){await p.click(s);await wait(150);ok(await p.isVisible('#modal'),'не се отваря '+s);await p.evaluate(()=>closeModal());}
     await clean(p,'грешка в екраните');await p.context().close();}
 
@@ -82,18 +79,22 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     ok(await p.locator('.card').count()===20,'менюто не се отваря');for(const id of ['sand_','path10_','friends_']){await p.evaluate(id=>playGame(id),id);await wait(900);const f=p.frames().find(f=>f!==p.mainFrame());ok(id==='sand_'?await p.evaluate(()=>state)==='play':f&&await f.evaluate(()=>typeof DATA==='object'||typeof LEVELS==='object'),id+' не тръгва');await p.evaluate(()=>leave());await wait(200);}
     await p.context().close();}
 
-  console.log('НАМЕРЕНИ НА 29.12, ЧАКАТ РЕШЕНИЕ');{
+  console.log('ПОПРАВЕНИ ГРЕШКИ (да не се върнат)');{
     let p=await phone({set:{lang:'bg'},st:{games:5},path:{rhythm_:Array(34).fill(1)}});await p.evaluate(()=>playGame('rhythm_'));await wait(12000);await p.click('#wok');await wait(1500);
-    waiting(await p.evaluate(()=>state)==='play','„Пулс“, нов свят: песента тече зад картичката и нивото се губи');await p.context().close();
+    ok(await p.evaluate(()=>state)==='play','„Пулс“, нов свят: песента тече зад картичката и нивото се губи');await p.context().close();
     broken='/friends.html';p=await phone({set:{lang:'bg'}},{sw:'allow'});await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:20000}).catch(()=>{});broken=null;await p.goto(url.replace('index','friends'));
-    waiting(await p.evaluate(()=>typeof DATA==='object'),'временна грешка при качване остава запомнена на телефона до следващата версия');await p.context().close();
+    ok(await p.evaluate(()=>typeof DATA==='object'),'временна грешка при качване остава запомнена на телефона до следващата версия');await p.context().close();
     p=await phone({set:{lang:'bg'},st:{games:5}});await p.evaluate(()=>{playGame('sheep_');toast('едно');toast('две');leave();window.seen=new Set();setInterval(()=>seen.add($('toast').textContent),20);});await wait(5500);
-    waiting(await p.evaluate(()=>seen.has('едно')&&seen.has('две')),'две съобщения след игра: вижда се само последното');
+    ok(await p.evaluate(()=>seen.has('едно')&&seen.has('две')),'две съобщения след игра: вижда се само последното');
     await p.evaluate(()=>{SAVE.coins=100;SAVE.ach=Object.fromEntries(ACH.map(a=>[a.id,1]));persist();localStorage.setItem('mg_friends',JSON.stringify({done:Object.fromEntries(Array.from({length:50},(_,i)=>[i,3])),own:[0]}));playGame('friends_');});await wait(1200);
-    await p.frames().find(f=>f!==p.mainFrame()).evaluate(()=>pay(250));await wait(300);await p.evaluate(()=>leave());waiting(await p.evaluate(()=>SAVE.coins)===150,'покупка в „Приятели“ с още неполучени монети излиза по-евтино');
-    const q=await p.context().newPage();await q.goto(url);await q.waitForSelector('.card');await p.evaluate(()=>{SAVE.coins=900;persist();});await q.evaluate(()=>persist());await p.reload();await p.waitForSelector('.card');
-    waiting(await p.evaluate(()=>SAVE.coins)===900,'играта, отворена на две места: старият екран изтрива новия напредък');await p.context().close();}
+    await p.frames().find(f=>f!==p.mainFrame()).evaluate(()=>pay(250));await wait(300);await p.evaluate(()=>leave());ok(await p.evaluate(()=>SAVE.coins===150&&JSON.parse(localStorage.getItem('mg_save')).coins===150),'покупка в „Приятели“ с още неполучени монети излиза по-евтино');
+    const q=await p.context().newPage();await q.goto(url);await q.waitForSelector('.card');await p.evaluate(()=>{SAVE.coins=900;persist();});await wait(300);await q.evaluate(()=>persist());await p.reload();await p.waitForSelector('.card');
+    ok(await p.evaluate(()=>SAVE.coins)===900,'играта, отворена на две места: старият екран изтрива новия напредък');await p.context().close();
+    for(const [kind,init,want] of [['blocked',()=>{Storage.prototype.setItem=()=>{throw new Error('забранено')}},/не позволява запис/],['bad',()=>{if(!sessionStorage.getItem('t')){sessionStorage.setItem('t','1');localStorage.setItem('mg_save','{счупен')}},/не се чете/]]){
+      const c=await browser.newContext({serviceWorkers:'block',locale:'bg-BG'}),w=await c.newPage();await w.addInitScript(init);await w.goto(url);
+      ok(await w.waitForFunction(r=>new RegExp(r).test(document.getElementById('toast').textContent),want.source,{timeout:12000}).then(()=>true,()=>false),'няма предупреждение за запис: '+kind);
+      if(kind==='bad')ok(await w.evaluate(()=>localStorage.getItem('topcho_bad'))==='{счупен','повреденият запис не е запазен настрана');await c.close();}}
 
   await browser.close();server.close();
-  console.log('\n'+(bad?'ИМА ПРОБЛЕМИ: '+bad:'ВСИЧКО Е НАРЕД')+' · известни, чакащи решение: '+known+' · '+Math.round((Date.now()-T0)/1000)+' сек');process.exit(bad?1:0);
+  console.log('\n'+(bad?'ИМА ПРОБЛЕМИ: '+bad:'ВСИЧКО Е НАРЕД')+' · '+Math.round((Date.now()-T0)/1000)+' сек');process.exit(bad?1:0);
 })().catch(e=>{console.log('ПРОВЕРКАТА СПРЯ: '+e.stack);process.exit(1);});
