@@ -174,7 +174,7 @@ body:not(.calm) :is(.ico.topcho,svg.me,#mascot) .lid{animation:ilid 7.3s infinit
 /* панел: ниво и днешна тройка */
 #me{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
 .tri{border-radius:20px;background:#00000038;box-shadow:inset 0 1px 0 #ffffff33,0 6px 14px #0003;padding:10px 12px}
-#hhead h1{font-size:19px;line-height:1.05}.ico.topcho{width:150px;height:186px;overflow:visible}.evo .ico.topcho{width:72px;height:89px}.evo b,.evo small{display:block;text-align:center}.evo.lock .ico.topcho{filter:brightness(0) invert(1);opacity:.2}
+#hhead h1{font-size:19px;line-height:1.05}@media(max-width:360px){#hhead h1{font-size:16px}#coins{font-size:17px;padding:6px 9px}}.ico.topcho{width:150px;height:186px;overflow:visible}.evo .ico.topcho{width:72px;height:89px}.evo b,.evo small{display:block;text-align:center}.evo.lock .ico.topcho{filter:brightness(0) invert(1);opacity:.2}
 .tri small{opacity:.85;font-size:12px}
 .card u{display:block;height:7px;border-radius:4px;background:#0006;margin:4px 0;overflow:hidden}.card s{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#fff0a0)}
 .tri p{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}.tri>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -1197,7 +1197,7 @@ function openMenu(t,res,btn){
   $('mr').innerHTML=res||'';$('go').textContent=btn;$('menu').classList.toggle('over',state==='over');
   renderDif();renderLevels();renderPath();renderCal();dayButton();$('share').style.display=state==='over'?'':'none';$('menu').style.display='flex';$('hud').textContent='';
   /* „Пак“ е само след свободна игра; иначе главният бутон е нивото */
-  const over=state==='over',fr=!WHOLE.includes(PATH[GM.id][0][1])||GM.id==='arrows_';$('go').style.display=over&&PLV<0&&!RUN.day?'':'none';$('mode').open=over&&PLV<0&&!RUN.day;
+  const over=state==='over',fr=!WHOLE.includes(PATH[GM.id][0][1])||GM.id==='arrows_';$('go').style.display=over&&PLV<0?'':'none';if(over&&RUN.day)$('go').textContent=EN?'📅 Retry the daily':'📅 Дневното пак';$('mode').open=over&&PLV<0&&!RUN.day;
   $('mode').style.display=fr||DAYGAMES.includes(GM.id)?'':'none';$('free').style.display=fr?'':'none';
   $('free').textContent=KEEPS.includes(GM.id)&&store.get('save'+LEVEL,null)?(EN?'▶ Continue the saved game':'▶ Продължи запазената игра'):(EN?'∞ Endless game':'∞ Игра без край');
 }
@@ -1226,7 +1226,7 @@ function gameOver(score,title,stars,win){
 function countUp(n){const el=$('sc'),t0=performance.now();if(!el||n<=0)return;
   (function step(t){const k=Math.max(0,Math.min(1,(t-t0)/700));el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1&&el.isConnected)requestAnimationFrame(step);})(t0);}
 $('lgo').onclick=()=>playLevel(PSEL);
-$('go').onclick=(e,day,pl)=>{if(pl==null&&!day&&state==='over'&&PLV>=0){playLevel(PLV);return;}PLV=pl==null?-1:pl;if(!day)DAYRUN=false;best=store.get(bKey(),0);if(dif()!==1)log('трудност '+DIFN[dif()]);$('menu').style.display='none';state='play';NR.k=0;NR.done=false;RUN={coins:0,bonus:0,day:DAYRUN};BAN=null;MK=0;shareExtra='';showFinger(GM.id);try{G.begin();}catch(e){showErr('begin: '+e.message)}
+$('go').onclick=(e,day,pl)=>{if(e&&state==='over'&&RUN.day){$('dayb').onclick();return;}if(pl==null&&!day&&state==='over'&&PLV>=0){playLevel(PLV);return;}PLV=pl==null?-1:pl;if(!day)DAYRUN=false;best=store.get(bKey(),0);if(dif()!==1)log('трудност '+DIFN[dif()]);$('menu').style.display='none';state='play';NR.k=0;NR.done=false;RUN={coins:0,bonus:0,day:DAYRUN};BAN=null;MK=0;shareExtra='';showFinger(GM.id);try{G.begin();}catch(e){showErr('begin: '+e.message)}
   if(theme()&&PLV>=0){const n=wOf(PLV);SAVE.seenW=SAVE.seenW||{};if(n>(SAVE.seenW[GM.id]||0)){SAVE.seenW[GM.id]=n;persist();hideFinger();worldCard(n);}}};
 /* ---- вход ---- */
 function pt(e){return {x:e.clientX/V.s-V.ox,y:e.clientY/V.s};}
