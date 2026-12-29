@@ -1028,7 +1028,7 @@ colors_:path([0,0,0],['walls',[4,7,10],[30,38,46]],['walls',[6,9,13],[34,42,50]]
 gravity_:path([0,0,0],['score',[180,230,290],[850,1100,1350]],['score',[200,280,360],[950,1200,1450]],['coins',[8,11,14],[14,19,24]]),
 pairs_:path([0,1,2],['pstars',[1,2,3],[1,2,3]],['pstreak',[2,3,4],[3,5,6]]),
 lights_:path([0,1,1],['llevel',[3,4,5],[8,10,11]],['lclean',[1,2,3],[4,5,6]],['score',[100,200,300],[300,450,600]]),
-numbers_:path([1,0,0],['nmax',[5,6,7],[9,10,11],true],['nmerge',[30,50,80],[150,220,300]],['score',[500,1000,1500],[3000,4500,6000]],['nmulti',[2,3,4],[2,3,4]]),
+numbers_:path([0,0,0],['nmax',[5,6,7],[9,10,11],true],['nmerge',[30,50,80],[150,220,300]],['score',[500,1000,1500],[3000,4500,6000]],['nmulti',[2,3,4],[2,3,4]]),
 words_:path([0,1,2],['wrem',[1,2,3],[2,3,4]]),
 quiz_:path([0,1,2,3,4,5],['qright',[5,7,9],[9,11,12]],['qstreak',[3,5,7],[6,8,10]],['qfast',[3,5,7],[6,8,10]]),
 blocks_:path([0,0,1],['blines',[3,5,8],[18,25,32]],['score',[200,350,500],[2000,2800,3600]],['bstreak',[2,3,4],[3,4,5]],['bmulti',[1,2,3],[2,3,3]])
@@ -1730,8 +1730,8 @@ function draw(){
       }
   if(state==='play'&&!fly){
     const {p:hit,t:L,vx,vy}=aim(ang);
-    const pu=.5+.5*Math.sin(tm*16),pro=PLV>=35;ctx.setLineDash(hit&&!pro?[]:[2,9]);ctx.lineCap='round';ctx.lineWidth=hit&&!pro?7+pu*3:3; /* верен прицел: плътна дебела линия, не само цвят */
-    ctx.strokeStyle=hit&&!pro?'#5dff9a':'#ffffff55'; /* помощта намалява: „СЕГА!“ до ниво 12, линията до 35 */
+    const pu=.5+.5*Math.sin(tm*16),pro=PLV>=12;ctx.setLineDash(hit&&!pro?[]:[2,9]);ctx.lineCap='round';ctx.lineWidth=hit&&!pro?7+pu*3:3; /* верен прицел: плътна дебела линия, не само цвят */
+    ctx.strokeStyle=hit&&!pro?'#5dff9a':'#ffffff55'; /* помощта („СЕГА!“ и дебелата линия) е до ниво 12 */
     ctx.beginPath();ctx.moveTo(pos.x,SY(pos.y));ctx.lineTo(pos.x+vx*L,SY(pos.y+vy*L));ctx.stroke();
     ctx.setLineDash([]);
     if(hit){
@@ -1976,7 +1976,7 @@ function onUp(){
 function onKey(k){const d=k==='arrowleft'?-1:k==='arrowright'?1:0;if(d)tx=Math.max(50,Math.min(350,Math.floor(tx/SEGW)*SEGW+50+d*SEGW));else if(k===' '||k==='arrowup'){ci=(ci+1)%ncol();pop=.18;tone(300+ci*120,.07,'triangle',.12);}else return false;return true;}
 function addWall(){
   /* само един цвят е отворен, останалото е сиво - и обикновено не е предишният */
-  const n=ncol(),seg=[9,9,9,9],open=PLV>=0&&PLV<6?3:wn<12?2:1; /* 9 = затворено; първите нива искат само цвят */
+  const n=ncol(),seg=[9,9,9,9],open=wn<12?2:1; /* 9 = затворено */
   if(rnd()<.75||lastC>=n)lastC=(lastC+1+Math.floor(rnd()*(n-1)))%n;
   for(let k=0;k<open;){const i=Math.floor(rnd()*4);if(seg[i]===9){seg[i]=lastC;k++;}}
   const w={y:-TH,seg,passed:false,type:'n',age:0};
@@ -2132,7 +2132,7 @@ function spawn(){
   else o={k,x:430,w:12,h:LH,ph:rnd()*2.4,age:0,side};
   obs.push(o);if(route.length<12)route.push([k,Math.round(o.w),o.side]);
   if(rnd()<.55)for(let i=0,y=rnd()<.5?1:-1;i<3;i++)items.push({x:o.x+100+i*26,y,got:false});
-  gap=(DAYRUN?210+Math.min(at*.12,160):speed)*(Math.max(1,1.4-at/1800-Math.max(0,PLV)*.003)+rnd()*0.55)*byDif(1.2,1,.85)+o.w+(k==='ls'?60:0)+(at<80?90:0);
+  gap=(DAYRUN?210+Math.min(at*.12,160):speed)*(Math.max(1,1.15-at/1800-Math.max(0,PLV)*.003)+rnd()*0.55)*byDif(1.2,1,.85)+o.w+(k==='ls'?60:0)+(at<80?30:0);
   laid+=gap;
 }
 function laserOn(o){const t=(o.age+o.ph)%2.4;return t>=.9&&t<1.5;}
@@ -2366,8 +2366,8 @@ return {floor:()=>{layout();return Math.max(...cards.map(c=>c.y))+chh;},peek:()=
 })()}));
 GAMES.push(Object.assign({"id":"lights_","name":"Искри","col":"#1f5f8a","rate":0.02,"cal":false,"levels":[{"n":"Спокойно"},{"n":"Нормално"}],"skins":[{"n":"Класик","c":["#ffd23f","#5dd67a","#ff6b6b"],"bg":"#141d38","p":0},{"n":"Море","c":["#6fe0ff","#4fe0a8","#ff8a7a"],"bg":"#0c2436","p":300},{"n":"Неон","c":["#ff4dc4","#2fffd0","#ff8a3d"],"bg":"#0a0a18","p":400}]},{api:(function(){
 /* <логика-lights> (чиста, без екран - тества се отделно) */
-const side=l=>l<3?3:l<6?4:l<9?5:6;
-const count=l=>Math.min(l+2,Math.floor(side(l)*side(l)*.45));
+const side=l=>l<6?4:l<9?5:6;
+const count=l=>Math.min(Math.max(4,l+2),Math.floor(side(l)*side(l)*.45));
 function pattern(n,k,rnd){const a=[...Array(n*n).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,k);}
 const starsFor=l=>l>=10?3:l>=7?2:l>=5?1:0;
 /* </логика-lights> */
