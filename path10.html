@@ -172,17 +172,17 @@ function worldMap(){const l=$("wlist");l.innerHTML="";WORLDS.forEach((w,wi)=>{co
  ["winp","pick","map","gal","wintro"].forEach(p=>$(p).hidden=true);$("wmap").hidden=false}
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches||(()=>{try{return (JSON.parse(localStorage.getItem("mg_save")).set||{}).gfx==="lite"}catch(e){return false}})(); /* вкл. „По-малко ефекти“ от хъба */
 if(RM){document.getElementById("deco").hidden=true;document.documentElement.classList.add("lite");}
-let earned=[],bon={a:1,b:1,c:1},got={},endShown=false,replaying=false,relax=false,ach={},clean={},streak=0,newAch=[],li=0,path=[],q={},stars={},times={},log=[],errors=[],drag=false,hints=0,backs=0,backing=false,t0=0,pics={},seenW={},vib=true,snd=false,AC=null,lastBuzz=0,lang="bg",ws=0;
-try{const s=JSON.parse(localStorage.getItem("p10")||"{}");li=Math.min(s.li||0,LEVELS.length-1);stars=s.stars||{};vib=s.vib!==false;snd=s.snd!==false;pics=s.pics&&typeof s.pics==="object"?s.pics:{};seenW=s.sw&&typeof s.sw==="object"?s.sw:{};lang=s.lang==="en"?"en":"bg";my=typeof s.my==="string"?s.my:"";bon=s.bon&&typeof s.bon==="object"?{a:+s.bon.a||0,b:+s.bon.b||0,c:+s.bon.c||0}:{a:1,b:1,c:1};got=s.got&&typeof s.got==="object"?s.got:{};relax=s.relax===true;ach=s.ach&&typeof s.ach==="object"?s.ach:{};clean=s.clean&&typeof s.clean==="object"?s.clean:{};streak=+s.streak||0}catch(e){}
+let cur0=null,earned=[],bon={a:1,b:1,c:1},got={},endShown=false,replaying=false,relax=false,ach={},clean={},streak=0,newAch=[],li=0,path=[],q={},stars={},times={},log=[],errors=[],drag=false,hints=0,backs=0,backing=false,t0=0,pics={},seenW={},vib=true,snd=false,AC=null,lastBuzz=0,lang="bg",ws=0;
+try{const s=JSON.parse(localStorage.getItem("p10")||"{}");cur0=s.cur;li=Math.min(s.li||0,LEVELS.length-1);stars=s.stars||{};vib=s.vib!==false;snd=s.snd!==false;pics=s.pics&&typeof s.pics==="object"?s.pics:{};seenW=s.sw&&typeof s.sw==="object"?s.sw:{};lang=s.lang==="en"?"en":"bg";my=typeof s.my==="string"?s.my:"";bon=s.bon&&typeof s.bon==="object"?{a:+s.bon.a||0,b:+s.bon.b||0,c:+s.bon.c||0}:{a:1,b:1,c:1};got=s.got&&typeof s.got==="object"?s.got:{};relax=s.relax===true;ach=s.ach&&typeof s.ach==="object"?s.ach:{};clean=s.clean&&typeof s.clean==="object"?s.clean:{};streak=+s.streak||0}catch(e){}
 /* в хъба звукът и вибрацията идват от общите настройки */
 try{const h=localStorage.getItem("mg_save");if(h){const c=JSON.parse(h).set||{};snd=c.snd!==false;vib=c.vib!==false;lang=c.lang==="en"?"en":"bg"}}catch(e){errors.push("set "+e.message)}
 const tell=m=>parent!==window&&parent.postMessage(m,"*");
 /* общата лента и паузата са в index.html; paused спира отброяването към следващото ниво */
 let paused=false;
-window.HUB={pause:(v,ms)=>{paused=v;if(!v)t0+=ms},restart:()=>custom?playMy(my):load(li),levels:()=>openMap(),snd:on=>{snd=on;save()}};
+window.HUB={pause:(v,ms)=>{paused=v;if(!v)t0+=ms},kept:()=>!custom,restart:()=>custom?playMy(my):load(li),levels:()=>openMap(),snd:on=>{snd=on;save()}};
 /* втори отворен екран: взимаме по-доброто от двата напредъка */
 addEventListener("storage",e=>{if(e.key!=="p10"||!e.newValue)return;try{const s=JSON.parse(e.newValue);for(const k in s.stars)stars[k]=Math.max(stars[k]||0,s.stars[k]);Object.assign(got,s.got);Object.assign(ach,s.ach);Object.assign(pics,s.pics);Object.assign(clean,s.clean);Object.assign(seenW,s.sw);if(s.bon)bon=s.bon}catch(x){errors.push("sync "+x.message)}});
-const save=()=>{try{localStorage.setItem("p10",JSON.stringify({li,stars,vib,lang,snd,pics,bon,got,relax,ach,clean,streak,sw:seenW,my}))}catch(e){}};
+const save=()=>{try{const cur=custom||path.length<2||solved()?null:{li,path,q,hints,backs};localStorage.setItem("p10",JSON.stringify({cur,li,stars,vib,lang,snd,pics,bon,got,relax,ach,clean,streak,sw:seenW,my}))}catch(e){}};
 const NOTES=[523,587,659,784,880,1047,1175,1319,1568,1760];
 function tone(f,d,ty,v,at){try{const c=AC,t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}catch(e){errors.push("snd "+e.message)}}
 function sfx(k,x){if(!snd)return;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==="suspended")AC.resume();
@@ -248,7 +248,7 @@ function draw(msg,popped){const{s,g,seg}=state(),l=L();const open=l.d!==undefine
  $("bon").style.display=!custom&&li<10&&!stars[10]?"none":"";/* трите помощи идват от ниво 11, за да е чист първият екран */
  tell({mgBar:custom?{t:"✏️ "+ed("mine"),s:""}:{t:t("lvl")+" "+(li+1),s:WORLDS[worldOf(li)].e+" "+wname(WORLDS[worldOf(li)])+(stars[li]?" · "+"★".repeat(stars[li]):"")+(relax?" 😌":"")}});
  $("msg").textContent=msg||(solved()?t("solved"):path.length===TOT()?t("lastSeg"):s?t("sum",s,10-s):t("newSeg"));
- $("undo").disabled=$("reset").disabled=path.length<2;}
+ $("undo").disabled=$("reset").disabled=path.length<2;if(!replaying)save()}
 function back(len){if(!backing){backs++;backing=true}path=path.slice(0,len);note("назад до дължина "+len);buzz(8,60);sfx("back");draw()}
 const mkpic=()=>{const l=L(),a=Array(l.v.length).fill(0),sg=state().seg;path.forEach((c,k)=>{a[c]=sg[k]%COL.length});return a.join("")};
 const msvg=(p,n)=>{let h=`<svg viewBox="0 0 ${n*10} ${n*10}" aria-hidden="true">`;for(let i=0;i<n*n;i++)h+=`<rect x="${i%n*10+.6}" y="${Math.floor(i/n)*10+.6}" width="8.8" height="8.8" rx="2.2" fill="${COL[+p[i]]}"/>`;return h+"</svg>"};
@@ -393,5 +393,8 @@ $("edx").onclick=()=>$("ed").hidden=true;
 $("edplay").onclick=()=>playMy(edBuild());
 $("edcopy").onclick=async()=>{const c=edBuild();my=c;save();try{await navigator.clipboard.writeText(c);$("edt").textContent=ed("copied")}catch(e){const i=$("edin");i.hidden=false;i.value=c;i.select()}};
 $("edload").onclick=()=>{const i=$("edin");if(i.hidden){i.hidden=false;i.value="";i.placeholder=ed("ph");i.focus();return}playMy(i.value)};
-load(li);applyLang();
+/* продължава започнатото ниво */
+const back0=cur0;load(li);
+if(back0&&back0.li===li&&Array.isArray(back0.path)&&back0.path[0]===start()&&back0.path.length<TOT()&&back0.path.every(c=>Number.isInteger(c)&&c>=0&&c<L().v.length)){path=back0.path;q=Object.assign(q,back0.q);hints=+back0.hints||0;backs=+back0.backs||0;$("wintro").hidden=true;draw()}
+applyLang();
 </script></body></html>

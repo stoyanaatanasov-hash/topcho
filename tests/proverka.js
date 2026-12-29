@@ -15,7 +15,7 @@ function files(){console.log('ФАЙЛОВЕ');
   console.log('   версия '+v);}
 
 // нива, за които роботът не е достатъчно сръчен; не значи, че нивото е невъзможно
-const HARD={sand_:[99,100,101,110,113,114,118]};
+const HARD={};
 function robots(){console.log('РОБОТИ: може ли да се мине всяко ниво');
   for(const id in R){const t=Date.now(),{n,bad:b}=R[id](id==='friends_'?read('friends.html'):html),skip=HARD[id]||[],fail=b.filter(x=>!skip.includes(x));
     ok(!fail.length,id+' нива, които роботът не минава',fail);console.log('   '+id+' '+(n-b.length)+' от '+n+(b.length?' (непроверени: '+b.join(', ')+')':'')+' · '+Math.round((Date.now()-t)/1000)+' сек');}}
@@ -77,6 +77,7 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     const fr=()=>p.frames().find(f=>f!==p.mainFrame()),hud=()=>p.textContent('#hud');
     await p.evaluate(()=>playGame('path10_'));await wait(900);ok(/Ниво 5/.test(await hud()),'Пътека 10: лентата не показва нивото',await hud());
     await fr().evaluate(()=>go(L().s[1],true));await p.click('#pz');ok(await p.isVisible('#pause'),'Пътека 10 няма пауза');
+    ok(/се пази/.test(await p.textContent('#pinfo')),'Пътека 10: паузата не казва, че нивото се пази');await p.click('#pout');await wait(400);await p.evaluate(()=>playGame('path10_'));await wait(900);ok(await fr().evaluate(()=>li===4&&path.length===2),'Пътека 10: започнатото ниво не се пази');await p.click('#pz');
     await p.click('#snd');ok(await fr().evaluate(()=>snd)===false,'звукът от паузата не стига до Пътека 10');await p.click('#snd');
     await p.click('#prst');ok(await fr().evaluate(()=>path.length)===1&&!await p.isVisible('#pause'),'Пътека 10: „Отначало“ не връща нивото');
     await fr().evaluate(()=>{for(const c of L().s.slice(1)){go(c,true);if(!$('pick').hidden)$('nums').children[L().q[c]-1].click();}});await fr().waitForFunction(()=>!$('winp').hidden);
@@ -103,6 +104,10 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     await p.click('#bSet');await p.evaluate(()=>closeModal());await wait(400);ok(await p.evaluate(()=>!(history.state&&history.state.mg)),'след затворен прозорец „назад“ не прави нищо първия път');
     await p.click('#bSet');await p.evaluate(()=>{closeModal();playGame('sheep_');});await wait(500);await p.goBack();ok(await p.isVisible('#pause'),'„назад“ в игра не прави пауза');
     await clean(p,'грешка в първите 30 секунди');await p.context().close();}
+
+  {const p=await phone({set:{lang:'bg'},st:{games:7}});const U={'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1':'ios','Mozilla/5.0 (Linux; Android 15; wv) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36 [FB_IAB/Orca-Android;FBAV/500.0]':'app','Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36':'any'};
+    for(const u in U)ok(await p.evaluate(u=>whereAmI(u,false),u)===U[u],'не разпознава браузъра',u);ok(await p.evaluate(()=>whereAmI('iPhone',true))==='any','iPhone от началния екран получава излишно предупреждение');
+    await wait(1500);ok(await p.evaluate(()=>LOG.some(x=>/защитен запис/.test(x))&&SAVE.bkAsked==='any'),'играта не моли браузъра да пази записа');await p.context().close();}
 
   console.log('РОБОТИ В ИГРАТА: стигат ли се целите на най-трудните нива');
   for(const id in BOTS){const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');

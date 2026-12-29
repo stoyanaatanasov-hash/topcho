@@ -235,7 +235,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:4px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='8.5';
+const APPVER='8.6';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -262,6 +262,15 @@ try{localStorage.setItem('topcho_t','1');localStorage.removeItem('topcho_t');}ca
 try{const raw=localStorage.getItem('mg_save');
   if(raw)try{readSave(raw);}catch(e){SAVEBAD='bad';log('повреден запис: '+e.message);localStorage.setItem('topcho_bad',raw);} /* пазим го, за да може да се спаси */
 }catch(e){SAVEBAD=SAVEBAD||'blocked';}
+/* пази ли браузърът записа: в Messenger и подобни е отделен, а Safari го трие след 7 дни без влизане, ако играта не е на началния екран */
+const KEEPW={app:['⚠️ Играеш вътре в друго приложение и напредъкът може да се загуби. Отвори играта в Chrome или Safari','⚠️ You are playing inside another app and may lose your progress. Open the game in Chrome or Safari'],
+ ios:['💾 Safari може да изтрие напредъка след 7 дни без игра. Натисни „Сподели“ и „Към началния екран“','💾 Safari may delete your progress after 7 days without playing. Tap Share, then Add to Home Screen'],
+ any:['💾 Прогресът се пази само на това устройство. Запази копие от Настройки','💾 Progress is saved only on this device. Save a backup in Settings']};
+const whereAmI=(u=navigator.userAgent,home=navigator.standalone||matchMedia('(display-mode:standalone)').matches)=>/FBAN|FBAV|FB_IAB|Instagram|Viber|; wv\)/.test(u)?'app':/iPhone|iPad|iPod/.test(u)&&!home?'ios':'any';
+let keepAsked=false;
+function keepSafe(){const n=SAVE.st.games||0,w=whereAmI();
+  if(n>=3&&!keepAsked&&navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent)){keepAsked=true;navigator.storage.persist().then(k=>log('защитен запис: '+(k?'да':'не')),e=>log('защитен запис: '+e.message));} /* Firefox пита с прозорец */
+  if(n>={app:1,ios:3,any:6}[w]&&SAVE.bkAsked!==w&&(w!=='any'||!SAVE.bk&&!SAVE.bkAsked)){SAVE.bkAsked=w;persist();setTimeout(()=>toast(KEEPW[w][EN?1:0]),1500);}}
 function saveWarn(){if(!SAVEBAD)return;log('запис: '+SAVEBAD);toast('⚠️ '+(SAVEBAD==='bad'?(EN?'Saved progress could not be read. Starting over.':'Запазеният прогрес не се чете. Започваш отначало.'):(EN?'The browser does not allow saving. Progress will be lost.':'Браузърът не позволява запис. Прогресът няма да се запази.')));}
 setTimeout(saveWarn,3500);
 function persist(){try{localStorage.setItem('mg_save',JSON.stringify(SAVE));}catch(e){if(!SAVEBAD){SAVEBAD='blocked';setTimeout(saveWarn,0);}}}
@@ -972,7 +981,7 @@ const sPut=o=>{if(DAYRUN)return;if(PLV<0)store.set('save'+LEVEL,o);else if(o)sto
 const live=()=>state==='play'||state==='ext'&&extOn; /* има какво да се спре */
 function setPause(v){
   if(v===paused||cardOpen())return;paused=v;$('pause').style.display=v?'flex':'none';log(v?'пауза':'продължи');
-  if(v){hideFinger();tip1End();persist();pausedAt=performance.now();FX.sh=0;const a=$('pause').querySelector('.actor');if(a)a.remove();$('pause').insertAdjacentHTML('afterbegin',onStage(liveHtml('me big',{wear:GM.id},'wave')));$('pinfo').textContent=GM.name+((KEEPS.includes(GM.id)||GM.id==='friends_')&&!DAYRUN?' · играта се пази':' · ако излезеш, този опит се губи');$('prst').style.display=KEEPS.includes(GM.id)&&!DAYRUN?'none':'';$('pgo').focus();}
+  if(v){hideFinger();tip1End();persist();pausedAt=performance.now();FX.sh=0;const a=$('pause').querySelector('.actor');if(a)a.remove();$('pause').insertAdjacentHTML('afterbegin',onStage(liveHtml('me big',{wear:GM.id},'wave')));$('pinfo').textContent=GM.name+((state==='ext'?hubOf().kept():KEEPS.includes(GM.id)&&!DAYRUN)?' · играта се пази':' · ако излезеш, този опит се губи');$('prst').style.display=KEEPS.includes(GM.id)&&!DAYRUN?'none':'';$('pgo').focus();}
   else if(G&&G.resume)G.resume(performance.now()-pausedAt);
   if(state==='ext')hubOf().pause(v,performance.now()-pausedAt);
 }
@@ -1394,7 +1403,7 @@ const triToday=()=>{let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;
 const triDone=id=>((SAVE.daily||{})[id]||{}).d===today();
 function hubTop(){
   QS=null;
-  if((SAVE.st.games||0)>=6&&!SAVE.bk&&!SAVE.bkAsked){SAVE.bkAsked=1;persist();setTimeout(()=>toast(EN?'💾 Progress is saved only on this device. Save a backup in Settings':'💾 Прогресът се пази само на това устройство. Запази копие от Настройки'),1500);}
+  keepSafe();
   const st=allStars(),lv=1+Math.floor(st/LVSTEP),k=evoAt(st),nx=EVO[k+1],L=EN?1:0;
   if(lv>(SAVE.plv||1)){const c=(lv-(SAVE.plv||1))*LVPAY;SAVE.coins+=c;SAVE.plv=lv;persist();toast('★ '+(lv-1)*LVSTEP+(EN?' stars! +':' звезди! +')+c+' 🪙');}
   const tri=triToday(),n=tri.filter(triDone).length,T=SAVE.tri||{d:'',n:0};
@@ -1487,6 +1496,7 @@ function enterHow(g){
 }
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['8.6','29.12.2026',['Напредъкът е по-защитен: играта моли телефона да го пази и казва, ако браузърът може да го изтрие','„Пътека 10“ пази започнатото ниво, когато излезеш','„Пясъчко“: седем много трудни нива са подредени наново','„Стрелки“: по-гъсти дъски от ниво 11 нататък'],['Safer progress: the game asks your phone to keep it and tells you if the browser may delete it','Path 10 keeps the level you started when you leave','Topcho’s Sand: seven very hard levels have a new layout','Arrows: fuller boards from level 11 on']],
 ['8.5','29.12.2026',['По-лесно начало: „Пулс“ и „Наопаки“ чакат първото ти докосване, а „Хамелеон“ и „Пътека 10“ показват първите стъпки','„Искри“: на всеки трети кръг квадратчетата светват едно по едно и се повтарят по ред','„Звезден скок“: без дълго чакане, а три точни скока поред дават щит','„Сливане“: нова най-голяма плочка дава още едно връщане','„Хамелеон“ и „Наопаки“: сърцето може да се върне','По-кратки обяснения, които не крият играта'],['Easier start: Pulse and Upside Down wait for your first tap, Chameleon and Path 10 show the first steps','Sparks: every third round the squares light up one by one and you repeat the order','Star Hop: no long waiting, and three perfect jumps in a row give a shield','Fusion: a new biggest tile gives one more undo','Chameleon and Upside Down: you can win a heart back','Shorter hints that do not cover the game']],
 ['8.4','29.12.2026',['„Пътека 10“ и „Приятели“ имат същата горна лента и същата пауза като другите игри','В „Приятели“ времето спира на пауза','Нивата, „Отначало“ и звукът на двете игри са в паузата ⏸'],['Path 10 and Friends now have the same top bar and pause as the other games','In Friends the clock stops while you are paused','Levels, Restart and Sound for both games are in the pause ⏸']],
 ['8.3','29.12.2026',['Напредъкът по ниво в „Сливане“, „Пъзелиум“ и „Тайната дума“ вече се пази, когато излезеш','Обясненията не се повтарят и не крият дъската; правилата са по-ясни','След дневното ниво можеш да го изиграеш пак','„Искри“, „Звезден скок“, „Сливане“, „Хамелеон“ и „Наопаки“ имат нова трудност в началото','По-едри бутони и еднакъв бутон „← Игри“'],['Level progress in Merge, Blockium and Secret Word is now kept when you leave','Explanations no longer repeat or cover the board; clearer rules','You can replay the daily level','New early difficulty in Sparks, Star Jump, Merge, Chameleon and Upside Down','Bigger buttons and the same “← Games” button everywhere']],
@@ -1565,7 +1575,7 @@ function pick(g,day){
 }
 /* ---- външна игра (Пътека 10): същата страница, отделен файл; монети = 2 за всяка нова звезда ---- */
 let EXT=null,extId='',extOn=false;
-/* двете външни игри дават HUB={pause,restart,levels,snd}, а нивото за общата лента пращат с mgBar (null = не се играе ниво) */
+/* двете външни игри дават HUB={pause,restart,levels,snd,kept}, а нивото за общата лента пращат с mgBar (null = не се играе ниво) */
 const hubOf=()=>EXT.contentWindow.HUB;
 function extBar(b){extOn=!!b;const h=$('hud');h.innerHTML='<b></b><small></small>';h.firstChild.textContent=b?b.t:'';h.lastChild.textContent=b?b.s:'';}
 function extStars(id){try{const o=JSON.parse(localStorage.getItem(id==='path10_'?'p10':'mg_friends')||'{}')[id==='path10_'?'stars':'done']||{};return Object.values(o).reduce((a,b)=>a+(+b||0),0)+(id==='friends_'?Object.keys(JSON.parse(localStorage.getItem('mg_friends')||'{}').days||{}).length:0)}catch(e){return 0}}
@@ -3674,10 +3684,14 @@ function gen(w,h,kind,maxLen,rnd){
 }
 /* коя стрелка пречи (null = пътят е чист) */
 function blocker(list,a,w,h){for(const i of rayOf(a,w,h))for(const b of list)if(!b.gone&&b!==a&&b.cells.some(c=>c[1]*w+c[0]===i))return {b,at:i};return null;}
+const solvable=(L,w,h)=>{const left=new Set(L),own=new Map();for(const a of L)for(const c of a.cells)own.set(c[1]*w+c[0],a);for(let go=true;go&&left.size;){go=false;for(const a of left)if(!rayOf(a,w,h).some(i=>left.has(own.get(i))&&own.get(i)!==a)){left.delete(a);go=true;}}return !left.size;};
+/* запълва дупките: удължава опашките, стига дъската да остане решима */
+function fill(L,w,h,kind,max){const occ=new Set(L.flatMap(a=>a.cells.map(c=>c[1]*w+c[0])));for(let go=true;go;){go=false;for(const a of L){if(a.cells.length>=max)continue;const [tx,ty]=a.cells[0],ray=rayOf(a,w,h);
+  for(const [dx,dy] of DIR){const x=tx+dx,y=ty+dy;if(x<0||y<0||x>=w||y>=h||!mask(kind,x,y,w,h)||occ.has(y*w+x)||ray.includes(y*w+x))continue;a.cells.unshift([x,y]);if(solvable(L,w,h)){occ.add(y*w+x);go=true;break;}a.cells.shift();}}}return L;}
 /* ниво i от Пътя (0..99): винаги една и съща дъска; от няколко опита взема най-заплетената */
 /* на „зъбци“: след трудните идват две по-леки (дъска от предишната десетка) */
 function pathBoard(i){const d=i>=10&&i%5<2?i-10:i,t=Math.floor(d/10),w=[5,6,6,7,7,8,8,9,9,10][t],h=[6,7,8,8,9,10,11,11,12,13][t],kind=i<10?0:i%5;let best=null,top=-1;
-  for(let k=0;k<=t;k++){let a=i*101+k*7919+11;const L=gen(w,h,kind,3+Math.floor(d/18),()=>(a=(a*48271)%2147483647)/2147483647);
+  for(let k=0;k<=(i<10?t:t+4);k++){let a=i*101+k*7919+11;const len=3+Math.floor(d/18),L=gen(w,h,kind,len,()=>(a=(a*48271)%2147483647)/2147483647);if(i>=10)fill(L,w,h,kind,len+3);
     const v=L.filter(q=>blocker(L,q,w,h)).length*2+L.length;if(v>top){top=v;best=L;}}
   return {w,h,kind,list:best};}
 /* </логика-arrows> */
@@ -4582,7 +4596,7 @@ GAMES.push(Object.assign({"id":"sand_","name":"Пясъчко","short":"Пясъ
 /* <логика-sand> чиста, без екран. Мрежа 100x140: 0 въздух, 1 пръст, 2 камък, 3 стъкло, 4 Мрачко-запушалка, 10+c пясък (c: 0-3 цветове, 4 бял, 5 сажди) */
 const SW=100,SH=140,TOP=12,BOT=86,JX=28,JW=44,JY=98,JB=136,BR=3.6;
 /* SEED: за всяко ниво е намерено число, при което робот решава нивото с 3 звезди, а обратният ред на цветовете губи */
-const SEED=/*SEED*/[1,2,25,7,14,4,7,1,5,27,1,1,2,1,2,1,1,2,1,3,1,9,1,3,2,1,1,1,2,2,2,4,2,3,2,2,2,2,2,3,6,2,3,2,1,1,4,1,1,19,1,4,4,1,4,1,2,3,4,5,1,1,1,4,6,2,2,1,1,70,7,4,25,26,117,5,32,31,61,30,213,28,8,179,43,16,17,32,8,68,41,72,97,174,6,88,257,2,8,3,8,32,4,8,40,16,10,4,3,25,29,7,6,1,2,27,10,36,76,15,14,3,2,3,9,1,3,6,3,12,2,6,7,2,1,4,3,3,15,6,23,9,8,40,5,73,2,20,40,51,29,24,89,22,59,135,72,1,71,42,1550,442,523,3733,669,1657,124,261,70,759,77,44,3180,2363,1084,164,4310,1961,15,486,756,831,1840,2465,1098,1851,321,12,2045,964,101,2022,288,156,939,199,1370,274,264,4347]/*END*/;
+const SEED=/*SEED*/[1,2,25,7,14,4,7,1,5,27,1,1,2,1,2,1,1,2,1,3,1,9,1,3,2,1,1,1,2,2,2,4,2,3,2,2,2,2,2,3,6,2,3,2,1,1,4,1,1,19,1,4,4,1,4,1,2,3,4,5,1,1,1,4,6,2,2,1,1,70,7,4,25,26,117,5,32,31,61,30,213,28,8,179,43,16,17,32,8,68,41,72,97,174,6,88,257,2,20,1,3,32,4,8,40,16,10,4,3,1,29,7,22,21,2,27,10,5,76,15,14,3,2,3,9,1,3,6,3,12,2,6,7,2,1,4,3,3,15,6,23,9,8,40,5,73,2,20,40,51,29,24,89,22,59,135,72,1,71,42,1550,442,523,3733,669,1657,124,261,70,759,77,44,3180,2363,1084,164,4310,1961,15,486,756,831,1840,2465,1098,1851,321,12,2045,964,101,2022,288,156,939,199,1370,274,264,4347]/*END*/;
 const mul=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 /* k пластове, r камъни, s сажди, p запушалки, g врати за боядисване, t портал, d колко пътя трябва да заобикалят */
 function level(i){const w=i/40|0,j=i%40,q=i%10,hard=j/39*.6+w*.08+(q===9?.3:q===4?.14:q<2&&i>9?-.2:0),L={w,k:i<3?2:hard>.72?4:3,r:0,s:0,p:0,g:0,t:0,d:i<2?0:q===9?2:1};
