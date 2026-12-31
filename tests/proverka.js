@@ -129,6 +129,16 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     await p.context().close();}
 
   console.log('ПОПРАВЕНИ ГРЕШКИ (да не се върнат)');{
+    {const c=await phone({set:{lang:'en',snd:false},st:{games:5,days:6},cup:[],dayIdx:6,lastDay:'2020-1-1',coins:9000}),E=(f,a)=>c.evaluate(f,a),vis=s=>c.isVisible(s);
+    await E(()=>settings());await c.click('#sRep');ok(await c.textContent('#errcopy')==='Copy','докладът на английски е с български бутони');await c.goBack();await wait(200);ok(c.url()===url&&!await vis('#errpanel')&&await vis('#sRep'),'„назад“ от доклада не връща в настройките');
+    await E(()=>sub(creditsOpen));await c.goBack();await wait(200);ok(await vis('#sRep'),'„назад“ от подекран не връща в настройките');await c.goBack();await wait(700);ok(!await vis('#modal')&&c.url()===url,'„назад“ от настройките не връща в лобито');
+    await E(()=>showDaily());await c.click('#claim');ok(await E(()=>document.querySelectorAll('.week .done').length)===7&&await vis('#seeCup'),'7-ият подарък: дните или специалната награда не личат');await c.click('#seeCup');ok(await E(()=>CAT_)==='hat','наградата не се отваря в гардероба');
+    await E(()=>{document.querySelector('.reel').scrollLeft=9999;});await c.locator('[data-my]').last().click();ok(await E(()=>document.querySelector('.reel').scrollLeft)>300&&!/[а-я]/i.test(await c.textContent('.say')),'гардероб: лентата се връща или Топчо говори на български');
+    await E(()=>closeModal());ok(await E(()=>{const k=bkEnc();return !!bkDec(k.slice(0,40)+'\n '+k.slice(40));}),'код за копие на два реда не се приема');
+    ok(await E(()=>{const D=Date;HUBDAY='вчера';newDay();return HUBDAY===today();}),'лобито не се сменя с новия ден');
+    ok(await E(()=>{pick(GAMES.find(g=>g.id==='rhythm_'));PLV=2;RUN={coins:0,bonus:0};statMax('combo',9);pathFlow();statMax('combo',10);const a=RUN[PATH.rhythm_[PLV][1]]||0;statMax('combo',1);statMax('combo',2);return a<=1&&(RUN.combo||0)<=2;}),'поредицата се пренася в новото ниво');
+    await E(()=>leave());await wait(300);await E(()=>{pick(GAMES.find(g=>g.id==='pairs_'));playLevel(0);RUN.pstreak=6;statMax('pstars',3);pathCheck(false);});ok(await E(()=>PLV)===0,'„Близнаци“: една дъска минава няколко нива');await E(()=>gameOver(100,'',3,true));ok(await E(()=>PLV===1&&state==='play'),'„Близнаци“: след победа не идва следващото ниво');
+    await E(()=>{leave();pick(GAMES.find(g=>g.id==='quiz_'));playLevel(2);gameOver(0,'',undefined,true);});ok(await E(()=>OVER_OK)===false,'„Мозъчна атака“: радост при 0 верни');await clean(c,'грешка в поправките от 8.8');await c.context().close();}
     {const c=await phone({set:{lang:'bg',snd:false},st:{games:5}});// видеокарта, която прескача multiply
     const v=await c.evaluate(()=>{const G=HTMLCanvasElement.prototype.getContext,F=CanvasRenderingContext2D.prototype.fill;HTMLCanvasElement.prototype.getContext=function(t,o){const x=G.call(this,t,o);x.cpu=!!(o&&o.willReadFrequently);return x;};
       CanvasRenderingContext2D.prototype.fill=function(...a){if(!this.cpu&&this.globalCompositeOperation==='multiply')return;F.apply(this,a);};
