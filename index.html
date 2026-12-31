@@ -235,7 +235,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:8px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js"></script>
 <script>
-const APPVER='8.8';
+const APPVER='8.9';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -1511,6 +1511,7 @@ function enterHow(g){
 }
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['8.9','31.12.2026',['„Залп“: нивата от 11 нагоре са пренаредени, вече си струва да се прицелиш','„Приятели“: трудността расте плавно, без внезапно лесни нива'],['Volley: levels from 11 up are reworked, so aiming pays off','Friends: difficulty grows smoothly, with no suddenly easy levels']],
 ['8.8','31.12.2026',['„Близнаци“: спечелената дъска вече води към следващото ниво','Новото ниво винаги започва от нула в „Пулс“, „Искри“ и „Сливане“','„Пясъчко“: напълно сбъркан буркан вече не минава нивото','Лобито се обновява с новия ден, а специалните награди се обявяват','„Доклад за грешка“ е направо в Настройки, а „назад“ не излиза от играта'],['Twins: a cleared board now leads to the next level','A new level always starts from zero in Pulse, Sparks and Merge','Sand: a completely wrong jar no longer passes the level','The lobby updates with the new day, and special rewards are announced','“Bug report” is right in Settings, and Back no longer leaves the game']],
 ['8.7','30.12.2026',['Поправени цветове: на някои телефони жълтите и червените топчета в „Подреди“ излизаха сиви','„Лека нощ“: Топчо заспива седнал, със затворени очи','„Наопаки“: без ярката луна и прозрачното кръгче, които приличаха на препятствия','„Приятели“: истинският Топчо, открито меню и същата пауза ⏸ като в другите игри'],['Fixed colours: on some phones the yellow and red balls in Sort looked grey','Good Night: Topcho now falls asleep sitting up with his eyes closed','Upside: no more bright moon or see-through circle that looked like obstacles','Friends: the real Topcho, an open menu and the same pause ⏸ as the other games']],
 ['8.6','29.12.2026',['Напредъкът е по-защитен: играта моли телефона да го пази и казва, ако браузърът може да го изтрие','„Пътека 10“ пази започнатото ниво, когато излезеш','„Пясъчко“: седем много трудни нива са подредени наново','„Стрелки“: по-гъсти дъски от ниво 11 нататък'],['Safer progress: the game asks your phone to keep it and tells you if the browser may delete it','Path 10 keeps the level you started when you leave','Topcho’s Sand: seven very hard levels have a new layout','Arrows: fuller boards from level 11 on']],
@@ -3810,7 +3811,7 @@ return {init,begin,onDown,update,draw,world:myWorld,peek:()=>({board,lives,score
 GAMES.push(Object.assign({"id":"volley_","name":"Залп на Топчо","col":"#7a4630","rate":0.02,"cal":false,"skins":[{"n":"Класик","c":["#3fa9f5","#e0589a","#ffd23f"],"p":0}]},{api:(function(){
 /* <логика-volley> (чиста, без екран - робот я играе отделно) */
 /* поле 7×9 клетки; падне ли тухла на последния ред, стената е стигнала до Топчо */
-const CW=54,CH=46,COLS=7,ROWS=9,FW=CW*COLS,FY=CH*ROWS+18,BR=8,STEP=5,MINY=.24;
+const CW=54,CH=46,COLS=7,ROWS=9,FW=CW*COLS,FY=CH*ROWS+18,BR=8,STEP=5,MINY=.24,AIMY=.5; /* по-ниско от 30° не се стреля: един настилен изстрел минаваше повечето нива */
 /* ниво: цел, топчета, колко реда се виждат в началото, ходове за ★★★ и ★★, редове отгоре надолу.
    число = тухла, F = приятел в тухла, + = още топче, s = искра, - | * = лъч по ред, колона, двете;
    B = бомба, G = расте, A = с каска (отдолу не се чупи), d = удвоява топчетата, ~ = пръска ги */
@@ -3826,7 +3827,7 @@ const LEVELS=[
  {g:'vfriend',b:25,vis:5,p:[4,7],m:['F18 16 . 16 . 16 F18','16 16 . + . 16 16','. 18 18 - 18 18 .','18 . 18 18 18 . 18','+ 16 . | . 16 +','14 14 14 . 14 14 14']},
  {g:'vclear',b:27,vis:5,p:[5,8],m:['20 . 20 . 20 . 20','20 20 20 20 20 20 20','. + 22 | 22 + .','18 18 18 F22 18 18 18','22 . - . - . 22','18 + 20 20 20 + 18','15 15 . 15 . 15 15']}];
 /* нива 11-200: форма по номер и семе; TAB = семе, здравина %, ходове за ★★★ и ★★ - избрани от робота */
-const TAB='1 100 4 6,3 84 3 5,3 168 2 5,1 77 3 5,1 145 3 5,1 50 3 5,2 52 4 6,1 171 3 5,1 68 4 6,1 76 4 6,1 70 4 6,1 52 4 6,1 179 3 5,1 60 4 6,2 190 3 5,1 84 3 5,1 56 3 5,2 145 3 5,1 52 4 6,1 44 4 6,1 68 4 6,4 100 3 5,2 134 3 5,1 68 3 5,1 208 2 4,1 66 4 6,1 68 3 5,3 145 3 5,1 100 4 6,2 118 4 6,1 47 3 5,1 123 3 6,1 190 3 5,1 76 4 6,5 92 3 5,1 52 4 6,1 145 5 7,1 100 3 5,1 52 4 6,1 123 5 7,1 44 4 6,1 52 4 6,1 140 3 5,1 100 4 6,2 106 3 5,2 68 4 6,1 68 4 6,4 123 4 6,1 145 5 7,1 78 4 6,1 68 4 6,1 123 4 6,1 112 3 5,1 84 4 6,4 115 3 5,1 84 4 6,1 70 5 7,1 92 4 6,1 84 4 7,1 235 4 6,1 145 5 7,1 68 4 6,1 96 4 6,1 92 3 5,4 148 3 5,2 68 4 6,1 100 4 6,2 258 3 6,2 88 5 7,1 84 4 6,1 52 4 6,1 52 4 6,3 83 4 6,1 84 4 7,2 123 3 5,1 98 3 5,1 44 4 6,2 84 3 5,1 76 4 6,2 100 4 6,1 76 4 6,1 60 5 7,1 88 5 7,1 88 5 7,1 145 3 5,1 84 5 7,1 68 5 7,2 84 3 5,1 100 5 7,1 56 4 6,1 100 5 7,1 98 5 7,1 100 4 6,2 68 5 7,2 134 4 6,1 62 5 7,1 112 6 8,1 84 4 6,1 72 5 7,1 76 5 7,1 76 5 7,1 72 5 7,2 100 4 6,1 145 5 7,1 68 4 6,1 84 5 7,1 56 5 7,1 68 4 6,1 100 6 8,1 123 3 5,1 68 5 7,2 100 5 7,1 84 4 6,1 68 5 7,1 157 4 6,1 100 5 7,1 72 5 7,1 84 4 6,1 68 5 8,1 168 4 7,1 100 5 7,1 80 5 7,2 134 4 6,1 145 5 7,2 123 4 6,1 58 5 7,1 118 6 8,1 84 5 7,1 84 6 8,1 100 4 6,1 60 6 8,1 60 6 8,2 52 5 7,1 76 6 8,1 134 5 7,1 84 6 8,1 76 6 8,1 68 5 7,1 96 5 8,1 100 4 6,1 52 5 7,1 68 6 8,1 68 5 7,1 62 6 8,1 145 3 5,1 96 6 8,1 66 6 8,1 123 5 7,3 68 6 8,1 52 4 6,2 84 6 8,3 52 6 8,1 76 5 7,1 84 6 8,4 100 5 8,1 68 6 8,1 123 6 8,1 76 6 8,1 76 6 8,1 157 4 6,1 52 6 8,1 64 6 8,1 118 5 7,2 129 7 9,2 84 4 6,2 68 6 8,1 72 6 8,2 90 4 6,2 68 6 8,1 137 4 6,1 76 7 9,1 145 7 10,1 96 6 8,1 68 7 9,1 112 5 7,1 112 7 9,1 52 7 9,4 134 6 8,1 96 8 10,1 140 4 7,1 145 8 10,1 68 7 9,1 86 6 8,2 68 6 8,4 145 4 7,2 100 8 10,2 57 7 9,1 100 5 7,1 84 7 9,1 84 5 8'.split(',').map(r=>r.split(' ').map(Number));
+const TAB='15 90 5 7,8 118 4 6,22 94 2 4,18 78 4 6,6 124 3 5,7 56 4 6,22 86 3 6,7 164 2 4,3 46 3 5,15 82 5 7,3 90 4 6,6 88 3 5,9 92 2 4,17 66 3 5,10 152 2 4,6 130 3 5,14 102 3 5,1 130 2 4,15 74 3 5,17 52 3 5,6 112 4 6,13 80 4 6,6 98 3 5,14 44 3 5,20 126 3 5,15 90 3 5,20 62 3 5,22 154 4 6,1 94 4 6,19 114 4 6,13 58 3 5,11 80 3 5,5 140 3 5,22 68 3 5,18 148 2 4,6 128 4 6,2 46 4 6,18 144 4 6,14 70 4 6,20 112 5 7,5 114 5 7,20 68 3 5,12 102 2 4,10 72 4 6,5 172 3 5,23 44 4 6,7 92 4 6,10 142 2 4,6 90 5 7,14 62 3 5,4 76 4 6,21 96 4 6,15 120 2 4,15 112 4 6,23 122 3 5,3 62 3 5,21 130 4 6,20 66 3 5,12 90 4 6,1 158 3 5,17 94 5 7,21 52 4 6,19 108 4 6,22 108 4 6,13 134 3 5,3 146 4 6,12 120 6 8,20 144 3 5,14 76 4 6,23 102 4 6,18 56 6 8,19 88 4 6,21 114 2 4,21 68 4 6,21 150 3 5,22 82 4 6,18 84 4 6,4 130 4 6,4 52 4 6,13 96 4 6,17 56 4 6,5 54 5 7,5 108 4 6,1 70 5 7,7 142 4 6,1 66 5 7,10 56 5 7,6 118 3 5,11 44 4 6,9 52 4 6,8 66 6 8,21 48 4 6,15 126 5 7,17 56 4 6,5 126 4 6,4 68 5 7,10 84 5 7,3 72 3 5,11 90 5 7,6 62 4 6,6 64 5 7,18 72 5 7,14 64 4 6,10 68 5 7,5 156 2 4,10 80 5 7,5 118 5 7,7 52 4 6,20 86 6 8,14 154 3 5,21 90 5 7,17 70 5 7,13 168 2 4,5 62 4 6,13 114 4 6,10 82 5 7,3 108 5 7,5 92 4 6,17 96 5 7,6 120 5 7,13 118 6 8,3 62 5 7,21 92 4 6,10 98 5 7,1 144 3 5,19 62 6 8,7 116 7 9,22 76 4 6,5 132 7 9,7 104 4 6,11 78 6 8,4 60 6 8,21 46 5 7,22 120 7 10,20 76 4 6,4 70 6 8,5 68 6 8,23 106 5 7,10 120 6 8,3 112 4 6,14 90 6 9,12 72 6 8,6 70 5 7,14 90 7 9,7 124 4 6,1 96 6 8,18 74 6 8,13 100 5 7,17 108 7 9,14 76 4 6,2 54 6 8,19 62 7 9,13 130 5 7,6 60 6 8,20 144 3 5,1 64 6 8,13 140 8 10,13 80 6 8,22 46 6 8,23 104 4 6,22 70 6 8,16 132 6 8,19 84 5 7,9 54 6 8,15 136 3 5,4 90 7 9,18 48 6 8,11 64 4 6,12 104 7 9,1 144 4 6,9 72 6 8,13 108 7 9,17 148 6 8,13 48 7 9,15 92 4 6,6 74 7 9,21 160 8 10,5 76 5 7,5 56 6 8,14 100 5 7,3 62 7 9,22 94 8 10,19 100 4 6,13 84 7 9,21 104 4 6,12 122 8 10,14 66 7 9,5 116 6 8,5 72 7 9,13 58 5 7'.split(',').map(r=>r.split(' ').map(Number));
 const INTRO={B:10,'*':30,d:50,G:80,'~':110,A:140};
 const SHAPE=[(x,y)=>y%5===0||y%5===4||x===0||(x===3&&y%5===2),(x,y)=>x!==2,(x,y)=>(x+y)%2,(x,y)=>x===3||y%3===0,(x,y)=>(x+y)%4!==1,(x,y)=>x===3?y%4===0:y%4!==3,(x,y)=>Math.abs(x-3)===Math.abs(y%6-3)||y%3===1,(x,y,r)=>r()<.68,
   (x,y)=>y%2?x>0:x!==1,(x,y)=>(3-x)<=y%5,(x,y)=>x!==0||y%2,(x,y,r)=>x%2===0||r()<.3];
@@ -3858,7 +3859,7 @@ function newGame(i,own){const L=own||level(i),q=L.m.map(r=>r.split(' ')),S={L,br
 function enter(S,y){const r=S.q.pop();if(!r)return;r.forEach((c,x)=>{if(c==='.')return;
   if('+s-|*d~'.includes(c))S.it.push({x,y,k:c,use:false});else{const t='FBGA'.includes(c[0])?c[0]:'',hp=+(t?c.slice(1):c);S.br.push({x,y,hp,max:hp,t,hit:0});}});}
 /* залп: топчетата тръгват едно по едно от мястото на Топчо; ъгълът се мери нагоре от дясно */
-function fire(S,a){S.shots++;const vx=Math.cos(a),vy=-Math.max(MINY,Math.sin(a)),k=Math.hypot(vx,vy);
+function fire(S,a){S.shots++;const vx=Math.cos(a),vy=-Math.max(AIMY,Math.sin(a)),k=Math.hypot(vx,vy);
   return {vx:vx/k,vy:vy/k,x0:S.x,left:S.balls,wait:0,gap:Math.max(4,9-Math.ceil(S.balls/12)),b:[],nx:null,t:0,idle:0,ev:[],g:grid(S)};}
 function grid(S){const g=new Array(COLS*ROWS).fill(null);for(const b of S.br)g[b.y*COLS+b.x]=b;return g;}
 function hurt(S,V,b,n=1){if(b.hp<=0)return;b.hp=Math.max(0,b.hp-n);b.hit=1;V.idle=0;V.ev.push(['hit',b]);if(b.hp)return;
@@ -3930,7 +3931,7 @@ function begin(){if(PLV<0)PLV=pNext();init();tries[PLV]=(tries[PLV]||0)+1;log('�
 /* кратък съвет в нивото, в което нещо се появява за пръв път */
 const NEWS={0:['Влачи и пусни: числото е колко удара трябват','Drag, let go: the number is hits needed'],10:['💣 гърми и чупи съседите си','💣 blows up its neighbours'],30:['Лилавият кръст стреля по ред и колона','The purple cross hits a row and a column'],50:['×2 удвоява топчетата в залпа','×2 doubles the balls in flight'],80:['🌱 расте след всеки залп','🌱 grows after every volley'],110:['Синьото колело пръска топчетата','The blue wheel scatters the balls'],140:['Каската пази отдолу: удряй отгоре','Helmets block from below: hit from above']};
 /* пръстът сочи накъде лети залпът; пръст под Топчо отказва изстрела */
-function aimAt(x,y){const dx=x-OX-S.x,dy=TOP()+FY-BR-y;if(dy<-6)return null;const a=Math.atan2(Math.max(dy,1),dx);return Math.max(.25,Math.min(Math.PI-.25,a));}
+function aimAt(x,y){const dx=x-OX-S.x,dy=TOP()+FY-BR-y;if(dy<-6)return null;const a=Math.atan2(Math.max(dy,1),dx);const m=Math.asin(AIMY);return Math.max(m,Math.min(Math.PI-m,a));}
 function onDown(x,y){const b=FBTN();if(choose){if(choose>.4)power3(pick3Tap(x,y));return;}
   if(ask){const k=chanceTap(x,y);if(k===1){ /* долните три реда падат, приятелите в тях са свободни */
       S.again=1;S.over='';ask=0;log('втори шанс');chime();clearFrom(ROWS-4);}
@@ -4006,7 +4007,7 @@ function debris(){for(const f of FL){ctx.globalCompositeOperation='lighter';ctx.
   for(const d of DB){ctx.globalAlpha=Math.min(1,d.a);ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.r);ctx.drawImage(sprite('vs'+d.n+d.c,16,16,()=>{put('shard'+d.n,8,8,16);ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.62;ctx.fillStyle=d.c;ctx.fillRect(0,0,16,16);},2),-d.s,-d.s,d.s*2,d.s*2);ctx.restore();}ctx.globalAlpha=1;}
 /* пунктирът ползва същото движение като истинските топчета, затова не лъже */
 function aimLine(){
-  const p={x:S.x,y:FY-BR,vx:Math.cos(aim.a),vy:-Math.max(MINY,Math.sin(aim.a))},k=Math.hypot(p.vx,p.vy);p.vx/=k;p.vy/=k;
+  const p={x:S.x,y:FY-BR,vx:Math.cos(aim.a),vy:-Math.max(AIMY,Math.sin(aim.a))},k=Math.hypot(p.vx,p.vy);p.vx/=k;p.vy/=k;
   const g={g:grid(S)};let left=260,hit=null;ctx.fillStyle='#fff';
   for(let i=1;i<left;i++){const h=move(S,g,p,true);if(h&&!hit){hit={x:p.x,y:p.y};left=Math.min(left,i+16);}if(p.vy>0&&p.y>FY-BR)break;
     if(i%4===0){ctx.globalAlpha=hit?.45:.9;ctx.beginPath();ctx.arc(OX+p.x,TOP()+p.y,hit?2:2.8,0,7);ctx.fill();}}

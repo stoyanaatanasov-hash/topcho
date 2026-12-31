@@ -31,6 +31,11 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
   fs.readFile(f,(e,b)=>{a.writeHead(e?404:200,{'content-type':TYPE[path.extname(f)]||'text/plain'});a.end(e?'няма':b);});});
 
 (async()=>{const T0=Date.now();fs.mkdirSync(SHOTS,{recursive:true});files();robots();
+  {const C=cut(html,'volley','newGame,fire,tick,settle'),D=Math.PI/180;let w=0,n=0;for(let i=10;i<200;i++)for(const a of [30*D,150*D]){const S=C.newGame(i);for(let k=0;!S.over&&k<25;k++){const V=C.fire(S,a);while(!C.tick(S,V));C.settle(S,V);}n++;if(S.over==='win')w++;}
+    ok(w/n<.35,'„Залп“: един и същ нисък изстрел минава твърде много нива',Math.round(w/n*100)+'%');
+    const f=read('friends.html'),L=new Function('return '+/const DATA=(\{.*\});?\n/.exec(f)[1])().levels,E=new Function(f.split('/*ENGINE*/')[1].split('/*END*/')[0]+';return Eng')();
+    const h=L.map(q=>{const [g,s]=q.split('|'),k=s.length;return E({n:k,k:1,g:[...g].map(Number)}).solve(Array(k*k).fill(0)).hard;}),av=[];for(let i=20;i<L.length;i+=40)av.push(h.slice(i,i+40).reduce((a,b)=>a+b)/40);
+    ok(av.every((v,i)=>!i||v>=av[i-1]),'„Приятели“: трудността пада по средата',av);}
   await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
   const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   // нов чист телефон със запис save (null = нов играч)
