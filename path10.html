@@ -47,9 +47,9 @@ button.main:active:not(:disabled){box-shadow:0 1px 0 #b88a00}
 #gg svg,#big svg,#wm svg{display:block;width:100%;height:auto}#big{width:62%;max-width:240px;margin:6px auto}#wm{width:96px;margin:0 auto 6px}
 #gg[hidden],#grow[hidden]{display:none}
 #gcount{font-weight:800;color:var(--gold);margin:0 0 8px}
-.c small.gz{right:auto;left:3px}
-.c .ar{position:absolute;font-style:normal;font-size:78%;line-height:1;z-index:1;color:var(--gold);text-shadow:0 1px 3px #000a}.c.on .ar{color:#1b1236;text-shadow:none}
-.c .ar.d0{top:1px;left:50%;transform:translateX(-50%)}.c .ar.d2{bottom:1px;left:50%;transform:translateX(-50%)}.c .ar.d1{right:3px;top:50%;transform:translateY(-50%)}.c .ar.d3{left:3px;top:50%;transform:translateY(-50%)}
+.c small.gz{right:auto;left:0;top:0;font-size:52%}
+.c .ar{position:absolute;font-style:normal;font-size:62%;line-height:1;z-index:1;color:var(--gold);text-shadow:0 1px 3px #000a}.c.on .ar{color:#1b1236;text-shadow:none}
+.c .ar.d0{top:1px;left:50%;transform:translateX(-50%)}.c .ar.d2{bottom:1px;left:50%;transform:translateX(-50%)}.c.p0{padding-top:11px}.c.p1{padding-right:12px}.c.p2{padding-bottom:11px}.c.p3{padding-left:12px}.c .ar.d1{right:1px;top:50%;transform:translateY(-50%)}.c .ar.d3{left:1px;top:50%;transform:translateY(-50%)}
 .c.gr:not(.on){color:var(--gold)}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(170,12,34,var(--vig,0)) 100%)}#vig.hot{animation:vp 4s ease-in-out infinite}@keyframes vp{50%{opacity:.55}}
 #deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -241,7 +241,7 @@ function draw(msg,popped){const{s,g,seg}=state(),l=L();const open=l.d!==undefine
   if(ic){const m=document.createElement("small");m.textContent=ic;d.appendChild(m)}
   if(l.g&&l.g.includes(i)){const m=document.createElement("small");m.className="gz";m.textContent="⚡";d.appendChild(m)}
   if(endShown&&i===l.s[l.s.length-1]){d.classList.add("endm");const m=document.createElement("small");m.className="em";m.textContent="🏁";d.appendChild(m)}
-  const A=l.a&&l.a[i];if(A!==undefined){const m=document.createElement("i");m.className="ar d"+A;m.textContent="▲▶▼◀"[A];d.appendChild(m)}
+  const A=l.a&&l.a[i];if(A!==undefined){const m=document.createElement("i");m.className="ar d"+A;d.classList.add("p"+A);m.textContent="▲▶▼◀"[A];d.appendChild(m)}
   for(const[j,c]of[[i-l.n,"wu"],[i+l.n,"wd"],[i-1,"wl"],[i+1,"wr"]])if(j>=0&&j<l.v.length&&near(i,j)&&wall(i,j)){const b=document.createElement("b");b.className=c;d.appendChild(b)}});
  for(const k in BID){const b=$(BID[k]);b.firstChild.textContent=BI[k]+" "+(relax?"∞":bon[k]);b.classList.toggle("dim",!relax&&!bon[k])}
  ribbon();$("fill").style.width=(solved()?100:s*10)+"%";$("fill").style.background=COL[g%COL.length];

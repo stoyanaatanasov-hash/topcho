@@ -33,6 +33,8 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
 (async()=>{const T0=Date.now();fs.mkdirSync(SHOTS,{recursive:true});files();robots();
   {const C=cut(html,'volley','newGame,fire,tick,settle'),D=Math.PI/180;let w=0,n=0;for(let i=10;i<200;i++)for(const a of [30*D,150*D]){const S=C.newGame(i);for(let k=0;!S.over&&k<25;k++){const V=C.fire(S,a);while(!C.tick(S,V));C.settle(S,V);}n++;if(S.over==='win')w++;}
     ok(w/n<.35,'„Залп“: един и същ нисък изстрел минава твърде много нива',Math.round(w/n*100)+'%');
+    {const C=cut(html,'crowd','newGame,step'),z=[];for(let i=0;i<200;i++)for(const x of [null,-.5]){const S=C.newGame(i);for(let k=0;!S.over&&k<20000;k++)C.step(S,1/60,x);if(S.over==='win')z.push(i+1);}ok(!z.length,'„Тълпата“: нива, които се минават без пипане',z);}
+    {const C=cut(html,'sand','newGame,step'),z=[];for(let i=80;i<120;i++){const S=C.newGame(i);for(let k=0;k<400;k++)C.step(S);if(S.ev.some(e=>e.k==='sneeze'))z.push(i+1);}ok(!z.length,'„Пясъчко“: проходът се отваря сам',z);}
     const f=read('friends.html'),L=new Function('return '+/const DATA=(\{.*\});?\n/.exec(f)[1])().levels,E=new Function(f.split('/*ENGINE*/')[1].split('/*END*/')[0]+';return Eng')();
     const h=L.map(q=>{const [g,s]=q.split('|'),k=s.length;return E({n:k,k:1,g:[...g].map(Number)}).solve(Array(k*k).fill(0)).hard;}),av=[];for(let i=20;i<L.length;i+=40)av.push(h.slice(i,i+40).reduce((a,b)=>a+b)/40);
     ok(av.every((v,i)=>!i||v>=av[i-1]),'„Приятели“: трудността пада по средата',av);}
