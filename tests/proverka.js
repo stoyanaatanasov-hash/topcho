@@ -116,6 +116,16 @@ const server=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?
     for(const u in U)ok(await p.evaluate(u=>whereAmI(u,false),u)===U[u],'не разпознава браузъра',u);ok(await p.evaluate(()=>whereAmI('iPhone',true))==='any','iPhone от началния екран получава излишно предупреждение');
     await wait(1500);ok(await p.evaluate(()=>LOG.some(x=>/защитен запис/.test(x))&&SAVE.bkAsked==='any'),'играта не моли браузъра да пази записа');await p.context().close();}
 
+  console.log('ЕКРАНИ: всеки прозорец се отваря и има съдържание');
+  for(const lang of ['bg','en']){const p=await phone({coins:5000,set:{lang,snd:false},st:{games:30},path:{sand_:Array(12).fill(3),flow_:Array(12).fill(3)}});
+    const r=await p.evaluate(async lang=>{const o=[],z=ms=>new Promise(r=>setTimeout(r,ms)),see=async(n,f)=>{try{f();await z(40);const t=$('mbox').innerText.trim();if($('modal').style.display!=='flex'||t.length<15)o.push(n+': празен');if(lang==='en'&&/[а-я]{4}/i.test(t.replace(/БГ|български/g,'')))o.push(n+': български текст '+t.match(/[а-яА-Я ]{4,40}/)[0]);}catch(e){o.push(n+': '+e.message);}};
+      for(const [n,f] of [['награда',showDaily],['постижения',()=>$('bAch').onclick()],['настройки',settings],['поверителност',privOpen],['копие',backupOpen],['какво ново',newsOpen],['стари версии',()=>$('oldV')&&$('oldV').onclick()],['създатели',creditsOpen],['дом',()=>openHome()],['рафт',()=>openShelf()],['нулиране',()=>{settings();$('sRst').onclick();}]])await see(n,f);
+      for(const g of GAMES)if(!g.ext)await see('как се играе '+g.id,()=>showHow(g));
+      $('bShop').onclick();await z(50);const seen=new Set();for(let k=0;k<60;k++){const b=[...$('mbox').querySelectorAll('button')].find(b=>!seen.has(b.textContent+[...b.attributes].map(a=>a.value))&&b.id!=='mclose'&&!/Сподели|Share|снимка|photo/i.test(b.textContent+b.id));if(!b)break;seen.add(b.textContent+[...b.attributes].map(a=>a.value));try{b.click();}catch(e){o.push('гардероб: '+e.message);}if($('modal').style.display!=='flex')$('bShop').onclick();}
+      closeModal();$('errbtn').onclick();if($('errtxt').innerText.length<50)o.push('доклад празен');$('errclose').onclick();return o;},lang);
+    ok(!r.length,'екрани '+lang,r);await clean(p,'грешка в екраните '+lang);
+    /* втори шанс в игрите, които го имат */
+    const c=await p.evaluate(async()=>{const o=[];for(const id of ['meadow_','crowd_','guard_','volley_']){goHub();pick(GAMES.find(g=>g.id===id));playLevel(3);closeCard();await new Promise(r=>setTimeout(r,300));const S=G.peek().S;S.moved=1;S.hp=0;S.n=0;S.d=S.end;S.over=id==='volley_'?'wall':'lose';await new Promise(r=>setTimeout(r,2600));o.push(id+state);}goHub();return o;});await clean(p,'грешка при загуба '+c);await p.context().close();}
   console.log('РОБОТИ В ИГРАТА: стигат ли се целите на най-трудните нива');
   for(const id in BOTS){const p=await phone({set:{lang:'bg',snd:false,gfx:'lite'},st:{games:5}});await p.goto(url.replace('index.html','robot.html'));await p.waitForSelector('.card');
     const r=await p.evaluate(botRun,[id,BOTS[id].toString(),id==='blocks_'||id==='numbers_'?8:3,90]),fail=[],hard=[];
