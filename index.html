@@ -236,7 +236,7 @@ body.wt #hud{line-height:1.05}body.wt #hud small{margin-top:8px;line-height:1.2}
 <div id="wcard" role="dialog"><div><i id="wce"></i><h2 id="wcn"></h2><p id="wct"></p><small id="wcl"></small><button id="wok"></button></div></div>
 <script src="words.js" async></script>
 <script>
-const APPVER='8.12';
+const APPVER='8.13';
 let GAME={id:'hub_',name:'Игри',ver:APPVER};let G=null,GM=null,GAMES=[];
 const $=id=>document.getElementById(id);
 let cv=$('c'),ctx=cv.getContext('2d');
@@ -971,7 +971,7 @@ function creditsOpen(){
 }
 function privOpen(){
   const T=(bg,en)=>EN?en:bg;
-  page('🔒 '+T('Поверителност','Privacy'),'','<div class="scroll"><p class="hint">'+T('Играта не събира данни за теб. Няма регистрация, имейл, реклами и следене.','The game collects no data about you. No sign-up, email, ads or tracking.')+'</p><p class="hint">'+T('Монетите, постиженията и настройките се пазят само в този телефон. Нищо не се изпраща никъде. Само ако сам изпратиш „Проблем или идея“, написаното отива в Google Формуляри при автора. Ако изчистиш данните на играта или на Chrome, прогресът се губи, затова има „Копие на прогреса“.','Coins, achievements and settings stay only on this phone (in the browser). Nothing is sent anywhere. Only if you yourself send “Problem or idea”, what you write goes to Google Forms for the author. If you clear the browser data your progress is lost, which is why there is “Progress backup”.')+'</p><p class="hint">'+T('Подходяща е за всички възрасти. Няма покупки с истински пари и няма чат с непознати. „Доклад за грешка“ се копира само ако го пратиш ти.','Suitable for all ages. No real-money purchases and no chat with strangers. The bug report is copied only if you send it yourself.')+'</p></div>');
+  page('🔒 '+T('Поверителност','Privacy'),'','<div class="scroll"><p class="hint">'+T('Играта не събира данни за теб. Няма регистрация, имейл, реклами и следене.','The game collects no data about you. No sign-up, email, ads or tracking.')+'</p><p class="hint">'+T('Монетите, постиженията и настройките се пазят само в този телефон. Нищо не се изпраща никъде. Само ако сам изпратиш „Проблем или идея“, написаното отива в Google Формуляри при автора. Ако изчистиш данните на играта или на Chrome, прогресът се губи, затова има „Копие на прогреса“.','Coins, achievements and settings stay only on this phone (in the browser). Nothing is sent anywhere. Only if you yourself send “Problem or idea”, what you write goes to Google Forms for the author. If you clear the browser data your progress is lost, which is why there is “Progress backup”.')+'</p><p class="hint">'+T('Предназначена е за хора на 13 и повече години. Няма покупки с истински пари и няма чат с непознати. „Доклад за грешка“ се копира само ако го пратиш ти.','Intended for people aged 13 and over. No real-money purchases and no chat with strangers. The bug report is copied only if you send it yourself.')+'</p></div>');
 }
 function backupOpen(){
   const T=(bg,en)=>EN?en:bg;
@@ -1543,6 +1543,7 @@ function enterHow(g){
 }
 /* ---- „Какво ново“: история на версиите, най-новата отгоре ---- */
 const VERS=[
+['8.13','2.1.2027',['Обновен текст за поверителност: играта е за хора на 13 и повече години'],['Updated privacy text: the game is for people aged 13 and over']],
 ['8.12','1.1.2027',['Играта се отваря по-бързо, особено на по-слаби телефони'],['The game opens faster, especially on slower phones']],
 ['8.11','1.1.2027',['Започнатото ниво в „Подреди“, „Пясъчко“ и „Залп“ се пази, когато излезеш','Ново още преди ниво 40: езера, сажди, бързаци и черни овце','„Близнаци“: карти, които си сменят местата; „Искри“: кръгове наобратно; „Пулс“: нова песен','„Подреди“ е по-предизвикателна, а „Хамелеон“ започва по-леко','41 нови въпроса в „Мозъчна атака“, а часовникът може да се спре от Настройки','„Пътека 10“: бутоните са под дъската, по-близо до палеца','Резултатът се споделя като картинка, а в Гардероба има 5 нови неща'],['Sort, Sand and Volley keep your level when you leave','New things before level 40: lakes, soot, speedsters and black sheep','Twins: cards that trade places; Sparks: backwards rounds; Pulse: a new song','Sort is more challenging, Chameleon starts gentler','New questions in Brain Storm, and the clock can be turned off in Settings','Path 10: buttons sit below the board, closer to your thumb','Share your result as a picture, and find 5 new items in the Wardrobe']],
 ['8.10','1.1.2027',['„Тълпата“: порти с капани и никое ниво не се минава без избор','„Пясъчко“: порталът вече не се задръства','Днешната тройка е според напредъка ти','„Продължи“ връща започнатата дъска в „Сливане“, „Пъзелиум“ и „Тайната дума“','„Приятели“: полянките са с ясни граници, а „Знаци за цветовете“ важи и тук','„Пътека 10“: числата се четат и при стрелките'],['Crowd: trick gates, and no level clears itself','Sand: the portal no longer clogs','Today’s three match your progress','Continue brings back your board in Fusion, Blockium and Secret Word','Friends: meadows have clear borders, and Color symbols work here too','Path 10: numbers stay readable next to arrows']],
