@@ -95,7 +95,7 @@ gravity_:()=>{if(G.__e(`(()=>{if(dead||!grounded)return false;const dt=1/30,f=FL
     const step=(flip)=>{let g2=g,v=vy;if(flip){g2=-g;v*=.2;}v+=g2*GR*dt;let y2=ry+v*dt;if(g2>0&&y2+RS>=f){y2=f-RS;v=0;}if(g2<0&&y2<=c){y2=c;v=0;}return free(y2,dt)&&live(y2,v,g2,dt);};
     if(step(false))return false;seen.clear();left=4000;return step(true);})()`))G.onDown(200,400);},
 pairs_:()=>{const c=G.__e(`(()=>{if(endT>0||wrongT>0||peek>0||slow)return null;layout();const a=open[0],q=cards.find(c=>!c.done&&!c.up&&(!a||c.v===a.v));return q&&[q.x+cw/2,q.y+chh/2]})()`);if(c)G.onDown(...c);},
-lights_:()=>{const c=G.__e(`(()=>{if(show>0||hold>0||wait>0||over)return null;const g=geo(),p=at(g,want[got.length]);return [p.x+g.c/2,p.y+g.c/2]})()`);if(c)G.onDown(...c);},
+lights_:()=>{const c=G.__e(`(()=>{if(show>0||hold>0||wait>0||over)return null;const g=geo(),p=at(g,due());return [p.x+g.c/2,p.y+g.c/2]})()`);if(c)G.onDown(...c);},
 numbers_:()=>{const d=G.__e(`(()=>{if(anim||endT>0||stuck)return -1;
   const val=b=>{let e=0,m=0,s=0,max=Math.max(...b);for(let i=0;i<b.length;i++){if(!b[i])e++;}for(let r=0;r<n;r++)for(let c=0;c<n;c++){const x=b[r*n+c];if(x)s+=Math.log2(x)*Math.pow(4,(r%2?c:n-1-c)/(n-1)*2+(n-1-r)*1.6);}return e*60+s+(b[(n-1)*n]===max?0:0);};
   const go=(b,depth)=>{let best=-1e9,bd=-1;for(let d=0;d<4;d++){const m=moveBoard(b,n,d);if(!m.changed)continue;let x;const free=m.v.map((q,i)=>q?-1:i).filter(i=>i>=0);
